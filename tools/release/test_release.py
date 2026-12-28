@@ -25,6 +25,27 @@ filter { includeGroup("dev.tilemap") }
         self.assertIn('repo / "io/github/example"', result)
         self.assertIn('module / "kotlin/dev/tilemap"', result)
 
+    def test_candidate_paths_in_example_tools(self):
+        root = Path(__file__).resolve().parents[2]
+        for relative in ("tools/android_bundle.py", "examples/geometry-editor/verify_variants.py"):
+            with self.subTest(relative=relative):
+                tool = (root / relative).read_text(encoding="utf8")
+                if (root / "gradle/tilemap-release.properties").exists():
+                    props = (root / "gradle/tilemap-release.properties").read_text(encoding="ascii").splitlines()
+                    group = dict(line.split("=", 1) for line in props)["group"]
+                    converted = tool
+                else:
+                    group = "io.github.example"
+                    converted = coordinates(tool, Path(relative), group, "1.2.3")
+                self.assertIn('"repository/' + group.replace(".", "/") + '"', converted)
+                if relative.endswith("verify_variants.py"):
+                    self.assertIn('"dev/tilemap/editor/"', converted)
+
+    def test_adapter_path(self):
+        source = 'Path("dev/tilemap/tilemap-mbtiles")'
+        result = coordinates(source, Path("consumer-tests/mbtiles/prepare.py"), "io.github.example", "1.2.3")
+        self.assertEqual('Path("io/github/example/tilemap-mbtiles")', result)
+
     def test_reject_cross_directory_reference(self):
         with tempfile.TemporaryDirectory() as td:
             target = Path(td).resolve()

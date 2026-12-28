@@ -26,7 +26,9 @@ def coordinates(text, path, group, version):
     if path.suffix in (".py", ".kts", ".gradle", ".xml"):
         text = text.replace('"dev.tilemap"', '"' + group + '"').replace("'dev.tilemap'", "'" + group + "'")
     if path.suffix in (".py", ".md", ".kts", ".ps1"):
-        text = re.sub(r"""(?<![\w./])dev/tilemap(?=["'/\\])""", group.replace(".", "/"), text)
+        # Match Maven group paths and TileMap artifact names, never Kotlin class paths.
+        text = re.sub(r"""(?<![\w./])(repository/)?dev/tilemap(?=["']|/tilemap(?:[-/"']|$))""",
+                      lambda match: (match[1] or "") + group.replace(".", "/"), text)
     if path.name in {"README.md", "README.ru.md"} and len(path.parts) == 1:
         text = text.replace("is a local preview", "is a local release candidate")
     return text
