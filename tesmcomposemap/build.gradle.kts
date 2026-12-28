@@ -3,7 +3,7 @@ buildscript {
     dependencies {
         constraints {
             classpath("com.google.guava:guava:33.7.2-jre")
-            classpath("org.apache.commons:commons-compress:1.27.1")
+            classpath("org.apache.commons:commons-compress:1.28.0")
             classpath("io.netty:netty-codec-http2:4.1.142.Final")
             classpath("io.netty:netty-handler-proxy:4.1.142.Final")
             classpath("org.bouncycastle:bcprov-jdk18on:1.86")
