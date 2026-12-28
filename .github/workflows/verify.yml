@@ -14,6 +14,11 @@ permissions:
 
 jobs:
   android-desktop:
+    name: ${{ matrix.suite }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [library, applications, examples]
     runs-on: windows-latest
     timeout-minutes: 55
     steps:
@@ -34,12 +39,16 @@ jobs:
       - name: Install Android SDK
         run: sdkmanager "platforms;android-36" "platforms;android-37.0" "build-tools;35.0.0" "build-tools;37.0.0" "build-tools;36.0.0"
       - name: Build, check dependency boundaries and run tests
-        run: .\gradlew.bat stage10 --stacktrace
+        if: matrix.suite == 'library'
+        run: .\gradlew.bat stage10 --max-workers=2 --stacktrace
       - name: Check publications in an isolated local repository
+        if: matrix.suite != 'library'
         run: .\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
       - name: Pin the locally published snapshots for standalone projects
+        if: matrix.suite != 'library'
         run: python -B tools/pin_local.py
       - name: Check documentation and build the standalone Android showcase
+        if: matrix.suite == 'applications'
         shell: pwsh
         run: |
           python -B tools/release/test_release.py
@@ -50,13 +59,16 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\build\river-walk\gradlew.bat -p build/river-walk :app:assembleDebug :app:assembleRelease :app:checkShowcase --dependency-verification strict
       - name: Generate the public Kotlin API reference
+        if: matrix.suite == 'applications'
         run: python -B tools/dokka/generate.py --repo android-only/repository
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: matrix.suite == 'applications'
         with:
           name: TileMap-Dokka
           path: build/dokka/html
           if-no-files-found: error
       - name: Check Kotlin source API, KDoc and published source archives
+        if: matrix.suite == 'applications'
         run: |
           python -B tools/api/test_api.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -64,8 +76,10 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B tools/check_licenses.py android-only/repository
       - name: Compile each isolated dependency and mixed Android and KMP clients
+        if: matrix.suite == 'applications'
         run: python -B consumer-tests/contracts/verify_consumers.py build/public-consumers --repo android-only/repository
       - name: Verify optional editor from Maven with AGP 8
+        if: matrix.suite == 'examples'
         shell: pwsh
         run: |
           foreach ($kind in "android", "kmp") {
@@ -81,6 +95,7 @@ jobs:
           }
           python examples/geometry-editor/verify_variants.py build/editor
       - name: Check published Android MBTiles adapter with Gradle 8
+        if: matrix.suite == 'examples'
         shell: pwsh
         run: |
           foreach ($kind in "android", "kmp") {
@@ -93,6 +108,7 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
       - name: Check Android location and shared map examples with Gradle 8
+        if: matrix.suite == 'examples'
         shell: pwsh
         run: |
           foreach ($kind in "android", "kmp", "legacy") {
@@ -105,6 +121,7 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
       - name: Check optional road consumers
+        if: matrix.suite == 'examples'
         shell: pwsh
         run: |
           foreach ($kind in "android", "kmp") {
@@ -114,6 +131,7 @@ jobs:
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
       - name: Verify Android and KMP consumers with Gradle 8 and R8
+        if: matrix.suite == 'applications'
         shell: pwsh
         run: |
           foreach ($kind in "android", "kmp") {
@@ -128,22 +146,27 @@ jobs:
             }
           }
       - name: Verify standalone Android consumer
+        if: matrix.suite == 'applications'
         working-directory: android-only
         run: .\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :network:assembleDebug :network:assembleDebugAndroidTest verifyRelease --stacktrace
       - name: Run Desktop JVM consumers from Maven
+        if: matrix.suite == 'applications'
         run: .\gradlew.bat -p desktop-only smoke --stacktrace
       - name: Package the standalone Android Studio example
+        if: matrix.suite == 'applications'
         run: python tools/android_bundle.py
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: matrix.suite == 'applications'
         with:
           name: TileMap-Android-Studio
           path: build/distributions/TileMap-Android-Studio.zip
       - name: Verify fit model
+        if: matrix.suite == 'library'
         run: python tools/fit_model.py
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always()
         with:
-          name: stage10-reports
+          name: reports-${{ matrix.suite }}
           path: |
             desktop-only/*/build/frames/
             desktop-only/*/build/graphs/
@@ -169,16 +192,25 @@ jobs:
             android-only/app/build/graphs/
             android-only/app/build/outputs/apk/debug/*.apk
       - name: Check pinned Maven binaries including plugins and build tools
+        if: matrix.suite == 'library'
         shell: pwsh
         run: |
           python tools/security_inventory.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./tools/scan_maven.ps1 build/security/dependencies.cdx.json
-      - name: Check resolved Android Release and Desktop runtime dependencies
+      - name: Check sample app runtime dependencies
+        if: matrix.suite == 'library'
         shell: pwsh
         run: |
           python tools/security_inventory.py --runtime `
-            build/graphs/releaseRuntimeClasspath.txt build/graphs/desktopRuntimeClasspath.txt `
+            build/graphs/releaseRuntimeClasspath.txt build/graphs/desktopRuntimeClasspath.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./tools/scan_maven.ps1 build/security/runtime.cdx.json
+      - name: Check resolved Android Release and Desktop runtime dependencies
+        if: matrix.suite == 'applications'
+        shell: pwsh
+        run: |
+          python tools/security_inventory.py --runtime `
             android-only/network/build/graphs/releaseRuntimeClasspath.txt desktop-only/network/build/graphs/runtimeClasspath.txt `
             build/gradle8-android/app/build/graphs/releaseRuntimeClasspath.txt build/gradle8-kmp/app/build/graphs/releaseRuntimeClasspath.txt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
