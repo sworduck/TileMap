@@ -11,7 +11,7 @@ buildscript {
             classpath("org.bouncycastle:bcutil-jdk18on:1.86")
             classpath("org.jdom:jdom2:2.0.6.1")
             classpath("org.bitbucket.b_c:jose4j:0.9.6")
-            classpath("org.apache.commons:commons-lang3:3.20.0")
+            classpath("org.apache.commons:commons-lang3:3.22.0")
         }
     }
 }
