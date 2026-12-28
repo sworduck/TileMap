@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: gradle
+    directories:
+      - "/"
+      - "/android-only"
+      - "/desktop-only"
+      - "/tesmcomposemap"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5

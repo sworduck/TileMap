@@ -1,0 +1,56 @@
+name: "Feature request"
+description: "Describe a map workflow the current API makes difficult."
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns follow SECURITY.md privately. Remove tokens, private URLs, actual locations and device identifiers."
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Project type
+      multiple: true
+      options:
+        - Android without KMP
+        - Android in KMP
+        - Desktop JVM
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: modules
+    attributes:
+      label: Affected modules
+      multiple: true
+      options:
+        - tilemap
+        - tilemap-ktor
+        - tilemap-roads
+        - tilemap-editor
+        - tilemap-mbtiles
+        - tilemap-location
+        - Samples or tooling
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: "User scenario"
+      description: "What should someone be able to do? Describe the constraints."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "Current approach"
+      description: "Which APIs or workarounds have you tried?"
+    validations:
+      required: false
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "Desired behavior"
+      description: "What would count as success? Include a short example or a preferred default if useful."
+    validations:
+      required: true

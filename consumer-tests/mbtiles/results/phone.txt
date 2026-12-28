@@ -1,0 +1,13 @@
+Android API 37. Three identical Release runs.
+JPEG WebP PNG512 bytes=916759 XYZ limits vector corrupt-preserved OK
+scope closed after return and cancellation OK
+compose retry reuse revision switch dispose OK
+map world visible=55 loaded=55 missing=0 failed=0
+map region visible=55 loaded=55 missing=0 failed=0
+map region visible=55 loaded=0 missing=55 failed=0
+map world visible=55 loaded=55 missing=0 failed=0
+overlay z=6 loaded=50
+map world visible=40 loaded=40 missing=0 failed=0
+overlay z=3 loaded=0
+map region visible=55 loaded=53 missing=0 failed=2
+PASS

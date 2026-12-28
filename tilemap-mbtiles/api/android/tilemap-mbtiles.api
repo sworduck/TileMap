@@ -1,0 +1,136 @@
+public final class dev/tilemap/MbTilesArchive {
+	public static final field $stable I
+	public final fun getInfo ()Ldev/tilemap/MbTilesInfo;
+	public final fun getInitialCenter ()Ldev/tilemap/GeoPoint;
+	public final fun getInitialZoom ()D
+	public final fun getSource ()Ldev/tilemap/TileSource;
+}
+
+public final class dev/tilemap/MbTilesError : java/lang/Enum {
+	public static final field Closed Ldev/tilemap/MbTilesError;
+	public static final field Empty Ldev/tilemap/MbTilesError;
+	public static final field FileUnavailable Ldev/tilemap/MbTilesError;
+	public static final field InvalidArchive Ldev/tilemap/MbTilesError;
+	public static final field InvalidGrid Ldev/tilemap/MbTilesError;
+	public static final field ReadFailed Ldev/tilemap/MbTilesError;
+	public static final field TileTooLarge Ldev/tilemap/MbTilesError;
+	public static final field UnsupportedFormat Ldev/tilemap/MbTilesError;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/MbTilesError;
+	public static fun values ()[Ldev/tilemap/MbTilesError;
+}
+
+public final class dev/tilemap/MbTilesException : dev/tilemap/TileLoadException {
+	public static final field $stable I
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Ldev/tilemap/MbTilesError;
+	public final fun getSampleExhausted ()Z
+}
+
+public final class dev/tilemap/MbTilesFormat : java/lang/Enum {
+	public static final field Jpeg Ldev/tilemap/MbTilesFormat;
+	public static final field Png Ldev/tilemap/MbTilesFormat;
+	public static final field WebP Ldev/tilemap/MbTilesFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/MbTilesFormat;
+	public static fun values ()[Ldev/tilemap/MbTilesFormat;
+}
+
+public final class dev/tilemap/MbTilesInfo {
+	public static final field $stable I
+	public final fun getAttribution ()Ljava/lang/String;
+	public final fun getBounds ()Ldev/tilemap/MapBounds;
+	public final fun getFormat ()Ldev/tilemap/MbTilesFormat;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getRows ()Ldev/tilemap/MbTilesRows;
+	public final fun getTileSize ()I
+	public final fun getZoomRange ()Lkotlin/ranges/IntRange;
+}
+
+public final class dev/tilemap/MbTilesKt {
+	public static final fun rememberMbTiles (Ljava/io/File;Ldev/tilemap/MbTilesOptions;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/MbTilesState;
+	public static final fun rememberMbTiles (Ljava/io/File;Ldev/tilemap/MbTilesSearch;Ldev/tilemap/MbTilesOptions;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/MbTilesState;
+	public static final fun withMbTiles (Ljava/io/File;Ldev/tilemap/MbTilesOptions;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun withMbTiles (Ljava/io/File;Ldev/tilemap/MbTilesSearch;Ldev/tilemap/MbTilesOptions;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun withMbTiles$default (Ljava/io/File;Ldev/tilemap/MbTilesOptions;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun withMbTiles$default (Ljava/io/File;Ldev/tilemap/MbTilesSearch;Ldev/tilemap/MbTilesOptions;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class dev/tilemap/MbTilesOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ldev/tilemap/MbTilesRows;Lkotlin/ranges/IntRange;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ldev/tilemap/MbTilesRows;Lkotlin/ranges/IntRange;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/tilemap/MbTilesRows;
+	public final fun component2 ()Lkotlin/ranges/IntRange;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()I
+	public final fun copy (Ldev/tilemap/MbTilesRows;Lkotlin/ranges/IntRange;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;I)Ldev/tilemap/MbTilesOptions;
+	public static synthetic fun copy$default (Ldev/tilemap/MbTilesOptions;Ldev/tilemap/MbTilesRows;Lkotlin/ranges/IntRange;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Ldev/tilemap/MbTilesOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMaxTileBytes ()I
+	public final fun getRevision ()Ljava/lang/String;
+	public final fun getRows ()Ldev/tilemap/MbTilesRows;
+	public final fun getTileSize ()Ljava/lang/Integer;
+	public final fun getZoomRange ()Lkotlin/ranges/IntRange;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/MbTilesRows : java/lang/Enum {
+	public static final field Tms Ldev/tilemap/MbTilesRows;
+	public static final field Xyz Ldev/tilemap/MbTilesRows;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/MbTilesRows;
+	public static fun values ()[Ldev/tilemap/MbTilesRows;
+}
+
+public final class dev/tilemap/MbTilesSearch {
+	public static final field $stable I
+	public static final field Companion Ldev/tilemap/MbTilesSearch$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/Integer;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Integer;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/Integer;Ljava/lang/Long;)Ldev/tilemap/MbTilesSearch;
+	public static synthetic fun copy$default (Ldev/tilemap/MbTilesSearch;Ljava/lang/Integer;Ljava/lang/Long;ILjava/lang/Object;)Ldev/tilemap/MbTilesSearch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxAdditionalBytes ()Ljava/lang/Long;
+	public final fun getMaxAdditionalTiles ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/MbTilesSearch$Companion {
+	public final fun getDefault ()Ldev/tilemap/MbTilesSearch;
+	public final fun getExhaustive ()Ldev/tilemap/MbTilesSearch;
+	public final fun getQuick ()Ldev/tilemap/MbTilesSearch;
+}
+
+public abstract interface class dev/tilemap/MbTilesState {
+}
+
+public final class dev/tilemap/MbTilesState$Failed : dev/tilemap/MbTilesState {
+	public static final field $stable I
+	public final fun getReason ()Ldev/tilemap/MbTilesError;
+	public final fun getRetry ()Lkotlin/jvm/functions/Function0;
+	public final fun getSampleExhausted ()Z
+}
+
+public final class dev/tilemap/MbTilesState$Loading : dev/tilemap/MbTilesState {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/tilemap/MbTilesState$Loading;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/MbTilesState$Ready : dev/tilemap/MbTilesState {
+	public static final field $stable I
+	public final fun getArchive ()Ldev/tilemap/MbTilesArchive;
+}
+

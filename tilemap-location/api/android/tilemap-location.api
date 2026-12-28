@@ -1,0 +1,69 @@
+public final class dev/tilemap/location/AndroidLocationKt {
+	public static final fun rememberAndroidLocation (ZLdev/tilemap/location/AndroidLocationOptions;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/location/AndroidLocationState;
+}
+
+public final class dev/tilemap/location/AndroidLocationOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (JFJZFFLdev/tilemap/location/AndroidLocationProvider;)V
+	public synthetic fun <init> (JFJZFFLdev/tilemap/location/AndroidLocationProvider;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()F
+	public final fun component3 ()J
+	public final fun component4 ()Z
+	public final fun component5 ()F
+	public final fun component6 ()F
+	public final fun component7 ()Ldev/tilemap/location/AndroidLocationProvider;
+	public final fun copy (JFJZFFLdev/tilemap/location/AndroidLocationProvider;)Ldev/tilemap/location/AndroidLocationOptions;
+	public static synthetic fun copy$default (Ldev/tilemap/location/AndroidLocationOptions;JFJZFFLdev/tilemap/location/AndroidLocationProvider;ILjava/lang/Object;)Ldev/tilemap/location/AndroidLocationOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIntervalMillis ()J
+	public final fun getMaxAgeMillis ()J
+	public final fun getMaxBearingErrorDegrees ()F
+	public final fun getMinBearingSpeedMetersPerSecond ()F
+	public final fun getMinDistanceMeters ()F
+	public final fun getProvider ()Ldev/tilemap/location/AndroidLocationProvider;
+	public final fun getUseLastKnown ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/location/AndroidLocationProvider : java/lang/Enum {
+	public static final field Automatic Ldev/tilemap/location/AndroidLocationProvider;
+	public static final field Fused Ldev/tilemap/location/AndroidLocationProvider;
+	public static final field Gps Ldev/tilemap/location/AndroidLocationProvider;
+	public static final field Network Ldev/tilemap/location/AndroidLocationProvider;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/location/AndroidLocationProvider;
+	public static fun values ()[Ldev/tilemap/location/AndroidLocationProvider;
+}
+
+public final class dev/tilemap/location/AndroidLocationState {
+	public static final field $stable I
+	public final fun getAccess ()Ldev/tilemap/location/LocationAccess;
+	public final fun getLocation ()Ldev/tilemap/UserLocation;
+	public final fun getStatus ()Ldev/tilemap/location/LocationStatus;
+}
+
+public final class dev/tilemap/location/LocationAccess : java/lang/Enum {
+	public static final field Approximate Ldev/tilemap/location/LocationAccess;
+	public static final field None Ldev/tilemap/location/LocationAccess;
+	public static final field Precise Ldev/tilemap/location/LocationAccess;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/location/LocationAccess;
+	public static fun values ()[Ldev/tilemap/location/LocationAccess;
+}
+
+public final class dev/tilemap/location/LocationStatus : java/lang/Enum {
+	public static final field Available Ldev/tilemap/location/LocationStatus;
+	public static final field Disabled Ldev/tilemap/location/LocationStatus;
+	public static final field Inactive Ldev/tilemap/location/LocationStatus;
+	public static final field PermissionRequired Ldev/tilemap/location/LocationStatus;
+	public static final field Stale Ldev/tilemap/location/LocationStatus;
+	public static final field Unavailable Ldev/tilemap/location/LocationStatus;
+	public static final field Waiting Ldev/tilemap/location/LocationStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/location/LocationStatus;
+	public static fun values ()[Ldev/tilemap/location/LocationStatus;
+}
+

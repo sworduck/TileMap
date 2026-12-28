@@ -1,0 +1,37 @@
+// MapComposeMP 1.1.7, Pierre Laurence and contributors, Apache-2.0.
+// Modified by TileMap: private namespace and internal visibility. See ENGINE.md.
+package dev.tilemap.internal.engine.core
+
+import dev.tilemap.TileError
+import kotlinx.io.RawSource
+
+/**
+ * Defines how tiles should be fetched. It must be supplied as part of the configuration of
+ * MapCompose.
+ *
+ * The [getTileStream] method implementation may suspend, but it isn't required (e.g, it isn't
+ * required to switch context using withContext(Dispatcher.IO) { .. }) as MapCompose does that
+ * already. The [getTileStream] method is declared using the suspend modifier, as it is sometimes
+ * useful to provide an implementation which suspends.
+ *
+ * There's no tile caching by default - this is an implementation detail of the supplied
+ * [TileStreamProvider].
+ *
+ * If [getTileStream] returns null, the tile won't be rendered.
+ * The library does not handle exceptions thrown from [getTileStream]. Such errors are treated as
+ * unrecoverable failures.
+ *
+ * The returned [RawSource] is owned by MapCompose, which closes it once the tile has been decoded.
+ * Implementations must not close it themselves, and must not retain a reference to it.
+ */
+internal fun interface TileStreamProvider {
+    suspend fun getTileStream(row: Int, col: Int, zoomLvl: Int): RawSource?
+    suspend fun readTile(spec: TileSpec, outcome: ReadOutcome): RawSource? =
+        getTileStream(spec.row, spec.col, spec.zoom)
+    suspend fun invalidImage(spec: TileSpec, outcome: ReadOutcome) {}
+}
+
+internal class ReadOutcome {
+    var error: TileError? = null
+    var discardInvalid: (suspend () -> Unit)? = null
+}

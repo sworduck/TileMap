@@ -1,0 +1,55 @@
+// MapComposeMP 1.1.7, Pierre Laurence and contributors, Apache-2.0.
+// Modified by TileMap: private namespace and internal visibility. See ENGINE.md.
+package dev.tilemap.internal.engine.ui.view
+
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+
+internal actual class PaintPlatform(
+    val paint: Paint
+)
+
+internal actual fun makePaintPlatform(): PaintPlatform {
+    return PaintPlatform(
+        Paint().apply { isAntiAlias = false }
+    )
+}
+
+internal actual fun updateFilterBitmap(paintPlatform: PaintPlatform, isFilteringBitmap: () -> Boolean) {
+    paintPlatform.paint.filterQuality = if (isFilteringBitmap()) FilterQuality.Low else FilterQuality.None
+}
+
+internal actual fun setTilePaintProperties(
+    paintPlatform: PaintPlatform,
+    alpha: Float,
+    colorFilter: ColorFilter?
+) {
+    paintPlatform.paint.apply {
+        this.alpha = alpha
+        this.colorFilter = colorFilter
+    }
+}
+
+internal actual fun drawTileIntoCanvas(
+    canvas: Canvas,
+    bitmap: ImageBitmap,
+    paintPlatform: PaintPlatform,
+    l: Int,
+    t: Int,
+    tileScaled: Int,
+    x0: Int,
+    y0: Int
+) {
+    canvas.drawImageRect(
+        bitmap,
+        /* The change of referential is done by offsetting coordinates by (x0, y0) */
+        dstOffset = IntOffset(l - x0, t - y0),
+        dstSize = IntSize(width = tileScaled, height = tileScaled),
+        paint = paintPlatform.paint
+    )
+}

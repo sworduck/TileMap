@@ -1,0 +1,4 @@
+Includes MapComposeMP 1.1.7 by Pierre Laurence and contributors.
+https://github.com/p-lr/MapComposeMP
+Apache License, Version 2.0. Modified for TileMap: private package, visibility,
+compiler opt-ins, overlay default, gesture handling and visible tile prioritization.

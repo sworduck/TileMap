@@ -1,0 +1,14 @@
+<idea-plugin>
+ <id>dev.tilemap.study.import</id>
+ <name>TileMap headless import verification</name>
+ <version>1.0</version>
+ <vendor>TileMap study</vendor>
+ <dependencies>
+   <module name="intellij.platform.warmup"/>
+   <module name="intellij.platform.backend"/>
+   <plugin id="org.jetbrains.android"/>
+ </dependencies>
+ <extensions defaultExtensionNs="com.intellij">
+   <projectIndexesWarmupSupport implementation="tilemap.study.CheckImport"/>
+ </extensions>
+</idea-plugin>

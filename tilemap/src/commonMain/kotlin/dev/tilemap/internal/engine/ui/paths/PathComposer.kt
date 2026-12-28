@@ -1,0 +1,422 @@
+// MapComposeMP 1.1.7, Pierre Laurence and contributors, Apache-2.0.
+// Modified by TileMap: private namespace and internal visibility. See ENGINE.md.
+package dev.tilemap.internal.engine.ui.paths
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.PaintingStyle
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.PathEffect.Companion.dashPathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
+import dev.tilemap.internal.engine.ui.layout.grid
+import dev.tilemap.internal.engine.ui.paths.model.Cap
+import dev.tilemap.internal.engine.ui.paths.model.PatternItem
+import dev.tilemap.internal.engine.ui.state.DrawablePathState
+import dev.tilemap.internal.engine.ui.state.PathState
+import dev.tilemap.internal.engine.ui.state.ZoomPanRotateState
+import dev.tilemap.internal.engine.utils.Point
+import kotlin.math.abs
+import kotlin.math.ceil
+
+@Composable
+internal fun PathComposer(
+    modifier: Modifier,
+    zoomPRState: ZoomPanRotateState,
+    pathState: PathState
+) {
+    var drawOrder = 0
+    val paths = pathState.declaredOrder?.mapNotNull { pathState.pathState[it] }
+        ?: pathState.pathState.values
+    for (path in paths.sortedBy { it.zIndex }) {
+        key(path.id) {
+            path.drawOrder.update { drawOrder++ }
+            PathCanvas(modifier, zoomPRState, path)
+        }
+    }
+}
+
+@Composable
+internal fun PathCanvas(
+    modifier: Modifier,
+    zoomPRState: ZoomPanRotateState,
+    drawablePathState: DrawablePathState
+) {
+    val offsetAndCount = drawablePathState.offsetAndCount
+    val pathData = drawablePathState.pathData
+
+    /* Scroll values may not be represented accurately using floats (a float has 7 significant
+     * decimal digits, so any number above ~10M isn't represented accurately).
+     * Since the translate function of the Canvas works with floats, we perform a change of
+     * referential so that we only need to translate the canvas by an amount which can be
+     * precisely represented as a float.
+     * For paths, we also need to be mindful not to change the referential too often. */
+    val origin by produceState(
+        initialValue = IntOffset.Zero,
+        key1 = zoomPRState.scale,
+        key2 = zoomPRState.scrollX,
+        key3 = zoomPRState.scrollY
+    ) {
+        val scale = zoomPRState.scale
+
+        val formerX0 = value.x
+        val formerY0 = value.y
+        val x0 = ((ceil(zoomPRState.scrollX / grid) * grid) / scale).toInt()
+        val y0 = ((ceil(zoomPRState.scrollY / grid) * grid) / scale).toInt()
+
+        val shouldUpdate = (abs(x0 - formerX0) * scale > grid) ||
+                (abs(y0 - formerY0) * scale > grid)
+
+        if (shouldUpdate) {
+            value = IntOffset(x0, y0)
+        }
+    }
+
+    /* When epsilon changes, a new path is generated. */
+    val epsilon by remember {
+        derivedStateOf {
+            val scale = zoomPRState.scale
+            val simplify = drawablePathState.simplify
+            if (simplify == 0f) {
+                0.0
+            } else {
+                simplify / scale
+            }
+        }
+    }
+
+    val pathWithOrigin by produceState<PathWithOrigin?>(
+        /* Only affects the very first value.
+         * During the computation of a new value, the state holds the last computed value. */
+        initialValue = null,
+        keys = arrayOf(
+            pathData,
+            offsetAndCount,
+            epsilon,
+            origin,
+            drawablePathState.simplify
+        )
+    ) {
+        val x0 = origin.x
+        val y0 = origin.y
+        val ep = epsilon
+        value = withContext(Dispatchers.Default) {
+            generatePath(
+                pathData = pathData,
+                offset = offsetAndCount.x,
+                count = offsetAndCount.y,
+                epsilon = ep,
+                x0 = x0,
+                y0 = y0,
+                onNewDecimatedPath = { drawablePathState.currentDecimatedPath.value = it }
+            )
+        }
+    }
+
+    val path = pathWithOrigin ?: return
+
+    val widthPx = with(LocalDensity.current) {
+        drawablePathState.width.toPx()
+    }
+
+    val density = LocalDensity.current
+    val dashPathEffect = remember(drawablePathState.pattern, widthPx, zoomPRState.scale, density) {
+        drawablePathState.pattern?.let {
+            makePathEffect(it, strokeWidthPx = widthPx, scale = zoomPRState.scale.toFloat(), density)
+        }
+    }
+
+    val paint = remember(
+        dashPathEffect,
+        drawablePathState.color,
+        drawablePathState.cap,
+        widthPx,
+        zoomPRState.scale
+    ) {
+        Paint().apply {
+            style = PaintingStyle.Stroke
+            isAntiAlias = pathAntiAlias
+            strokeJoin = StrokeJoin.Round
+            this.color = drawablePathState.color
+            strokeCap = when (drawablePathState.cap) {
+                Cap.Butt -> StrokeCap.Companion.Butt
+                Cap.Round -> StrokeCap.Companion.Round
+                Cap.Square -> StrokeCap.Companion.Square
+            }
+            pathEffect = dashPathEffect
+            strokeWidth = (widthPx / zoomPRState.scale).toFloat()
+        }
+    }
+
+    val fillPaint = remember(
+        drawablePathState.fillColor,
+    ) {
+        Paint().apply {
+            style = PaintingStyle.Fill
+            this.color = drawablePathState.fillColor ?: Color.Transparent
+        }
+    }
+
+    Canvas(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Color.Transparent)
+    ) {
+        withTransform({
+            /* Geometric transformations seem to be applied in reversed order of declaration */
+            rotate(
+                degrees = zoomPRState.rotation,
+                pivot = Offset(
+                    x = (zoomPRState.pivotX).toFloat(),
+                    y = (zoomPRState.pivotY).toFloat()
+                )
+            )
+            translate(
+                left = (-zoomPRState.scrollX + path.origin.x * zoomPRState.scale).toFloat(),
+                top = (-zoomPRState.scrollY + path.origin.y * zoomPRState.scale).toFloat()
+            )
+            scale(scale = zoomPRState.scale.toFloat(), Offset.Zero)
+        }) {
+            with(drawablePathState) {
+                if (visible) {
+                    drawIntoCanvas {
+                        if (drawablePathState.fillColor != null) {
+                            it.drawPath(path.path, fillPaint)
+                        }
+                        it.drawPath(path.path, paint)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Whether paths are stroked with anti-aliasing.
+ * On iOS, Skia has no GPU renderer for anti-aliased strokes (the surface has no MSAA), so it falls
+ * back to rasterizing each path on the CPU on every frame. Without anti-aliasing, strokes are
+ * tessellated on the GPU, and the difference is barely visible on high-density screens.
+ */
+internal expect val pathAntiAlias: Boolean
+
+/**
+ * Once an instance of [PathData] is created, [data] shall not have structural modifications for
+ * subList to work (see [List.subList] doc). */
+internal class PathData internal constructor(
+    internal val data: List<Point>,
+    internal val boundingBox: Pair<Point, Point>     // topLeft, bottomRight
+) {
+    val size: Int
+        get() = data.size
+}
+
+/**
+ * This class isn't thread-safe.
+ * Public methods shouldn't be invoked concurrently.
+ */
+@Suppress("unused")
+internal class PathDataBuilder internal constructor(
+    private val fullWidth: Int,
+    private val fullHeight: Int
+) {
+    private val points = mutableListOf<Point>()
+    private var xMin: Double? = null
+    private var xMax: Double? = null
+    private var yMin: Double? = null
+    private var yMax: Double? = null
+
+    /**
+     * Add a point to the path. Values are relative coordinates (in range [0f..1f]).
+     */
+    fun addPoint(x: Double, y: Double) = apply {
+        points.add(createPoint(x, y))
+    }
+
+    /**
+     * Add points to the path. Values are relative coordinates (in range [0f..1f]).
+     */
+    fun addPoints(points: List<Pair<Double, Double>>) = apply {
+        this.points += points.map { (x, y) -> createPoint(x, y) }
+    }
+
+    private fun createPoint(x: Double, y: Double): Point {
+        return Point(x * fullWidth, y * fullHeight).also {
+            updateBoundingBox(it.x, it.y)
+        }
+    }
+
+    private fun updateBoundingBox(x: Double, y: Double) {
+        xMin = xMin?.coerceAtMost(x) ?: x
+        xMax = xMax?.coerceAtLeast(x) ?: x
+        yMin = yMin?.coerceAtMost(y) ?: y
+        yMax = yMax?.coerceAtLeast(y) ?: y
+    }
+
+    fun build(): PathData? {
+        /* If there is only one point, the path has no sense */
+        if (points.size < 2) return null
+
+        val _xMin = xMin
+        val _xMax = xMax
+        val _yMin = yMin
+        val _yMax = yMax
+
+        val bb = if (_xMin != null && _xMax != null && _yMin != null && _yMax != null) {
+            Pair(Point(_xMin, _yMin), Point(_xMax, _yMax))
+        } else return null
+
+        /**
+         * Make a defensive copy (see PathData doc). We don't want structural modifications to
+         * [points] to be visible from the [PathData] instance. */
+        return PathData(points.toList(), bb)
+    }
+}
+
+private fun generatePath(
+    pathData: PathData,
+    offset: Int,
+    count: Int,
+    epsilon: Double,
+    x0: Int,
+    y0: Int,
+    onNewDecimatedPath: (decimatedPath: List<Point>) -> Unit
+): PathWithOrigin {
+    val p = Path()
+    val subList = pathData.data.subList(offset, offset + count)
+    val toRender = if (epsilon > 0f) {
+        runCatching {
+            val out = mutableListOf<Point>()
+            ramerDouglasPeucker(subList, epsilon, out)
+            onNewDecimatedPath(out)
+            out
+        }.getOrElse {
+            subList
+        }
+    } else subList
+
+    for ((i, point) in toRender.withIndex()) {
+        if (i == 0) {
+            p.moveTo((point.x - x0).toFloat(), (point.y - y0).toFloat())
+        } else {
+            p.lineTo((point.x - x0).toFloat(), (point.y - y0).toFloat())
+        }
+    }
+    return PathWithOrigin(p, IntOffset(x0, y0))
+}
+
+internal fun makePathEffect(
+    pattern: List<PatternItem>,
+    strokeWidthPx: Float,
+    scale: Float,
+    density: Density
+): PathEffect? {
+    val data = makeIntervals(pattern, strokeWidthPx, scale, density) ?: return null
+    return dashPathEffect(data.intervals, data.phase)
+}
+
+internal fun concatGap(pattern: List<PatternItem>): List<PatternItem> {
+    return buildList {
+        var gap = 0.dp
+        for (item in pattern) {
+            if (item is PatternItem.Gap) {
+                gap += item.length
+            } else {
+                if (gap.value > 0f) {
+                    add(PatternItem.Gap(gap))
+                }
+                gap = 0.dp
+                add(item)
+            }
+        }
+        if (gap.value > 0f) {
+            add(PatternItem.Gap(gap))
+        }
+    }
+}
+
+internal fun makeIntervals(
+    pattern: List<PatternItem>,
+    strokeWidthPx: Float,
+    scale: Float,
+    density: Density
+): DashPathEffectData? {
+    if (pattern.isEmpty()) return null
+
+    // First, concat gaps
+    val concat = concatGap(pattern)
+
+    var phase = 0f
+    val firstItem = concat.firstOrNull() ?: return null
+    val trimmed = if (firstItem is PatternItem.Gap) {
+        phase = with(density) { firstItem.length.toPx() }
+        /* If first item is a gap, remember it as phase and move it to then end of the pattern and
+         * re-concat since the original last item may also be a gap. */
+        concatGap(concat.subList(1, concat.size) + firstItem)
+    } else {
+        concat
+    }
+
+    // If the pattern only contained a gap, ignore the pattern
+    if (trimmed.isEmpty()) return null
+
+    fun MutableList<Float>.addOffInterval(prev: PatternItem) {
+        if (prev is PatternItem.Gap) {
+            add((strokeWidthPx + with(density) { prev.length.toPx() }) / scale)
+        } else {
+            add(strokeWidthPx / scale)
+        }
+    }
+
+    val intervals: FloatArray = buildList {
+        var previousItem: PatternItem? = null
+        // At this stage, trimmed starts either with a Dot or a Dash
+        for (item in trimmed) {
+            val toAdd = when (item) {
+                is PatternItem.Dash -> with(density) { item.length.toPx() } / scale
+                PatternItem.Dot -> 1f
+                is PatternItem.Gap -> null
+            }
+
+            if (toAdd != null) {
+                /* If previous item isn't null, then we're adding a value at an odd index */
+                previousItem?.also { prev ->
+                    addOffInterval(prev)
+                }
+                add(toAdd)
+            }
+            previousItem = item
+        }
+
+        previousItem?.also { prev ->
+            addOffInterval(prev)
+        }
+    }.toFloatArray()
+
+    return DashPathEffectData(intervals, phase)
+}
+
+private data class PathWithOrigin(val path: Path, val origin: IntOffset)
+
+internal class DashPathEffectData(val intervals: FloatArray, val phase: Float)

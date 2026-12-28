@@ -1,0 +1,130 @@
+# TileMap
+
+[Русская документация](README.ru.md) · [Android quick start](#android-quick-start) · [Examples](docs/examples.md) · [API reference](docs/api.md) · [Compare libraries](docs/comparison.md)
+
+Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a floor plan or a local archive. Put your own composables on the map, group nearby markers and let people edit a route. The map renders in Compose without `AndroidView`.
+
+<p align="center">
+  <img src="docs/media/river.gif" width="31%" alt="Changing stops on the River Walk route">
+  <img src="docs/media/offline.png" width="31%" alt="Offline map from a raster MBTiles archive">
+  <img src="docs/media/editor.png" width="31%" alt="Editing route vertices in Compose">
+</p>
+
+**[River Walk](examples/showcase/README.md)** demonstrates a clickable route, offline MBTiles and an editable line on a fictional map. The blue dot is simulated. Only the Live tab requests online tiles.
+
+## Android quick start
+
+**Status** · `0.1.0-SNAPSHOT` is a local preview. The coordinates below require a local Maven repository. This version has not been published to Maven Central.
+
+Use a regular Android app with Compose. **No Kotlin Multiplatform plugin is required.** The tested Android configuration uses `minSdk 24`, `compileSdk 36`, Gradle 8.14.9 and AGP 8.13.2. See the [Kotlin and R8 settings](docs/compatibility.md) for that combination.
+
+1. Copy `repository/` from the generated River Walk project or the TileMap Maven bundle next to your app's root `settings.gradle.kts`. Starting from a checkout? [Build the repository locally](#build-from-source).
+2. Add the block below inside `dependencyResolutionManagement.repositories` in `settings.gradle.kts`. Keep `google()` and `mavenCentral()` for the other dependencies.
+
+~~~kotlin
+exclusiveContent {
+    forRepository { maven { url = uri("repository") } }
+    filter { includeGroup("dev.tilemap") }
+}
+~~~
+
+3. Add this line to `dependencies` in `app/build.gradle.kts` and sync Gradle. It brings in the core module and the Android internet permission.
+
+~~~kotlin
+implementation("dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT")
+~~~
+
+4. Paste the following code after your Kotlin package declaration. Call `MoscowMap()` or `WorldMap()` from `setContent`.
+
+~~~kotlin
+// QuickStart.kt
+import androidx.compose.runtime.Composable
+import dev.tilemap.GeoPoint
+import dev.tilemap.OsmMap
+
+@Composable
+fun MoscowMap() = OsmMap(center = GeoPoint(55.7512, 37.6184), zoom = 12.0)
+
+@Composable
+fun WorldMap() = OsmMap()
+~~~
+
+The standard OpenStreetMap endpoint needs no API key. On Android, `OsmMap` supplies an app-specific User-Agent, a disk cache and visible attribution. Keep the credit visible and follow the [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/). Use an authorized offline dataset for downloadable maps.
+
+## Choose the modules
+
+Use `dev.tilemap:<artifact>:0.1.0-SNAPSHOT` for each row you need. Each add-on brings in `tilemap`. For a local source or your own transport, start with the core alone.
+
+| Artifact | Use it for | Android | Desktop JVM |
+| --- | --- | :---: | :---: |
+| [`tilemap`](docs/examples.md#local-tiles-and-markers) | Custom tiles, camera, clusters, overlays and shapes | ✓ | ✓ |
+| [`tilemap-ktor`](docs/examples.md#online-tiles) | OSM, HTTPS templates, caching and retry | ✓ | ✓ |
+| [`tilemap-roads`](docs/examples.md#clickable-roads) | Large line collections and picking a road | ✓ | ✓ |
+| [`tilemap-editor`](docs/examples.md#edit-geometry) | Lines and polygons, validation, undo and redo | ✓ | ✓ |
+| [`tilemap-mbtiles`](docs/examples.md#offline-archives) | Local raster MBTiles files | ✓ | — |
+| [`tilemap-location`](docs/examples.md#foreground-location) | Android foreground location updates | ✓ | — |
+
+In a Kotlin Multiplatform app targeting Android and Desktop JVM, add the shared artifacts to `commonMain.dependencies` and Android adapters to `androidMain.dependencies`. A plain Android app puts all dependencies in `app`. [Compatibility matrix](docs/compatibility.md) · [Desktop projects](desktop-only/README.md)
+
+## Clickable markers
+
+Pass a list of places. The stable ID preserves the selection across list updates. The selected name is ordinary Compose UI outside the map.
+
+~~~kotlin
+// PlacesMap.kt
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import dev.tilemap.GeoPoint
+import dev.tilemap.OsmMap
+
+data class PlacePin(val id: Long, val name: String, val point: GeoPoint)
+
+@Composable
+fun PlacesMap(places: List<PlacePin>) {
+    val selected = remember { mutableStateOf<Long?>(null) }
+    Box {
+        OsmMap(center = GeoPoint(55.7512, 37.6184), zoom = 12.0) {
+            markers(
+                items = places,
+                key = { "place:" + it.id },
+                position = { it.point },
+                contentDescription = { it.name },
+                onClick = { selected.value = it.id }
+            )
+        }
+        places.firstOrNull { it.id == selected.value }?.let {
+            BasicText(it.name, Modifier.background(Color.White).padding(12.dp))
+        }
+    }
+}
+~~~
+
+For dense datasets see [clustering](README.ru.md#кластеры) and [zoom visibility](README.ru.md#видимость-по-масштабу). For a complete offline route, see [Routes.kt](examples/showcase/Routes.kt).
+
+## Build from source
+
+Use JDK 21, Python 3.11+ and [the SDK packages used in CI](.github/workflows/verify.yml), including Android platforms 36 and 37.0. The library checkout uses its own Gradle wrapper. The generated Android project uses Gradle 8.
+
+Run these commands in PowerShell at the checkout root. Pick a fresh output directory for River Walk.
+
+~~~powershell
+.\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
+python -B tools/pin_local.py
+python -B examples/showcase/prepare.py build/river-walk --repo android-only/repository
+~~~
+
+Open `build/river-walk` as a standalone Android Studio project, or copy `android-only/repository` into an existing project. For a portable Maven ZIP, run `python -B tools/maven_bundle.py` after the local publication. [Generate the HTML reference](docs/api.md) · [Run the checks](CONTRIBUTING.md)
+
+## Project
+
+[Release rehearsal](tools/release/README.md) · [Changes](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+Original TileMap code uses the [MIT License](LICENSE). TileMap includes a [modified MapComposeMP engine](ENGINE.md) and adapted third-party code. Keep the [notices](NOTICE) and [Apache 2.0 terms](LICENSES/Apache-2.0.txt) with redistributions. [Dependency inventory](docs/dependencies.csv)

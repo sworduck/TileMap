@@ -1,0 +1,32 @@
+[
+  {
+    "group": "org.jetbrains.dokka",
+    "name": "dokka-cli",
+    "version": "2.3.0",
+    "sha256": "9c9e05b3cf19e8f794064e8290180f709721189317821ec0a7968598b8f3b422"
+  },
+  {
+    "group": "org.jetbrains.dokka",
+    "name": "dokka-base",
+    "version": "2.3.0",
+    "sha256": "25f9cce85729aa04d5f906cd67cbac3cdf43e144899cd5344b31355e4700c397"
+  },
+  {
+    "group": "org.jetbrains.dokka",
+    "name": "analysis-kotlin-symbols",
+    "version": "2.3.0",
+    "sha256": "8989b3b175eb06d5107273b5848b4d9f0c02fe2f4f905df22f4eb2979898a3d6"
+  },
+  {
+    "group": "org.jetbrains.kotlinx",
+    "name": "kotlinx-html-jvm",
+    "version": "0.8.0",
+    "sha256": "712184b0733445f05d2bea8051330c73de3abd9b393be0af304b77b7cee12f14"
+  },
+  {
+    "group": "org.freemarker",
+    "name": "freemarker",
+    "version": "2.3.31",
+    "sha256": "68ecb4c5aa4934b7b50c38b0e495d7589e52dfb9d28b964ac2008b72090bfaae"
+  }
+]

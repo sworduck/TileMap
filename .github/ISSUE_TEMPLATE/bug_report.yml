@@ -1,0 +1,70 @@
+name: "Bug report"
+description: "Report a reproducible functional or build problem."
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns follow SECURITY.md privately. Remove tokens, private URLs, actual locations and device identifiers."
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Project type
+      multiple: true
+      options:
+        - Android without KMP
+        - Android in KMP
+        - Desktop JVM
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: modules
+    attributes:
+      label: Affected modules
+      multiple: true
+      options:
+        - tilemap
+        - tilemap-ktor
+        - tilemap-roads
+        - tilemap-editor
+        - tilemap-mbtiles
+        - tilemap-location
+        - Samples or tooling
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Versions and environment"
+      description: "TileMap revision, device model or emulator, OS, Gradle, AGP if applicable, Kotlin, Compose, debug or release and R8 settings."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce"
+      description: "Describe a minimal sequence. Prefer a small example using synthetic tiles or the River Walk app."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior"
+      description: "What did you expect after the last step?"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Observed behavior"
+      description: "What happened instead? Include only sanitized errors or a short stack trace."
+    validations:
+      required: true
+  - type: input
+    id: regression
+    attributes:
+      label: "Last known working version"
+      description: "Include a version or revision if available."
+    validations:
+      required: false

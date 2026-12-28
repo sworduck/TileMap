@@ -1,0 +1,70 @@
+name: "Performance report"
+description: "Report slow frames, memory growth or excessive tile work."
+title: "[Performance] "
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns follow SECURITY.md privately. Remove tokens, private URLs, actual locations and device identifiers."
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Project type
+      multiple: true
+      options:
+        - Android without KMP
+        - Android in KMP
+        - Desktop JVM
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: modules
+    attributes:
+      label: Affected modules
+      multiple: true
+      options:
+        - tilemap
+        - tilemap-ktor
+        - tilemap-roads
+        - tilemap-editor
+        - tilemap-mbtiles
+        - tilemap-location
+        - Samples or tooling
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Versions and environment"
+      description: "TileMap revision, device model or emulator, OS, Gradle, AGP if applicable, Kotlin, Compose, debug or release and R8 settings."
+    validations:
+      required: true
+  - type: textarea
+    id: scene
+    attributes:
+      label: "Scene and data size"
+      description: "Include tile size, viewport, zoom, feature and vertex counts, visible count, clustering, cache state and source type."
+    validations:
+      required: true
+  - type: textarea
+    id: sequence
+    attributes:
+      label: "Reproduction steps"
+      description: "Describe actions and duration. Separate first load, steady motion and idle behavior."
+    validations:
+      required: true
+  - type: textarea
+    id: measurement
+    attributes:
+      label: "Observed and expected results"
+      description: "Include units, measurement method, repeat count and a baseline where available. A qualitative report is also useful."
+    validations:
+      required: true
+  - type: textarea
+    id: profile
+    attributes:
+      label: "Additional evidence"
+      description: "Share only sanitized summaries or a minimal local fixture. Keep raw traces private."
+    validations:
+      required: false

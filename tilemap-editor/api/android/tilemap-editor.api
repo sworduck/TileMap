@@ -1,0 +1,475 @@
+public final class dev/tilemap/editor/DraftVersion {
+	public static final field $stable I
+	public final fun getNumber ()J
+}
+
+public final class dev/tilemap/editor/EditCheck {
+	public static final field $stable I
+	public final fun getCandidate ()Ldev/tilemap/editor/EditGeometry;
+}
+
+public final class dev/tilemap/editor/EditGeometry {
+	public static final field $stable I
+	public static final field Companion Ldev/tilemap/editor/EditGeometry$Companion;
+	public final fun getHoles ()Ljava/util/List;
+	public final fun getMain ()Ldev/tilemap/editor/VertexPath;
+	public final fun getPaths ()Ljava/util/List;
+	public final fun isPolygon ()Z
+}
+
+public final class dev/tilemap/editor/EditGeometry$Companion {
+	public final fun line (Ldev/tilemap/editor/VertexPath;)Ldev/tilemap/editor/EditGeometry;
+	public final fun line (Ljava/util/List;)Ldev/tilemap/editor/EditGeometry;
+	public final fun polygon (Ldev/tilemap/editor/VertexPath;Ljava/util/List;)Ldev/tilemap/editor/EditGeometry;
+	public final fun polygon (Ljava/util/List;Ljava/util/List;)Ldev/tilemap/editor/EditGeometry;
+	public static synthetic fun polygon$default (Ldev/tilemap/editor/EditGeometry$Companion;Ldev/tilemap/editor/VertexPath;Ljava/util/List;ILjava/lang/Object;)Ldev/tilemap/editor/EditGeometry;
+	public static synthetic fun polygon$default (Ldev/tilemap/editor/EditGeometry$Companion;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/tilemap/editor/EditGeometry;
+}
+
+public final class dev/tilemap/editor/EditGeometryKt {
+	public static final fun Vertex (Ljava/lang/String;Ljava/lang/Object;)Ldev/tilemap/editor/Vertex;
+}
+
+public final class dev/tilemap/editor/EditResult : java/lang/Enum {
+	public static final field Applied Ldev/tilemap/editor/EditResult;
+	public static final field Busy Ldev/tilemap/editor/EditResult;
+	public static final field Checking Ldev/tilemap/editor/EditResult;
+	public static final field Conflict Ldev/tilemap/editor/EditResult;
+	public static final field DuplicateId Ldev/tilemap/editor/EditResult;
+	public static final field DuplicatePoint Ldev/tilemap/editor/EditResult;
+	public static final field NoChange Ldev/tilemap/editor/EditResult;
+	public static final field Rejected Ldev/tilemap/editor/EditResult;
+	public static final field Stale Ldev/tilemap/editor/EditResult;
+	public static final field TooFewVertices Ldev/tilemap/editor/EditResult;
+	public static final field UnknownTarget Ldev/tilemap/editor/EditResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/editor/EditResult;
+	public static fun values ()[Ldev/tilemap/editor/EditResult;
+}
+
+public final class dev/tilemap/editor/EditSave {
+	public static final field $stable I
+	public final fun getBaseRevision ()J
+	public final fun getGeometry ()Ldev/tilemap/editor/EditGeometry;
+}
+
+public abstract interface class dev/tilemap/editor/EditSelection {
+}
+
+public final class dev/tilemap/editor/EditSelection$Edge : dev/tilemap/editor/EditSelection {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Ldev/tilemap/editor/EditSelection$Edge;
+	public static synthetic fun copy$default (Ldev/tilemap/editor/EditSelection$Edge;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ldev/tilemap/editor/EditSelection$Edge;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLeftId ()Ljava/lang/String;
+	public final fun getRightId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/EditSelection$Path : dev/tilemap/editor/EditSelection {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/tilemap/editor/EditSelection$Path;
+	public static synthetic fun copy$default (Ldev/tilemap/editor/EditSelection$Path;Ljava/lang/String;ILjava/lang/Object;)Ldev/tilemap/editor/EditSelection$Path;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/EditSelection$Vertex : dev/tilemap/editor/EditSelection {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/tilemap/editor/EditSelection$Vertex;
+	public static synthetic fun copy$default (Ldev/tilemap/editor/EditSelection$Vertex;Ljava/lang/String;ILjava/lang/Object;)Ldev/tilemap/editor/EditSelection$Vertex;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/EditorButtonKt {
+	public static final fun EditorButton (Landroidx/compose/foundation/layout/RowScope;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/tilemap/editor/EditorCheckpoint {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;JLdev/tilemap/editor/EditGeometry;Ldev/tilemap/editor/EditGeometry;Ldev/tilemap/editor/EditSelection;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/Collection;JZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;JLdev/tilemap/editor/EditGeometry;Ldev/tilemap/editor/EditGeometry;Ldev/tilemap/editor/EditSelection;Ljava/util/Collection;Ljava/util/Collection;Ljava/util/Collection;JZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun committed (J)Ldev/tilemap/editor/EditorCheckpoint;
+	public final fun getBaseRevision ()J
+	public final fun getBaseline ()Ldev/tilemap/editor/EditGeometry;
+	public final fun getGeometry ()Ldev/tilemap/editor/EditGeometry;
+	public final fun getNextId ()J
+	public final fun getObjectId ()Ljava/lang/String;
+	public final fun getReadOnly ()Z
+	public final fun getRedo ()Ljava/util/List;
+	public final fun getReservedIds ()Ljava/util/List;
+	public final fun getSelection ()Ldev/tilemap/editor/EditSelection;
+	public final fun getSpaceId ()Ljava/lang/String;
+	public final fun getUndo ()Ljava/util/List;
+	public final fun restore (Ljava/lang/String;Ldev/tilemap/MapSpace;JIZLkotlin/jvm/functions/Function1;)Ldev/tilemap/editor/GeometryEditor;
+	public static synthetic fun restore$default (Ldev/tilemap/editor/EditorCheckpoint;Ljava/lang/String;Ldev/tilemap/MapSpace;JIZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/tilemap/editor/GeometryEditor;
+}
+
+public final class dev/tilemap/editor/EditorHandleSettings {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (IZFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IZFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Z
+	public final fun component3-D9Ej5fM ()F
+	public final fun component4-D9Ej5fM ()F
+	public final fun copy-4j6BHR0 (IZFF)Ldev/tilemap/editor/EditorHandleSettings;
+	public static synthetic fun copy-4j6BHR0$default (Ldev/tilemap/editor/EditorHandleSettings;IZFFILjava/lang/Object;)Ldev/tilemap/editor/EditorHandleSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxVertexHandles ()I
+	public final fun getMinEdgeLength-D9Ej5fM ()F
+	public final fun getMinHandleSpacing-D9Ej5fM ()F
+	public final fun getShowMidpoints ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/EditorLineRendering : java/lang/Enum {
+	public static final field MapDefault Ldev/tilemap/editor/EditorLineRendering;
+	public static final field SharedCanvas Ldev/tilemap/editor/EditorLineRendering;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/editor/EditorLineRendering;
+	public static fun values ()[Ldev/tilemap/editor/EditorLineRendering;
+}
+
+public final class dev/tilemap/editor/EditorMapKt {
+	public static final fun EditorToolbar (Ldev/tilemap/editor/PathEditorState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun LineEditorMap (Ldev/tilemap/TileSource;Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/Object;Ldev/tilemap/TileMapState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun PolygonEditorMap (Ldev/tilemap/TileSource;Ljava/util/List;Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/lang/Object;Ldev/tilemap/TileMapState;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/tilemap/editor/EditorPreviewMode : java/lang/Enum {
+	public static final field Overlay Ldev/tilemap/editor/EditorPreviewMode;
+	public static final field Polyline Ldev/tilemap/editor/EditorPreviewMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/editor/EditorPreviewMode;
+	public static fun values ()[Ldev/tilemap/editor/EditorPreviewMode;
+}
+
+public final class dev/tilemap/editor/EditorSession {
+	public static final field $stable I
+	public fun <init> (Ldev/tilemap/editor/GeometryEditor;Ljava/lang/String;Ljava/lang/String;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function3;)V
+	public final fun back (Ldev/tilemap/editor/PathEditorState;)Z
+	public final fun discardAndClose ()Z
+	public final fun getBackupError ()Ljava/lang/String;
+	public final fun getBackupPending ()Z
+	public final fun getConfirmingExit ()Z
+	public final fun getEditor ()Ldev/tilemap/editor/GeometryEditor;
+	public final fun getSaveError ()Ljava/lang/String;
+	public final fun keepEditing ()V
+	public final fun retryBackup ()Lkotlinx/coroutines/Job;
+	public final fun save ()Z
+	public final fun stopWatching ()V
+	public final fun watchDraft ()Lkotlinx/coroutines/Job;
+}
+
+public final class dev/tilemap/editor/EditorStateKt {
+	public static final fun rememberLineEditorState (Ljava/lang/Object;Ldev/tilemap/TileSource;Ldev/tilemap/TileMapState;Ljava/util/List;JILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/PathEditorState;
+	public static final fun rememberPolygonEditorState (Ljava/lang/Object;Ldev/tilemap/TileSource;Ldev/tilemap/TileMapState;Ljava/util/List;Ljava/util/List;JILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/PathEditorState;
+}
+
+public class dev/tilemap/editor/EditorStrings {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun drawing (II)Ljava/lang/String;
+	public fun editing (I)Ljava/lang/String;
+	public fun getAdjacentPoints ()Ljava/lang/String;
+	public fun getCancel ()Ljava/lang/String;
+	public fun getCancelTarget ()Ljava/lang/String;
+	public fun getConfirmTarget ()Ljava/lang/String;
+	public fun getDelete ()Ljava/lang/String;
+	public fun getDifferentPoint ()Ljava/lang/String;
+	public fun getDone ()Ljava/lang/String;
+	public fun getInsert ()Ljava/lang/String;
+	public fun getLineTooShort ()Ljava/lang/String;
+	public fun getNext ()Ljava/lang/String;
+	public fun getOutline ()Ljava/lang/String;
+	public fun getOutsideMap ()Ljava/lang/String;
+	public fun getPicking ()Ljava/lang/String;
+	public fun getPrevious ()Ljava/lang/String;
+	public fun getRedo ()Ljava/lang/String;
+	public fun getRejected ()Ljava/lang/String;
+	public fun getRepeatedPoint ()Ljava/lang/String;
+	public fun getReview ()Ljava/lang/String;
+	public fun getSelected ()Ljava/lang/String;
+	public fun getSplitRoute ()Ljava/lang/String;
+	public fun getTarget ()Ljava/lang/String;
+	public fun getUndo ()Ljava/lang/String;
+	public fun hole (I)Ljava/lang/String;
+	public fun insertAfter (I)Ljava/lang/String;
+	public fun keepPoints (I)Ljava/lang/String;
+	public fun polygonIssue (Ldev/tilemap/editor/PolygonIssue$Kind;)Ljava/lang/String;
+	public fun vertex (I)Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/EditorStringsKt {
+	public static final fun getLocalEditorStrings ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/tilemap/editor/GeometryEditor {
+	public static final field $stable I
+	public fun <init> (Ldev/tilemap/editor/EditGeometry;JIZLdev/tilemap/MapSpace;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ldev/tilemap/editor/EditGeometry;JIZLdev/tilemap/MapSpace;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ldev/tilemap/editor/EditGeometry;Ldev/tilemap/MapSpace;JIZLkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Ldev/tilemap/editor/EditGeometry;Ldev/tilemap/MapSpace;JIZLkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun beginSave ()Ldev/tilemap/editor/EditSave;
+	public final fun cancelCheck ()Ldev/tilemap/editor/EditResult;
+	public final fun checkpoint (Ljava/lang/String;Ljava/lang/String;)Ldev/tilemap/editor/EditorCheckpoint;
+	public final fun discard ()Ldev/tilemap/editor/EditResult;
+	public final fun getBaseRevision ()J
+	public final fun getCanEdit ()Z
+	public final fun getCanRedo ()Z
+	public final fun getCanRemove ()Z
+	public final fun getCanSave ()Z
+	public final fun getCanUndo ()Z
+	public final fun getConflictingRevision ()Ljava/lang/Long;
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getGeometry ()Ldev/tilemap/editor/EditGeometry;
+	public final fun getHistoryLimit ()I
+	public final fun getPendingCheck ()Ldev/tilemap/editor/EditCheck;
+	public final fun getPendingSave ()Ldev/tilemap/editor/EditSave;
+	public final fun getPolygonIssue ()Ldev/tilemap/editor/PolygonIssue;
+	public final fun getPolygonSpace ()Ldev/tilemap/MapSpace;
+	public final fun getRedoCount ()I
+	public final fun getSelection ()Ldev/tilemap/editor/EditSelection;
+	public final fun getUndoCount ()I
+	public final fun getVersion ()Ldev/tilemap/editor/DraftVersion;
+	public final fun insertBetween (Ljava/lang/String;Ljava/lang/String;Ldev/tilemap/editor/Vertex;Ldev/tilemap/editor/DraftVersion;)Ldev/tilemap/editor/EditResult;
+	public static synthetic fun insertBetween$default (Ldev/tilemap/editor/GeometryEditor;Ljava/lang/String;Ljava/lang/String;Ldev/tilemap/editor/Vertex;Ldev/tilemap/editor/DraftVersion;ILjava/lang/Object;)Ldev/tilemap/editor/EditResult;
+	public final fun isDirty ()Z
+	public final fun isReadOnly ()Z
+	public final fun move (Ljava/lang/String;Ljava/lang/Object;Ldev/tilemap/editor/DraftVersion;)Ldev/tilemap/editor/EditResult;
+	public static synthetic fun move$default (Ldev/tilemap/editor/GeometryEditor;Ljava/lang/String;Ljava/lang/Object;Ldev/tilemap/editor/DraftVersion;ILjava/lang/Object;)Ldev/tilemap/editor/EditResult;
+	public final fun newVertexId ()Ljava/lang/String;
+	public final fun redo ()Ldev/tilemap/editor/EditResult;
+	public final fun remove (Ljava/lang/String;Ldev/tilemap/editor/DraftVersion;)Ldev/tilemap/editor/EditResult;
+	public static synthetic fun remove$default (Ldev/tilemap/editor/GeometryEditor;Ljava/lang/String;Ldev/tilemap/editor/DraftVersion;ILjava/lang/Object;)Ldev/tilemap/editor/EditResult;
+	public final fun removeSelected ()Ldev/tilemap/editor/EditResult;
+	public final fun resolve (Ldev/tilemap/editor/EditCheck;Ljava/lang/String;)Ldev/tilemap/editor/EditResult;
+	public static synthetic fun resolve$default (Ldev/tilemap/editor/GeometryEditor;Ldev/tilemap/editor/EditCheck;Ljava/lang/String;ILjava/lang/Object;)Ldev/tilemap/editor/EditResult;
+	public final fun saveConflict (Ldev/tilemap/editor/EditSave;J)Ldev/tilemap/editor/EditResult;
+	public final fun saveFailed (Ldev/tilemap/editor/EditSave;Ljava/lang/String;)Ldev/tilemap/editor/EditResult;
+	public final fun saved (Ldev/tilemap/editor/EditSave;J)Ldev/tilemap/editor/EditResult;
+	public final fun select (Ldev/tilemap/editor/EditSelection;)Ldev/tilemap/editor/EditResult;
+	public final fun setReadOnly (Z)Ldev/tilemap/editor/EditResult;
+	public final fun sourceChanged (J)Ldev/tilemap/editor/EditResult;
+	public final fun undo ()Ldev/tilemap/editor/EditResult;
+}
+
+public final class dev/tilemap/editor/GeometryEditorKt {
+	public static final fun insertBetween (Ldev/tilemap/editor/GeometryEditor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Ldev/tilemap/editor/DraftVersion;)Ldev/tilemap/editor/EditResult;
+	public static synthetic fun insertBetween$default (Ldev/tilemap/editor/GeometryEditor;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Ldev/tilemap/editor/DraftVersion;ILjava/lang/Object;)Ldev/tilemap/editor/EditResult;
+}
+
+public final class dev/tilemap/editor/HandleLayoutKt {
+	public static final fun getLocalEditorHandleSettings ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/tilemap/editor/LineEditorKt {
+	public static final fun lineEditor-CKK8jiw (Ldev/tilemap/MapScope;Ldev/tilemap/editor/PathEditorState;Ljava/lang/String;JFJLdev/tilemap/MarkerDragStart;ZIFFLdev/tilemap/editor/EditorPreviewMode;Ldev/tilemap/editor/EditorLineRendering;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun lineEditor-CKK8jiw$default (Ldev/tilemap/MapScope;Ldev/tilemap/editor/PathEditorState;Ljava/lang/String;JFJLdev/tilemap/MarkerDragStart;ZIFFLdev/tilemap/editor/EditorPreviewMode;Ldev/tilemap/editor/EditorLineRendering;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/editor/LineEditorStateKt {
+	public static final fun rememberLineEditing (Ldev/tilemap/editor/GeometryEditor;Ldev/tilemap/TileMapState;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/PathEditorState;
+	public static final fun rememberLineEditing (Ldev/tilemap/editor/GeometryEditor;Ldev/tilemap/TileMapState;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/PathEditorState;
+	public static final fun rememberPolygonEditing (Ldev/tilemap/editor/GeometryEditor;Ldev/tilemap/TileMapState;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/PathEditorState;
+	public static final fun rememberPolygonEditing (Ldev/tilemap/editor/GeometryEditor;Ldev/tilemap/TileMapState;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/PathEditorState;
+}
+
+public final class dev/tilemap/editor/LineHandle {
+	public static final field $stable I
+	public final fun getIndex ()I
+	public final fun getLeft ()Ldev/tilemap/editor/Vertex;
+	public final fun getPosition ()Ljava/lang/Object;
+	public final fun getRight ()Ldev/tilemap/editor/Vertex;
+	public final fun isMidpoint ()Z
+}
+
+public final class dev/tilemap/editor/LinePlacement {
+	public static final field $stable I
+	public final fun getCancel ()Lkotlin/jvm/functions/Function0;
+	public final fun getConfirm ()Lkotlin/jvm/functions/Function1;
+	public final fun getEnabled ()Z
+	public final fun isAllowed ()Lkotlin/jvm/functions/Function1;
+}
+
+public final class dev/tilemap/editor/PathEditorState {
+	public static final field $stable I
+	public final fun cancel ()Z
+	public final fun discard ()Ldev/tilemap/editor/EditResult;
+	public final fun getCamera ()Ldev/tilemap/TileMapState;
+	public final fun getCanAct ()Z
+	public final fun getCanRedo ()Z
+	public final fun getCanRemove ()Z
+	public final fun getCanSave ()Z
+	public final fun getCanUndo ()Z
+	public final fun getEditor ()Ldev/tilemap/editor/GeometryEditor;
+	public final fun getInProgress ()Z
+	public final fun getPath ()Ldev/tilemap/editor/VertexPath;
+	public final fun getPathIndex ()I
+	public final fun getPreviewIssue ()Ldev/tilemap/editor/PolygonIssue;
+	public final fun getSelectedId ()Ljava/lang/String;
+	public final fun insertNextToSelected ()Ldev/tilemap/editor/EditResult;
+	public final fun isDragging ()Z
+	public final fun isPicking ()Z
+	public final fun pickSelected ()Z
+	public final fun redo ()Ldev/tilemap/editor/EditResult;
+	public final fun removeSelected ()Ldev/tilemap/editor/EditResult;
+	public final fun selectAdjacent (Z)Ldev/tilemap/editor/EditResult;
+	public final fun selectPath (Ljava/lang/String;)Ldev/tilemap/editor/EditResult;
+	public final fun shiftTarget-3MmeM6k (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun undo ()Ldev/tilemap/editor/EditResult;
+}
+
+public final class dev/tilemap/editor/PolygonEditorKt {
+	public static final fun polygonEditor-z67x2r4 (Ldev/tilemap/MapScope;Ldev/tilemap/editor/PathEditorState;Ljava/lang/String;JJJFJJLdev/tilemap/MarkerDragStart;ZIFFLdev/tilemap/editor/EditorPreviewMode;Ldev/tilemap/editor/PolygonFillPreview;JLdev/tilemap/editor/EditorLineRendering;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun polygonEditor-z67x2r4$default (Ldev/tilemap/MapScope;Ldev/tilemap/editor/PathEditorState;Ljava/lang/String;JJJFJJLdev/tilemap/MarkerDragStart;ZIFFLdev/tilemap/editor/EditorPreviewMode;Ldev/tilemap/editor/PolygonFillPreview;JLdev/tilemap/editor/EditorLineRendering;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/editor/PolygonFillPreview : java/lang/Enum {
+	public static final field Accepted Ldev/tilemap/editor/PolygonFillPreview;
+	public static final field Dynamic Ldev/tilemap/editor/PolygonFillPreview;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/editor/PolygonFillPreview;
+	public static fun values ()[Ldev/tilemap/editor/PolygonFillPreview;
+}
+
+public final class dev/tilemap/editor/PolygonIssue {
+	public static final field $stable I
+	public fun <init> (Ldev/tilemap/editor/PolygonIssue$Kind;ILjava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ldev/tilemap/editor/PolygonIssue$Kind;ILjava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/tilemap/editor/PolygonIssue$Kind;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Ljava/lang/Integer;
+	public final fun copy (Ldev/tilemap/editor/PolygonIssue$Kind;ILjava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)Ldev/tilemap/editor/PolygonIssue;
+	public static synthetic fun copy$default (Ldev/tilemap/editor/PolygonIssue;Ldev/tilemap/editor/PolygonIssue$Kind;ILjava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Ldev/tilemap/editor/PolygonIssue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Ldev/tilemap/editor/PolygonIssue$Kind;
+	public final fun getOtherRing ()Ljava/lang/Integer;
+	public final fun getOtherVertex ()Ljava/lang/Integer;
+	public final fun getRing ()I
+	public final fun getVertex ()Ljava/lang/Integer;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/PolygonIssue$Kind : java/lang/Enum {
+	public static final field Antimeridian Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field Backtrack Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field Degenerate Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field Duplicate Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field Nested Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field OutOfBounds Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field Outside Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field RingContact Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field SelfContact Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static final field TooShort Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getMessage ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/editor/PolygonIssue$Kind;
+	public static fun values ()[Ldev/tilemap/editor/PolygonIssue$Kind;
+}
+
+public final class dev/tilemap/editor/PolygonValidationKt {
+	public static final fun validatePolygon (Ldev/tilemap/MapSpace;Ljava/util/List;Ljava/util/List;)Ldev/tilemap/editor/PolygonIssue;
+	public static synthetic fun validatePolygon$default (Ldev/tilemap/MapSpace;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Ldev/tilemap/editor/PolygonIssue;
+}
+
+public final class dev/tilemap/editor/RememberEditorKt {
+	public static final fun rememberGeometryEditor (Ljava/lang/Object;JIZLkotlin/jvm/functions/Function1;Ldev/tilemap/MapSpace;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/GeometryEditor;
+	public static final fun rememberLineEditor (Ljava/lang/Object;Ljava/util/List;JIZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/GeometryEditor;
+	public static final fun rememberLineEditor (Ljava/lang/Object;Ljava/util/List;Ldev/tilemap/MapSpace;JIZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/GeometryEditor;
+	public static final fun rememberPolygonEditor (Ljava/lang/Object;Ljava/util/List;Ljava/util/List;JIZLdev/tilemap/MapSpace;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/editor/GeometryEditor;
+}
+
+public final class dev/tilemap/editor/Vertex {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Object;
+	public final fun component3 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Ldev/tilemap/editor/Vertex;
+	public static synthetic fun copy$default (Ldev/tilemap/editor/Vertex;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Ldev/tilemap/editor/Vertex;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/lang/Object;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPoint ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/VertexChange {
+	public static final field $stable I
+	public fun <init> (IILdev/tilemap/editor/Vertex;Ldev/tilemap/editor/Vertex;Ldev/tilemap/editor/EditSelection;)V
+	public final fun getAfter ()Ldev/tilemap/editor/Vertex;
+	public final fun getBefore ()Ldev/tilemap/editor/Vertex;
+	public final fun getIndex ()I
+	public final fun getPath ()I
+	public final fun getPreviousSelection ()Ldev/tilemap/editor/EditSelection;
+	public final fun getSelection ()Ldev/tilemap/editor/EditSelection$Vertex;
+}
+
+public final class dev/tilemap/editor/VertexPath {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPoints ()Ljava/util/List;
+	public final fun getVertices ()Ljava/util/List;
+}
+
+public abstract interface class dev/tilemap/editor/WriteResult {
+}
+
+public final class dev/tilemap/editor/WriteResult$Conflict : dev/tilemap/editor/WriteResult {
+	public static final field $stable I
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Ldev/tilemap/editor/WriteResult$Conflict;
+	public static synthetic fun copy$default (Ldev/tilemap/editor/WriteResult$Conflict;JILjava/lang/Object;)Ldev/tilemap/editor/WriteResult$Conflict;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActualRevision ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/WriteResult$Failed : dev/tilemap/editor/WriteResult {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Ldev/tilemap/editor/WriteResult$Failed;
+	public static synthetic fun copy$default (Ldev/tilemap/editor/WriteResult$Failed;Ljava/lang/String;ILjava/lang/Object;)Ldev/tilemap/editor/WriteResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/editor/WriteResult$Stored : dev/tilemap/editor/WriteResult {
+	public static final field $stable I
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Ldev/tilemap/editor/WriteResult$Stored;
+	public static synthetic fun copy$default (Ldev/tilemap/editor/WriteResult$Stored;JILjava/lang/Object;)Ldev/tilemap/editor/WriteResult$Stored;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRevision ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

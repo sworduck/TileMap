@@ -1,0 +1,1080 @@
+public final class dev/tilemap/ClusterChoice {
+	public static final field $stable I
+	public final fun getContentDescription ()Lkotlin/jvm/functions/Function1;
+	public final fun getGroup ()Ldev/tilemap/MarkerCluster;
+	public final fun getKey ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnDismiss ()Lkotlin/jvm/functions/Function0;
+	public final fun getOnSelect ()Lkotlin/jvm/functions/Function1;
+}
+
+public final class dev/tilemap/ClusterInteraction {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function1;Ljava/lang/Object;Lkotlin/jvm/functions/Function3;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;Ljava/lang/Object;Lkotlin/jvm/functions/Function3;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getChooser ()Lkotlin/jvm/functions/Function3;
+	public final fun getDataKey ()Ljava/lang/Object;
+	public final fun getOnTap ()Lkotlin/jvm/functions/Function1;
+}
+
+public final class dev/tilemap/ClusterInteractionKt {
+	public static final fun DefaultClusterChooser (Ldev/tilemap/ClusterChoice;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class dev/tilemap/ClusterOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (FILjava/lang/Integer;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FILjava/lang/Integer;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-D9Ej5fM ()F
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Z
+	public final fun copy-kHDZbjc (FILjava/lang/Integer;Z)Ldev/tilemap/ClusterOptions;
+	public static synthetic fun copy-kHDZbjc$default (Ldev/tilemap/ClusterOptions;FILjava/lang/Integer;ZILjava/lang/Object;)Ldev/tilemap/ClusterOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDisableAtZoom ()Ljava/lang/Integer;
+	public final fun getEnabled ()Z
+	public final fun getMinSize ()I
+	public final fun getRadius-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/ComposableSingletons$DraggableMarkerKt {
+	public static final field INSTANCE Ldev/tilemap/ComposableSingletons$DraggableMarkerKt;
+	public fun <init> ()V
+	public final fun getLambda$1286477074$tilemap ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class dev/tilemap/ComposableSingletons$LocationPickerKt {
+	public static final field INSTANCE Ldev/tilemap/ComposableSingletons$LocationPickerKt;
+	public fun <init> ()V
+	public final fun getLambda$90175535$tilemap ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/tilemap/ComposableSingletons$MapActionKt {
+	public static final field INSTANCE Ldev/tilemap/ComposableSingletons$MapActionKt;
+	public fun <init> ()V
+	public final fun getLambda$-1669050753$tilemap ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$279887588$tilemap ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/tilemap/ComposableSingletons$MapControlsKt {
+	public static final field INSTANCE Ldev/tilemap/ComposableSingletons$MapControlsKt;
+	public fun <init> ()V
+	public final fun getLambda$1767146701$tilemap ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$594317757$tilemap ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$940497490$tilemap ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class dev/tilemap/ComposableSingletons$MapScopeKt {
+	public static final field INSTANCE Ldev/tilemap/ComposableSingletons$MapScopeKt;
+	public fun <init> ()V
+	public final fun getLambda$-580049810$tilemap ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$758924201$tilemap ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/tilemap/ComposableSingletons$MarkerClustersKt {
+	public static final field INSTANCE Ldev/tilemap/ComposableSingletons$MarkerClustersKt;
+	public fun <init> ()V
+	public final fun getLambda$1845740358$tilemap ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$2121180139$tilemap ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/tilemap/DefaultMapMarkerKt {
+	public static final fun DefaultMapMarker-Iv8Zu3U (JLandroidx/compose/runtime/Composer;II)V
+	public static final fun DefaultMapMarker-iJQMabo (Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
+	public static final fun ThemedMapMarker (Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class dev/tilemap/DraggableMarkerKt {
+	public static final fun draggableMarker-pnlYLlI (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Lkotlin/jvm/functions/Function1;JFZLdev/tilemap/MarkerDragStart;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun draggableMarker-pnlYLlI$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Lkotlin/jvm/functions/Function1;JFZLdev/tilemap/MarkerDragStart;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/DrawOverlayKt {
+	public static final fun drawOverlay (Ldev/tilemap/MapScope;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class dev/tilemap/GeoPoint {
+	public static final field $stable I
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Ldev/tilemap/GeoPoint;
+	public static synthetic fun copy$default (Ldev/tilemap/GeoPoint;DDILjava/lang/Object;)Ldev/tilemap/GeoPoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLatitude ()D
+	public final fun getLongitude ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/InteractiveLineKt {
+	public static final fun polyline-K9pNI9s (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;JFFFLkotlin/jvm/functions/Function1;)V
+	public static synthetic fun polyline-K9pNI9s$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;JFFFLkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/LineCanvasCachePolicy {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun copy (II)Ldev/tilemap/LineCanvasCachePolicy;
+	public static synthetic fun copy$default (Ldev/tilemap/LineCanvasCachePolicy;IIILjava/lang/Object;)Ldev/tilemap/LineCanvasCachePolicy;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxPaths ()I
+	public final fun getMaxVertices ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/LineCanvasKt {
+	public static final fun polylineWithGap-CaB48s8 (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;Lkotlin/ranges/IntRange;JFF)V
+	public static synthetic fun polylineWithGap-CaB48s8$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;Lkotlin/ranges/IntRange;JFFILjava/lang/Object;)V
+	public static final fun useLineCanvas (Ldev/tilemap/MapScope;)V
+	public static final fun useLineCanvas (Ldev/tilemap/MapScope;Ldev/tilemap/LineCanvasCachePolicy;)V
+}
+
+public final class dev/tilemap/LocationPickerKt {
+	public static final fun MapReticle-RIQooxk (Landroidx/compose/ui/Modifier;JJLandroidx/compose/runtime/Composer;II)V
+	public static final fun locationPicker-VpbBEnE (Ldev/tilemap/MapScope;Ljava/lang/String;JJZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun locationPicker-VpbBEnE$default (Ldev/tilemap/MapScope;Ljava/lang/String;JJZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function4;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/LocationPickerState {
+	public static final field $stable I
+	public final fun confirm ()Z
+	public final fun getCanConfirm ()Z
+	public final fun getPosition ()Ljava/lang/Object;
+	public final fun isSettled ()Z
+	public final fun isValid ()Z
+}
+
+public final class dev/tilemap/MapAction {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function1;
+}
+
+public final class dev/tilemap/MapActionKt {
+	public static final fun circle (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/GeoPoint;DLdev/tilemap/MapAction;Ldev/tilemap/ShapeStyle;)V
+	public static final fun circle (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/PixelPoint;DLdev/tilemap/MapAction;Ldev/tilemap/ShapeStyle;)V
+	public static synthetic fun circle$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/GeoPoint;DLdev/tilemap/MapAction;Ldev/tilemap/ShapeStyle;ILjava/lang/Object;)V
+	public static synthetic fun circle$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/PixelPoint;DLdev/tilemap/MapAction;Ldev/tilemap/ShapeStyle;ILjava/lang/Object;)V
+	public static final fun marker-gt0-h6U (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/lang/Object;Ldev/tilemap/MapAction;JFLkotlin/jvm/functions/Function2;)V
+	public static synthetic fun marker-gt0-h6U$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/lang/Object;Ldev/tilemap/MapAction;JFLkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static final fun markers-XfzWyG8 (Ldev/tilemap/MapScope;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/tilemap/MapItemAction;JLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun markers-XfzWyG8$default (Ldev/tilemap/MapScope;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/tilemap/MapItemAction;JLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+	public static final fun polygon (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;Ldev/tilemap/MapAction;Ljava/util/List;Ldev/tilemap/ShapeStyle;)V
+	public static synthetic fun polygon$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;Ldev/tilemap/MapAction;Ljava/util/List;Ldev/tilemap/ShapeStyle;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/MapBounds {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Object;Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;Ljava/lang/Object;)Ldev/tilemap/MapBounds;
+	public static synthetic fun copy$default (Ldev/tilemap/MapBounds;Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;)Ldev/tilemap/MapBounds;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBottomRight ()Ljava/lang/Object;
+	public final fun getTopLeft ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/MapControlsKt {
+	public static final fun MapAttribution (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MapCenterButton (Ldev/tilemap/TileMapState;Ljava/lang/Object;Landroidx/compose/ui/Modifier;Ljava/lang/Double;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MapCenterButton (Ldev/tilemap/TileMapState;Ljava/lang/Object;Ljava/lang/Double;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MapFollowButton (Ldev/tilemap/MapFollowState;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MapLoadIndicator (Ldev/tilemap/TileLoadState;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MapScaleBar-942rkJo (Ldev/tilemap/TileMapState;Landroidx/compose/ui/Modifier;FLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun MapZoomButtons (Ldev/tilemap/TileMapState;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TileErrorBanner (Ldev/tilemap/TileMapState;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TileErrorBanner (Ldev/tilemap/TileOverlayState;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TileMapControls (Ldev/tilemap/TileMapState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/tilemap/MapFollowEffectKt {
+	public static final fun MapFollowEffect (Ldev/tilemap/TileMapState;Ljava/lang/Object;Ldev/tilemap/MapFollowState;Ljava/lang/Double;ZZLandroidx/compose/runtime/Composer;II)V
+	public static final fun rememberMapFollowState (ZLandroidx/compose/runtime/Composer;II)Ldev/tilemap/MapFollowState;
+}
+
+public final class dev/tilemap/MapFollowState {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getEnabled ()Z
+	public final fun pause ()V
+	public final fun resume ()V
+}
+
+public final class dev/tilemap/MapItemAction {
+	public static final field $stable I
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public final fun getLabel ()Lkotlin/jvm/functions/Function1;
+	public final fun getOnClick ()Lkotlin/jvm/functions/Function1;
+}
+
+public abstract interface class dev/tilemap/MapScope {
+	public abstract fun getStyle ()Ldev/tilemap/TileMapStyle;
+	public abstract fun marker-JHbHoSQ (Ljava/lang/String;Ljava/lang/Object;JFLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun marker-JHbHoSQ$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/lang/Object;JFLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public abstract fun markers-gV6Hb-E (Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;JLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun markers-gV6Hb-E$default (Ldev/tilemap/MapScope;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;JLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+	public abstract fun polyline-bN7B8ug (Ljava/lang/String;Ljava/util/List;JFF)V
+	public static synthetic fun polyline-bN7B8ug$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;JFFILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/MapScope$DefaultImpls {
+	public static synthetic fun marker-JHbHoSQ$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/lang/Object;JFLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+	public static synthetic fun markers-gV6Hb-E$default (Ldev/tilemap/MapScope;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;JLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+	public static synthetic fun polyline-bN7B8ug$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;JFFILjava/lang/Object;)V
+}
+
+public abstract interface class dev/tilemap/MapSpace {
+	public abstract fun getGrid ()Ldev/tilemap/TileGrid;
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun project (Ljava/lang/Object;)Ldev/tilemap/UnitPoint;
+	public abstract fun unproject (Ldev/tilemap/UnitPoint;)Ljava/lang/Object;
+}
+
+public class dev/tilemap/MapStrings {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun circle (I)Ljava/lang/String;
+	public fun cluster (I)Ljava/lang/String;
+	public fun distance (D)Ljava/lang/String;
+	public fun getActivateMap ()Ljava/lang/String;
+	public fun getCancel ()Ljava/lang/String;
+	public fun getConfirm ()Ljava/lang/String;
+	public fun getMyLocation ()Ljava/lang/String;
+	public fun getRecenter ()Ljava/lang/String;
+	public fun getResumeFollowing ()Ljava/lang/String;
+	public fun getRetry ()Ljava/lang/String;
+	public fun getZoomIn ()Ljava/lang/String;
+	public fun getZoomOut ()Ljava/lang/String;
+	public fun marker (I)Ljava/lang/String;
+	public fun polygon (I)Ljava/lang/String;
+	public fun tileError (Ldev/tilemap/TileError;)Ljava/lang/String;
+}
+
+public final class dev/tilemap/MapStringsKt {
+	public static final fun getLocalMapStrings ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/tilemap/MapViewport {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Object;DLdev/tilemap/MapBounds;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()D
+	public final fun component3 ()Ldev/tilemap/MapBounds;
+	public final fun copy (Ljava/lang/Object;DLdev/tilemap/MapBounds;)Ldev/tilemap/MapViewport;
+	public static synthetic fun copy$default (Ldev/tilemap/MapViewport;Ljava/lang/Object;DLdev/tilemap/MapBounds;ILjava/lang/Object;)Ldev/tilemap/MapViewport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBounds ()Ldev/tilemap/MapBounds;
+	public final fun getCenter ()Ljava/lang/Object;
+	public final fun getZoom ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/MarkerCluster {
+	public static final field $stable I
+	public final fun getBounds ()Ldev/tilemap/MapBounds;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getItems ()Ljava/util/List;
+	public final fun getPosition ()Ljava/lang/Object;
+}
+
+public final class dev/tilemap/MarkerClusters {
+	public static final field $stable I
+	public final fun getGroups ()Ljava/util/List;
+}
+
+public final class dev/tilemap/MarkerClustersKt {
+	public static final fun DefaultClusterMarker (ILandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun clusteredMarkers-gV6Hb-E (Ldev/tilemap/MapScope;Ldev/tilemap/MarkerClusters;Ljava/lang/String;JFLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun clusteredMarkers-gV6Hb-E$default (Ldev/tilemap/MapScope;Ldev/tilemap/MarkerClusters;Ljava/lang/String;JFLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+	public static final fun rememberMarkerClusters (Ldev/tilemap/TileMapState;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/tilemap/ClusterInteraction;Ldev/tilemap/ClusterOptions;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/MarkerClusters;
+	public static final fun rememberMarkerClusters (Ldev/tilemap/TileMapState;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/tilemap/ClusterOptions;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/MarkerClusters;
+}
+
+public final class dev/tilemap/MarkerDragStart : java/lang/Enum {
+	public static final field AfterSlop Ldev/tilemap/MarkerDragStart;
+	public static final field LongPress Ldev/tilemap/MarkerDragStart;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/MarkerDragStart;
+	public static fun values ()[Ldev/tilemap/MarkerDragStart;
+}
+
+public final class dev/tilemap/MarkerVirtualization {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (FIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (FIZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-D9Ej5fM ()F
+	public final fun component2 ()I
+	public final fun component3 ()Z
+	public final fun copy-8Feqmps (FIZ)Ldev/tilemap/MarkerVirtualization;
+	public static synthetic fun copy-8Feqmps$default (Ldev/tilemap/MarkerVirtualization;FIZILjava/lang/Object;)Ldev/tilemap/MarkerVirtualization;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getMinCount ()I
+	public final fun getOverscan-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/MarkerVirtualizationKt {
+	public static final fun getLocalMarkerVirtualization ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+}
+
+public final class dev/tilemap/PixelPoint {
+	public static final field $stable I
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Ldev/tilemap/PixelPoint;
+	public static synthetic fun copy$default (Ldev/tilemap/PixelPoint;DDILjava/lang/Object;)Ldev/tilemap/PixelPoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()D
+	public final fun getY ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/PixelSpace : dev/tilemap/MapSpace {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;IIII)V
+	public synthetic fun <init> (Ljava/lang/String;IIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getGrid ()Ldev/tilemap/TileGrid;
+	public fun getId ()Ljava/lang/String;
+	public fun project (Ldev/tilemap/PixelPoint;)Ldev/tilemap/UnitPoint;
+	public synthetic fun project (Ljava/lang/Object;)Ldev/tilemap/UnitPoint;
+	public fun unproject (Ldev/tilemap/UnitPoint;)Ldev/tilemap/PixelPoint;
+	public synthetic fun unproject (Ldev/tilemap/UnitPoint;)Ljava/lang/Object;
+}
+
+public final class dev/tilemap/PolygonVertexPreview {
+	public static final field $stable I
+	public synthetic fun <init> (ILjava/lang/Object;IZLandroidx/compose/ui/graphics/Color;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (ILjava/lang/Object;IZLandroidx/compose/ui/graphics/Color;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFillColor-QN2ZGVo ()Landroidx/compose/ui/graphics/Color;
+	public final fun getIndex ()I
+	public final fun getInsert ()Z
+	public final fun getPosition ()Ljava/lang/Object;
+	public final fun getRing ()I
+}
+
+public final class dev/tilemap/RouteBoundsKt {
+	public static final fun routeBounds (Ldev/tilemap/MapSpace;Ljava/util/List;)Ldev/tilemap/MapBounds;
+}
+
+public final class dev/tilemap/ShapeHitArea : java/lang/Enum {
+	public static final field FillAndStroke Ldev/tilemap/ShapeHitArea;
+	public static final field Stroke Ldev/tilemap/ShapeHitArea;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/ShapeHitArea;
+	public static fun values ()[Ldev/tilemap/ShapeHitArea;
+}
+
+public final class dev/tilemap/ShapeStyle {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/Color;Landroidx/compose/ui/graphics/Color;Landroidx/compose/ui/unit/Dp;FLdev/tilemap/ShapeHitArea;FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/Color;Landroidx/compose/ui/graphics/Color;Landroidx/compose/ui/unit/Dp;FLdev/tilemap/ShapeHitArea;FLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFillColor-QN2ZGVo ()Landroidx/compose/ui/graphics/Color;
+	public final fun getHitArea ()Ldev/tilemap/ShapeHitArea;
+	public final fun getHitTolerance-D9Ej5fM ()F
+	public final fun getStrokeColor-QN2ZGVo ()Landroidx/compose/ui/graphics/Color;
+	public final fun getStrokeWidth-lTKBWiU ()Landroidx/compose/ui/unit/Dp;
+	public final fun getZIndex ()F
+}
+
+public final class dev/tilemap/ShapesKt {
+	public static final fun circle-0BmgC-w (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/GeoPoint;DJJFFLdev/tilemap/ShapeHitArea;FLjava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static final fun circle-0BmgC-w (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/PixelPoint;DJJFFLdev/tilemap/ShapeHitArea;FLjava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun circle-0BmgC-w$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/GeoPoint;DJJFFLdev/tilemap/ShapeHitArea;FLjava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static synthetic fun circle-0BmgC-w$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/PixelPoint;DJJFFLdev/tilemap/ShapeHitArea;FLjava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static final fun polygon-0BmgC-w (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJFFLdev/tilemap/ShapeHitArea;FLjava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun polygon-0BmgC-w$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJFFLdev/tilemap/ShapeHitArea;FLjava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static final fun polygonWithPreview-VFZ4Dj0 (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJFFLkotlin/jvm/functions/Function0;)V
+	public static synthetic fun polygonWithPreview-VFZ4Dj0$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJFFLkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/SharedLoadsKt {
+	public static final fun shareLoads (Ldev/tilemap/TileSource;Lkotlinx/coroutines/CoroutineScope;)Ldev/tilemap/TileSource;
+}
+
+public abstract interface class dev/tilemap/TileCache {
+	public abstract fun get (Ldev/tilemap/TileCacheKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun put (Ldev/tilemap/TileCacheKey;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/tilemap/TileCacheKey {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/tilemap/TileGrid;Ldev/tilemap/TileId;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ldev/tilemap/TileGrid;
+	public final fun component5 ()Ldev/tilemap/TileId;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/tilemap/TileGrid;Ldev/tilemap/TileId;)Ldev/tilemap/TileCacheKey;
+	public static synthetic fun copy$default (Ldev/tilemap/TileCacheKey;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ldev/tilemap/TileGrid;Ldev/tilemap/TileId;ILjava/lang/Object;)Ldev/tilemap/TileCacheKey;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGrid ()Ldev/tilemap/TileGrid;
+	public final fun getRevision ()Ljava/lang/String;
+	public final fun getSourceId ()Ljava/lang/String;
+	public final fun getSpaceId ()Ljava/lang/String;
+	public final fun getTile ()Ldev/tilemap/TileId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileCacheKt {
+	public static final fun cached (Ldev/tilemap/TileSource;Ldev/tilemap/TileCache;Ldev/tilemap/TileCachePolicy;)Ldev/tilemap/TileSource;
+	public static synthetic fun cached$default (Ldev/tilemap/TileSource;Ldev/tilemap/TileCache;Ldev/tilemap/TileCachePolicy;ILjava/lang/Object;)Ldev/tilemap/TileSource;
+	public static final fun onTileDecodeFailure ([BLkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun rememberTileMemoryCache-WPwdCS8 (IJLandroidx/compose/runtime/Composer;II)Ldev/tilemap/TileMemoryCache;
+}
+
+public final class dev/tilemap/TileCachePolicy : java/lang/Enum {
+	public static final field CacheOnly Ldev/tilemap/TileCachePolicy;
+	public static final field Disabled Ldev/tilemap/TileCachePolicy;
+	public static final field ReadWrite Ldev/tilemap/TileCachePolicy;
+	public static final field Refresh Ldev/tilemap/TileCachePolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/TileCachePolicy;
+	public static fun values ()[Ldev/tilemap/TileCachePolicy;
+}
+
+public final class dev/tilemap/TileError {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ldev/tilemap/TileId;Ldev/tilemap/TileErrorKind;Ljava/lang/Integer;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/tilemap/TileId;Ldev/tilemap/TileErrorKind;Ljava/lang/Integer;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ldev/tilemap/TileId;
+	public final fun component3 ()Ldev/tilemap/TileErrorKind;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Z
+	public final fun copy (Ljava/lang/String;Ldev/tilemap/TileId;Ldev/tilemap/TileErrorKind;Ljava/lang/Integer;Z)Ldev/tilemap/TileError;
+	public static synthetic fun copy$default (Ldev/tilemap/TileError;Ljava/lang/String;Ldev/tilemap/TileId;Ldev/tilemap/TileErrorKind;Ljava/lang/Integer;ZILjava/lang/Object;)Ldev/tilemap/TileError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHttpStatus ()Ljava/lang/Integer;
+	public final fun getKind ()Ldev/tilemap/TileErrorKind;
+	public final fun getRetryable ()Z
+	public final fun getSourceId ()Ljava/lang/String;
+	public final fun getTile ()Ldev/tilemap/TileId;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileErrorKind : java/lang/Enum {
+	public static final field HTTP_STATUS Ldev/tilemap/TileErrorKind;
+	public static final field INVALID_IMAGE Ldev/tilemap/TileErrorKind;
+	public static final field NETWORK Ldev/tilemap/TileErrorKind;
+	public static final field PROVIDER Ldev/tilemap/TileErrorKind;
+	public static final field RESPONSE_TOO_LARGE Ldev/tilemap/TileErrorKind;
+	public static final field TIMEOUT Ldev/tilemap/TileErrorKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/TileErrorKind;
+	public static fun values ()[Ldev/tilemap/TileErrorKind;
+}
+
+public abstract interface class dev/tilemap/TileGestureMode {
+}
+
+public final class dev/tilemap/TileGestureMode$Standard : dev/tilemap/TileGestureMode {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/tilemap/TileGestureMode$Standard;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileGestureMode$TapToActivate : dev/tilemap/TileGestureMode {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ZLjava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getActive ()Z
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun setActive (Z)V
+}
+
+public final class dev/tilemap/TileGestureMode$TwoFinger : dev/tilemap/TileGestureMode {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/tilemap/TileGestureMode$TwoFinger;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileGrid {
+	public static final field $stable I
+	public fun <init> (IIILkotlin/ranges/IntRange;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()Lkotlin/ranges/IntRange;
+	public final fun copy (IIILkotlin/ranges/IntRange;)Ldev/tilemap/TileGrid;
+	public static synthetic fun copy$default (Ldev/tilemap/TileGrid;IIILkotlin/ranges/IntRange;ILjava/lang/Object;)Ldev/tilemap/TileGrid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeightPx ()I
+	public final fun getTileSize ()I
+	public final fun getWidthPx ()I
+	public final fun getZoomRange ()Lkotlin/ranges/IntRange;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileId {
+	public static final field $stable I
+	public fun <init> (III)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (III)Ldev/tilemap/TileId;
+	public static synthetic fun copy$default (Ldev/tilemap/TileId;IIIILjava/lang/Object;)Ldev/tilemap/TileId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()I
+	public final fun getY ()I
+	public final fun getZ ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileImageLimitsKt {
+	public static final fun withImageLimits (Ldev/tilemap/TileSource;IIJ)Ldev/tilemap/TileSource;
+	public static synthetic fun withImageLimits$default (Ldev/tilemap/TileSource;IIJILjava/lang/Object;)Ldev/tilemap/TileSource;
+}
+
+public final class dev/tilemap/TileInteractionKt {
+	public static final fun rememberMapActivation (Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/TileGestureMode$TapToActivate;
+}
+
+public class dev/tilemap/TileLoadException : java/lang/Exception {
+	public static final field $stable I
+	public fun <init> (Ldev/tilemap/TileLoadResult$Failure;)V
+	public final fun getFailure ()Ldev/tilemap/TileLoadResult$Failure;
+}
+
+public abstract interface class dev/tilemap/TileLoadOrder {
+}
+
+public final class dev/tilemap/TileLoadOrder$CenterFirst : dev/tilemap/TileLoadOrder {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/tilemap/TileLoadOrder$CenterFirst;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileLoadOrder$From : dev/tilemap/TileLoadOrder {
+	public static final field $stable I
+	public fun <init> (FF)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun copy (FF)Ldev/tilemap/TileLoadOrder$From;
+	public static synthetic fun copy$default (Ldev/tilemap/TileLoadOrder$From;FFILjava/lang/Object;)Ldev/tilemap/TileLoadOrder$From;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getXFraction ()F
+	public final fun getYFraction ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileLoadOrder$RowMajor : dev/tilemap/TileLoadOrder {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/tilemap/TileLoadOrder$RowMajor;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileLoadPhase : java/lang/Enum {
+	public static final field Complete Ldev/tilemap/TileLoadPhase;
+	public static final field Incomplete Ldev/tilemap/TileLoadPhase;
+	public static final field Loading Ldev/tilemap/TileLoadPhase;
+	public static final field Partial Ldev/tilemap/TileLoadPhase;
+	public static final field Preparing Ldev/tilemap/TileLoadPhase;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/TileLoadPhase;
+	public static fun values ()[Ldev/tilemap/TileLoadPhase;
+}
+
+public abstract interface class dev/tilemap/TileLoadResult {
+}
+
+public final class dev/tilemap/TileLoadResult$Failure : dev/tilemap/TileLoadResult {
+	public static final field $stable I
+	public fun <init> (Ldev/tilemap/TileErrorKind;Ljava/lang/Integer;Z)V
+	public synthetic fun <init> (Ldev/tilemap/TileErrorKind;Ljava/lang/Integer;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getHttpStatus ()Ljava/lang/Integer;
+	public final fun getKind ()Ldev/tilemap/TileErrorKind;
+	public final fun getRetryable ()Z
+}
+
+public final class dev/tilemap/TileLoadResult$Image : dev/tilemap/TileLoadResult {
+	public static final field $stable I
+	public fun <init> ([B)V
+	public final fun getBytes ()[B
+}
+
+public final class dev/tilemap/TileLoadResult$Missing : dev/tilemap/TileLoadResult {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/tilemap/TileLoadResult$Missing;
+}
+
+public final class dev/tilemap/TileLoadResultKt {
+	public static final fun tileSourceFromResult (Ljava/lang/String;Ldev/tilemap/MapSpace;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)Ldev/tilemap/TileSource;
+	public static synthetic fun tileSourceFromResult$default (Ljava/lang/String;Ldev/tilemap/MapSpace;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Ldev/tilemap/TileSource;
+}
+
+public final class dev/tilemap/TileLoadState {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (IIIII)V
+	public synthetic fun <init> (IIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun copy (IIIII)Ldev/tilemap/TileLoadState;
+	public static synthetic fun copy$default (Ldev/tilemap/TileLoadState;IIIIIILjava/lang/Object;)Ldev/tilemap/TileLoadState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailed ()I
+	public final fun getFallback ()I
+	public final fun getHasImage ()Z
+	public final fun getLoaded ()I
+	public final fun getMissing ()I
+	public final fun getPending ()I
+	public final fun getPhase ()Ldev/tilemap/TileLoadPhase;
+	public final fun getProgress ()F
+	public final fun getVisible ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileLoading {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ILdev/tilemap/TileLoadOrder;)V
+	public synthetic fun <init> (ILdev/tilemap/TileLoadOrder;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ldev/tilemap/TileLoadOrder;
+	public final fun copy (ILdev/tilemap/TileLoadOrder;)Ldev/tilemap/TileLoading;
+	public static synthetic fun copy$default (Ldev/tilemap/TileLoading;ILdev/tilemap/TileLoadOrder;ILjava/lang/Object;)Ldev/tilemap/TileLoading;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOrder ()Ldev/tilemap/TileLoadOrder;
+	public final fun getParallelism ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileMapBehavior {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (ZZZJDLjava/lang/Double;)V
+	public synthetic fun <init> (ZZZJDLjava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZZZJDLjava/lang/Double;Ldev/tilemap/TileTapMode;Z)V
+	public synthetic fun <init> (ZZZJDLjava/lang/Double;Ldev/tilemap/TileTapMode;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()J
+	public final fun component5 ()D
+	public final fun component6 ()Ljava/lang/Double;
+	public final fun component7 ()Ldev/tilemap/TileTapMode;
+	public final fun component8 ()Z
+	public final synthetic fun copy (ZZZJDLjava/lang/Double;)Ldev/tilemap/TileMapBehavior;
+	public final fun copy (ZZZJDLjava/lang/Double;Ldev/tilemap/TileTapMode;Z)Ldev/tilemap/TileMapBehavior;
+	public static synthetic fun copy$default (Ldev/tilemap/TileMapBehavior;ZZZJDLjava/lang/Double;ILjava/lang/Object;)Ldev/tilemap/TileMapBehavior;
+	public static synthetic fun copy$default (Ldev/tilemap/TileMapBehavior;ZZZJDLjava/lang/Double;Ldev/tilemap/TileTapMode;ZILjava/lang/Object;)Ldev/tilemap/TileMapBehavior;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIdleMillis ()J
+	public final fun getMinDisplayZoom ()Ljava/lang/Double;
+	public final fun getPanEnabled ()Z
+	public final fun getShowTapFeedback ()Z
+	public final fun getTapMode ()Ldev/tilemap/TileTapMode;
+	public final fun getWheelZoomEnabled ()Z
+	public final fun getZoomEnabled ()Z
+	public final fun getZoomStep ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileMapDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/tilemap/TileMapDefaults;
+	public final fun getBehavior (Landroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapBehavior;
+	public final fun getGestureMode (Landroidx/compose/runtime/Composer;I)Ldev/tilemap/TileGestureMode;
+	public final fun getSettings (Landroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapSettings;
+	public final fun getStyle (Landroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapStyle;
+}
+
+public final class dev/tilemap/TileMapKt {
+	public static final fun TileMap (Ldev/tilemap/TileSource;Landroidx/compose/ui/Modifier;Ldev/tilemap/TileMapState;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/tilemap/TileLoading;Ldev/tilemap/TilePlaceholders;Ldev/tilemap/TileGestureMode;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+	public static final fun TileMap (Ldev/tilemap/TileSource;Landroidx/compose/ui/Modifier;Ldev/tilemap/TileMapState;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TileMap (Ldev/tilemap/TileSource;Ldev/tilemap/TileLoading;Landroidx/compose/ui/Modifier;Ldev/tilemap/TileMapState;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class dev/tilemap/TileMapSettings {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ldev/tilemap/TileLoading;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TilePlaceholders;Ldev/tilemap/TileGestureMode;)V
+	public synthetic fun <init> (Ldev/tilemap/TileLoading;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TilePlaceholders;Ldev/tilemap/TileGestureMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/tilemap/TileLoading;
+	public final fun component2 ()Landroidx/compose/foundation/layout/PaddingValues;
+	public final fun component3 ()Ldev/tilemap/TilePlaceholders;
+	public final fun component4 ()Ldev/tilemap/TileGestureMode;
+	public final fun copy (Ldev/tilemap/TileLoading;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TilePlaceholders;Ldev/tilemap/TileGestureMode;)Ldev/tilemap/TileMapSettings;
+	public static synthetic fun copy$default (Ldev/tilemap/TileMapSettings;Ldev/tilemap/TileLoading;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TilePlaceholders;Ldev/tilemap/TileGestureMode;ILjava/lang/Object;)Ldev/tilemap/TileMapSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContentPadding ()Landroidx/compose/foundation/layout/PaddingValues;
+	public final fun getGestureMode ()Ldev/tilemap/TileGestureMode;
+	public final fun getLoading ()Ldev/tilemap/TileLoading;
+	public final fun getPlaceholders ()Ldev/tilemap/TilePlaceholders;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileMapState {
+	public static final field $stable I
+	public final fun animateTo (Ljava/lang/Object;DLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun animateTo$default (Ldev/tilemap/TileMapState;Ljava/lang/Object;DLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun dismissTileError ()V
+	public final fun fitBounds-lG28NQ4 (Ldev/tilemap/MapBounds;FLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun fitBounds-lG28NQ4$default (Ldev/tilemap/TileMapState;Ldev/tilemap/MapBounds;FLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getCenter ()Ljava/lang/Object;
+	public final fun getCurrentSpace ()Ldev/tilemap/MapSpace;
+	public final fun getLoadState ()Ldev/tilemap/TileLoadState;
+	public final fun getPendingShapeId ()Ljava/lang/String;
+	public final fun getPendingTap ()Ldev/tilemap/TileTap;
+	public final fun getTileError ()Ldev/tilemap/TileError;
+	public final fun getViewport ()Ldev/tilemap/MapViewport;
+	public final fun getVisibleBounds ()Ldev/tilemap/MapBounds;
+	public final fun getZoom ()D
+	public final fun isReady ()Z
+	public final fun isViewportSettled ()Z
+	public final fun moveTo (Ljava/lang/Object;DLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun moveTo$default (Ldev/tilemap/TileMapState;Ljava/lang/Object;DLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun pointToScreen-x-9fifI (Ljava/lang/Object;)Landroidx/compose/ui/geometry/Offset;
+	public final fun projectedCanvasBounds-0680j_4 (F)Ldev/tilemap/MapBounds;
+	public static synthetic fun projectedCanvasBounds-0680j_4$default (Ldev/tilemap/TileMapState;FILjava/lang/Object;)Ldev/tilemap/MapBounds;
+	public final fun reloadTiles ()V
+	public final fun retryFailedTiles (Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun retryFailedTiles$default (Ldev/tilemap/TileMapState;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun screenToPoint-k-4lQ0M (J)Ljava/lang/Object;
+	public final fun stop (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun tryReloadTiles ()Z
+	public final fun tryRetryFailedTiles (Lkotlin/jvm/functions/Function1;)Z
+	public static synthetic fun tryRetryFailedTiles$default (Ldev/tilemap/TileMapState;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Z
+	public final fun zoomIn (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun zoomOut (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/tilemap/TileMapStateKt {
+	public static final fun rememberTileMapState (Landroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapState;
+	public static final fun rememberTileMapState (Ldev/tilemap/TileSource;Landroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapState;
+	public static final fun rememberTileMapState (Ldev/tilemap/TileSource;ZLandroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapState;
+	public static final fun rememberTileMapState (Ljava/lang/Object;DLandroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapState;
+	public static final fun rememberTileMapState (Ljava/lang/Object;DZLandroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapState;
+	public static final fun rememberTileMapState (ZLandroidx/compose/runtime/Composer;I)Ldev/tilemap/TileMapState;
+}
+
+public final class dev/tilemap/TileMapStyle {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (JJJFIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJJFIZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-D9Ej5fM ()F
+	public final fun component5 ()I
+	public final fun component6 ()Z
+	public final fun copy-LWjdqxw (JJJFIZ)Ldev/tilemap/TileMapStyle;
+	public static synthetic fun copy-LWjdqxw$default (Ldev/tilemap/TileMapStyle;JJJFIZILjava/lang/Object;)Ldev/tilemap/TileMapStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackground-0d7_KjU ()J
+	public final fun getFadeInMillis ()I
+	public final fun getFilterTiles ()Z
+	public final fun getLineColor-0d7_KjU ()J
+	public final fun getLineWidth-D9Ej5fM ()F
+	public final fun getMarkerColor-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileMapStyleKt {
+	public static final fun TileMapTheme (Ldev/tilemap/TileMapSettings;Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Ldev/tilemap/MapStrings;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TileMapTheme (Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/tilemap/TileMemoryCache : dev/tilemap/TileCache {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (IJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun get (Ldev/tilemap/TileCacheKey;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun put (Ldev/tilemap/TileCacheKey;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class dev/tilemap/TileOverlayKt {
+	public static final fun rememberTileOverlayState (Landroidx/compose/runtime/Composer;I)Ldev/tilemap/TileOverlayState;
+	public static final fun tileOverlay (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/TileSource;FZFLdev/tilemap/TileOverlayState;Ldev/tilemap/TilePlaceholders;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun tileOverlay$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ldev/tilemap/TileSource;FZFLdev/tilemap/TileOverlayState;Ldev/tilemap/TilePlaceholders;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/TileOverlayState {
+	public static final field $stable I
+	public final fun dismissTileError ()V
+	public final fun getLoadState ()Ldev/tilemap/TileLoadState;
+	public final fun getTileError ()Ldev/tilemap/TileError;
+	public final fun isAttached ()Z
+	public final fun reloadTiles ()V
+	public final fun retryFailedTiles (Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun retryFailedTiles$default (Ldev/tilemap/TileOverlayState;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public final fun tryReloadTiles ()Z
+	public final fun tryRetryFailedTiles (Lkotlin/jvm/functions/Function1;)Z
+	public static synthetic fun tryRetryFailedTiles$default (Ldev/tilemap/TileOverlayState;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Z
+}
+
+public final class dev/tilemap/TilePlaceholders {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/painter/Painter;
+	public final fun component2 ()Landroidx/compose/ui/graphics/painter/Painter;
+	public final fun component3 ()Landroidx/compose/ui/graphics/painter/Painter;
+	public final fun copy (Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;)Ldev/tilemap/TilePlaceholders;
+	public static synthetic fun copy$default (Ldev/tilemap/TilePlaceholders;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;Landroidx/compose/ui/graphics/painter/Painter;ILjava/lang/Object;)Ldev/tilemap/TilePlaceholders;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Landroidx/compose/ui/graphics/painter/Painter;
+	public final fun getLoading ()Landroidx/compose/ui/graphics/painter/Painter;
+	public final fun getMissing ()Landroidx/compose/ui/graphics/painter/Painter;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileSource {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ldev/tilemap/MapSpace;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Ljava/lang/String;Ldev/tilemap/MapSpace;Ljava/lang/String;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLoad ()Lkotlin/jvm/functions/Function2;
+	public final fun getRevision ()Ljava/lang/String;
+	public final fun getSpace ()Ldev/tilemap/MapSpace;
+}
+
+public final class dev/tilemap/TileSourceKt {
+	public static final fun intercept (Ldev/tilemap/TileSource;Lkotlin/jvm/functions/Function3;)Ldev/tilemap/TileSource;
+	public static final fun xyzTileSource (Ljava/lang/String;Lkotlin/ranges/IntRange;ILjava/lang/String;Lkotlin/jvm/functions/Function2;)Ldev/tilemap/TileSource;
+	public static synthetic fun xyzTileSource$default (Ljava/lang/String;Lkotlin/ranges/IntRange;ILjava/lang/String;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Ldev/tilemap/TileSource;
+}
+
+public final class dev/tilemap/TileTap {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/Object;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Object;Ljava/lang/String;)Ldev/tilemap/TileTap;
+	public static synthetic fun copy$default (Ldev/tilemap/TileTap;Ljava/lang/Object;Ljava/lang/String;ILjava/lang/Object;)Ldev/tilemap/TileTap;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLineId ()Ljava/lang/String;
+	public final fun getPosition ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileTapMode : java/lang/Enum {
+	public static final field Confirmed Ldev/tilemap/TileTapMode;
+	public static final field Immediate Ldev/tilemap/TileTapMode;
+	public static final field ImmediateOnLines Ldev/tilemap/TileTapMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ldev/tilemap/TileTapMode;
+	public static fun values ()[Ldev/tilemap/TileTapMode;
+}
+
+public final class dev/tilemap/UnitPoint {
+	public static final field $stable I
+	public fun <init> (DD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun copy (DD)Ldev/tilemap/UnitPoint;
+	public static synthetic fun copy$default (Ldev/tilemap/UnitPoint;DDILjava/lang/Object;)Ldev/tilemap/UnitPoint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getX ()D
+	public final fun getY ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/UserLocation {
+	public static final field $stable I
+	public fun <init> (Ldev/tilemap/GeoPoint;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ldev/tilemap/GeoPoint;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ldev/tilemap/GeoPoint;
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Ljava/lang/Double;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun copy (Ldev/tilemap/GeoPoint;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Long;)Ldev/tilemap/UserLocation;
+	public static synthetic fun copy$default (Ldev/tilemap/UserLocation;Ldev/tilemap/GeoPoint;Ljava/lang/Double;Ljava/lang/Double;Ljava/lang/Long;ILjava/lang/Object;)Ldev/tilemap/UserLocation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccuracyMeters ()Ljava/lang/Double;
+	public final fun getBearingDegrees ()Ljava/lang/Double;
+	public final fun getPosition ()Ldev/tilemap/GeoPoint;
+	public final fun getTimeMillis ()Ljava/lang/Long;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/UserLocationKt {
+	public static final fun userLocation-6kEt_FE (Ldev/tilemap/MapScope;Ldev/tilemap/UserLocation;Ljava/lang/String;Ldev/tilemap/UserLocationStyle;FJLjava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;)V
+	public static synthetic fun userLocation-6kEt_FE$default (Ldev/tilemap/MapScope;Ldev/tilemap/UserLocation;Ljava/lang/String;Ldev/tilemap/UserLocationStyle;FJLjava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function3;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/UserLocationStyle {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (JJZZJJFFILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJZZJJFFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5-0d7_KjU ()J
+	public final fun component6-0d7_KjU ()J
+	public final fun component7-D9Ej5fM ()F
+	public final fun component8 ()F
+	public final fun copy-E0-wN_g (JJZZJJFF)Ldev/tilemap/UserLocationStyle;
+	public static synthetic fun copy-E0-wN_g$default (Ldev/tilemap/UserLocationStyle;JJZZJJFFILjava/lang/Object;)Ldev/tilemap/UserLocationStyle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccuracyFillColor-0d7_KjU ()J
+	public final fun getAccuracyStrokeColor-0d7_KjU ()J
+	public final fun getAccuracyStrokeWidth-D9Ej5fM ()F
+	public final fun getAccuracyZIndex ()F
+	public final fun getColor-0d7_KjU ()J
+	public final fun getOutlineColor-0d7_KjU ()J
+	public final fun getShowAccuracy ()Z
+	public final fun getShowBearing ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/WebMercatorSpace : dev/tilemap/MapSpace {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lkotlin/ranges/IntRange;I)V
+	public synthetic fun <init> (Lkotlin/ranges/IntRange;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getGrid ()Ldev/tilemap/TileGrid;
+	public fun getId ()Ljava/lang/String;
+	public fun project (Ldev/tilemap/GeoPoint;)Ldev/tilemap/UnitPoint;
+	public synthetic fun project (Ljava/lang/Object;)Ldev/tilemap/UnitPoint;
+	public fun unproject (Ldev/tilemap/UnitPoint;)Ldev/tilemap/GeoPoint;
+	public synthetic fun unproject (Ldev/tilemap/UnitPoint;)Ljava/lang/Object;
+}
+
+public final class dev/tilemap/ZoomRange {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (DD)V
+	public synthetic fun <init> (DDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun contains (D)Z
+	public final fun copy (DD)Ldev/tilemap/ZoomRange;
+	public static synthetic fun copy$default (Ldev/tilemap/ZoomRange;DDILjava/lang/Object;)Ldev/tilemap/ZoomRange;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxZoom ()D
+	public final fun getMinZoom ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/ZoomVisibilityKt {
+	public static final fun rememberZoomVisibility (Ldev/tilemap/TileMapState;DDLandroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
+	public static final fun visibleAtZoom (Ldev/tilemap/MapScope;DDLkotlin/jvm/functions/Function1;)V
+	public static synthetic fun visibleAtZoom$default (Ldev/tilemap/MapScope;DDLkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/internal/session/TileFailure : java/lang/Exception {
+	public static final field $stable I
+	public fun <init> (Ldev/tilemap/TileErrorKind;Ljava/lang/Integer;Z)V
+	public synthetic fun <init> (Ldev/tilemap/TileErrorKind;Ljava/lang/Integer;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getKind ()Ldev/tilemap/TileErrorKind;
+	public final fun getRetryable ()Z
+	public final fun getStatus ()Ljava/lang/Integer;
+}
+
+public abstract interface annotation class dev/tilemap/internal/session/TileProviderInternal : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class dev/tilemap/spi/ExperimentalLineRendering : java/lang/annotation/Annotation {
+}
+
+public abstract interface class dev/tilemap/spi/LineBatchRenderer {
+	public abstract fun draw (Landroidx/compose/ui/graphics/drawscope/DrawScope;Ljava/util/List;Ldev/tilemap/TileGrid;DDD)V
+}
+
+public final class dev/tilemap/spi/LineBatchRendererKt {
+	public static final fun useLineRenderer (Ldev/tilemap/MapScope;Lkotlin/jvm/functions/Function0;)V
+}
+
+public abstract interface class dev/tilemap/spi/LineCandidates {
+	public abstract fun visit (III)V
+}
+
+public abstract interface class dev/tilemap/spi/LineHitIndex {
+	public abstract fun query (Ldev/tilemap/MapBounds;Ldev/tilemap/spi/LineCandidates;)Z
+}
+
+public final class dev/tilemap/spi/LineHitIndexKt {
+	public static final fun visitLinePoints (Ldev/tilemap/MapSpace;Ljava/util/List;Lkotlin/jvm/functions/Function1;)V
+	public static final fun withLineHitIndex (Ldev/tilemap/MapScope;Ldev/tilemap/spi/LineHitIndex;Ldev/tilemap/spi/LineRenderGroup;Lkotlin/jvm/functions/Function1;)V
+	public static final fun withLineHitIndex (Ldev/tilemap/MapScope;Ldev/tilemap/spi/LineHitIndex;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class dev/tilemap/spi/LinePathKt {
+	public static final fun setProjectedLine (Landroidx/compose/ui/graphics/Path;Ljava/util/List;Ldev/tilemap/TileGrid;DDDD)V
+}
+
+public abstract interface class dev/tilemap/spi/LineRenderGroup {
+}
+
+public final class dev/tilemap/spi/LineStroke {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;JFFLdev/tilemap/spi/LineRenderGroup;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-D9Ej5fM ()F
+	public final fun component5 ()F
+	public final fun component6 ()Ldev/tilemap/spi/LineRenderGroup;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor-0d7_KjU ()J
+	public final fun getId ()Ljava/lang/String;
+	public final fun getPoints ()Ljava/util/List;
+	public final fun getRenderGroup ()Ldev/tilemap/spi/LineRenderGroup;
+	public final fun getWidth-D9Ej5fM ()F
+	public final fun getZIndex ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/spi/ProjectedLinesKt {
+	public static final fun projectedLines-tOXsyB8 (Ldev/tilemap/MapScope;Ljava/util/List;Ldev/tilemap/spi/LineHitIndex;Ldev/tilemap/spi/LineRenderGroup;FFLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V
+}
+

@@ -1,0 +1,174 @@
+name: TileMap verification
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  android-desktop:
+    runs-on: windows-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@50e97c2cd7a37755bbfafc9c5b7cafaece252f6e # v6.1.0
+        with:
+          cache-disabled: true
+      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-36" "platforms;android-37.0" "build-tools;35.0.0" "build-tools;37.0.0" "build-tools;36.0.0"
+      - name: Build, check dependency boundaries and run tests
+        run: .\gradlew.bat stage10 --stacktrace
+      - name: Check publications in an isolated local repository
+        run: .\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
+      - name: Pin the locally published snapshots for standalone projects
+        run: python -B tools/pin_local.py
+      - name: Check documentation and build the standalone Android showcase
+        shell: pwsh
+        run: |
+          python -B tools/release/test_release.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tools/check_docs.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B examples/showcase/prepare.py build/river-walk --repo android-only/repository
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\build\river-walk\gradlew.bat -p build/river-walk :app:assembleDebug :app:assembleRelease :app:checkShowcase --dependency-verification strict
+      - name: Generate the public Kotlin API reference
+        run: python -B tools/dokka/generate.py --repo android-only/repository
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: TileMap-Dokka
+          path: build/dokka/html
+          if-no-files-found: error
+      - name: Check Kotlin source API, KDoc and published source archives
+        run: |
+          python -B tools/api/test_api.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tools/api/verify.py --repo android-only/repository
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tools/check_licenses.py android-only/repository
+      - name: Compile each isolated dependency and mixed Android and KMP clients
+        run: python -B consumer-tests/contracts/verify_consumers.py build/public-consumers --repo android-only/repository
+      - name: Verify optional editor from Maven with AGP 8
+        shell: pwsh
+        run: |
+          foreach ($kind in "android", "kmp") {
+            foreach ($variant in "simple", "advanced") {
+              $consumer = "build/editor/$kind-$variant"
+              python examples/geometry-editor/prepare.py $kind $consumer --repo android-only/repository --variant $variant
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+              $tasks = @(":app:assembleDebug", ":app:assembleRelease", ":app:checkConsumer")
+              if ($kind -eq "kmp") { $tasks += ":shared:compileKotlinDesktop" }
+              & "$consumer/gradlew.bat" -p $consumer @tasks --dependency-verification strict
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            }
+          }
+          python examples/geometry-editor/verify_variants.py build/editor
+      - name: Check published Android MBTiles adapter with Gradle 8
+        shell: pwsh
+        run: |
+          foreach ($kind in "android", "kmp") {
+            $consumer = "build/mbtiles-$kind"
+            python consumer-tests/mbtiles/prepare.py $kind $consumer --repo android-only/repository
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $tasks = @(":app:assembleDebug", ":app:assembleRelease", ":app:checkArchive")
+            if ($kind -eq "kmp") { $tasks += ":shared:compileKotlinDesktop" }
+            & "$consumer/gradlew.bat" -p $consumer @tasks --dependency-verification strict
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Check Android location and shared map examples with Gradle 8
+        shell: pwsh
+        run: |
+          foreach ($kind in "android", "kmp", "legacy") {
+            $consumer = "build/location-$kind"
+            python -B examples/user-location/prepare.py $kind $consumer --repo android-only/repository
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $tasks = @(":app:assembleDebug", ":app:assembleRelease", ":app:checkConsumer")
+            if ($kind -ne "android") { $tasks += ":shared:compileKotlinDesktop" }
+            & "$consumer/gradlew.bat" -p $consumer @tasks --dependency-verification strict
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Check optional road consumers
+        shell: pwsh
+        run: |
+          foreach ($kind in "android", "kmp") {
+            python consumer-tests/prepare.py $kind "build/roads-$kind" --local --roads --repo android-only/repository
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            .\gradlew.bat -p "build/roads-$kind" :app:assembleDebug :app:checkConsumer
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Verify Android and KMP consumers with Gradle 8 and R8
+        shell: pwsh
+        run: |
+          foreach ($kind in "android", "kmp") {
+            $consumer = "build/gradle8-$kind"
+            python consumer-tests/prepare.py $kind $consumer --agp8 --roads --repo android-only/repository
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $log = "$consumer/release-build.log"
+            & "$consumer/gradlew.bat" -p $consumer :app:assembleDebug :app:assembleRelease :app:checkConsumer --dependency-verification strict --console=plain 2>&1 | Tee-Object -FilePath $log
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            if (Select-String -Path $log -Pattern 'R8: .*parsing kotlin metadata' -Quiet) {
+              throw "Kotlin metadata warning in $kind release. Check Kotlin language level and R8."
+            }
+          }
+      - name: Verify standalone Android consumer
+        working-directory: android-only
+        run: .\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :network:assembleDebug :network:assembleDebugAndroidTest verifyRelease --stacktrace
+      - name: Run Desktop JVM consumers from Maven
+        run: .\gradlew.bat -p desktop-only smoke --stacktrace
+      - name: Package the standalone Android Studio example
+        run: python tools/android_bundle.py
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: TileMap-Android-Studio
+          path: build/distributions/TileMap-Android-Studio.zip
+      - name: Verify fit model
+        run: python tools/fit_model.py
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: stage10-reports
+          path: |
+            desktop-only/*/build/frames/
+            desktop-only/*/build/graphs/
+            tilemap*/build/abi-android/*.api
+            android-only/*/build/outputs/mapping/release/mapping.txt
+            sample/build/reports/tests/
+            sample/build/frames/
+            tilemap-ktor/build/reports/tests/
+            tilemap-roads/build/reports/tests/
+            tilemap-editor/build/reports/tests/
+            build/editor/*/app/build/graphs/
+            tilemap-mbtiles/build/reports/tests/
+            tilemap-location/build/reports/tests/
+            android-only/network/build/graphs/
+            android-only/network/build/outputs/apk/debug/*.apk
+            tilemap/build/frames/
+            tilemap/build/profile/
+            tilemap/build/audit/
+            tilemap/build/reports/tests/
+            tilemap/build/reports/negative.txt
+            build/graphs/
+            androidApp/build/outputs/apk/debug/*.apk
+            android-only/app/build/graphs/
+            android-only/app/build/outputs/apk/debug/*.apk
+      - name: Check pinned Maven binaries including plugins and build tools
+        shell: pwsh
+        run: |
+          python tools/security_inventory.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./tools/scan_maven.ps1 build/security/dependencies.cdx.json
+      - name: Check resolved Android Release and Desktop runtime dependencies
+        shell: pwsh
+        run: |
+          python tools/security_inventory.py --runtime `
+            build/graphs/releaseRuntimeClasspath.txt build/graphs/desktopRuntimeClasspath.txt `
+            android-only/network/build/graphs/releaseRuntimeClasspath.txt desktop-only/network/build/graphs/runtimeClasspath.txt `
+            build/gradle8-android/app/build/graphs/releaseRuntimeClasspath.txt build/gradle8-kmp/app/build/graphs/releaseRuntimeClasspath.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./tools/scan_maven.ps1 build/security/runtime.cdx.json

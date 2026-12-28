@@ -1,0 +1,94 @@
+public final class dev/tilemap/roads/RoadColorCacheKt {
+	public static final fun withColorCache (Ldev/tilemap/roads/RoadLayer;IJLandroidx/compose/runtime/Composer;II)Ldev/tilemap/roads/RoadLayer;
+}
+
+public final class dev/tilemap/roads/RoadGrouping {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (IIJ)V
+	public synthetic fun <init> (IIJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()J
+	public final fun copy (IIJ)Ldev/tilemap/roads/RoadGrouping;
+	public static synthetic fun copy$default (Ldev/tilemap/roads/RoadGrouping;IIJILjava/lang/Object;)Ldev/tilemap/roads/RoadGrouping;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxGroupSize ()I
+	public final fun getMinRoads ()I
+	public final fun getSettleMillis ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/roads/RoadItems : kotlin/collections/AbstractList, java/util/RandomAccess {
+	public static final field $stable I
+	public fun <init> (Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hashCode ()I
+	public final fun updated (ILjava/lang/Object;)Ldev/tilemap/roads/RoadItems;
+}
+
+public final class dev/tilemap/roads/RoadLayer {
+	public static final field $stable I
+	public final fun getSelectedCount ()I
+}
+
+public final class dev/tilemap/roads/RoadLayerKt {
+	public static final fun rememberRoads-R4twsVI (Ldev/tilemap/TileMapState;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;FFFLdev/tilemap/roads/RoadGrouping;Ldev/tilemap/roads/RoadPanCache;Ldev/tilemap/roads/RoadSimplification;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/roads/RoadLayer;
+	public static final fun rememberRoads-Zv8xjqY (Ldev/tilemap/TileMapState;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;FFFLdev/tilemap/roads/RoadGrouping;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/roads/RoadLayer;
+	public static final fun rememberRoads-si5o8Gs (Ldev/tilemap/TileMapState;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;FFFLdev/tilemap/roads/RoadGrouping;Ldev/tilemap/roads/RoadPanCache;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/roads/RoadLayer;
+	public static final fun rememberRoads-ugZX9yg (Ldev/tilemap/TileMapState;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;FFFLandroidx/compose/runtime/Composer;II)Ldev/tilemap/roads/RoadLayer;
+	public static final fun roads (Ldev/tilemap/MapScope;Ldev/tilemap/roads/RoadLayer;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V
+	public static synthetic fun roads$default (Ldev/tilemap/MapScope;Ldev/tilemap/roads/RoadLayer;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+}
+
+public final class dev/tilemap/roads/RoadPanCache {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> (IFJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (IFJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2-D9Ej5fM ()F
+	public final fun component3 ()J
+	public final fun copy-lG28NQ4 (IFJ)Ldev/tilemap/roads/RoadPanCache;
+	public static synthetic fun copy-lG28NQ4$default (Ldev/tilemap/roads/RoadPanCache;IFJILjava/lang/Object;)Ldev/tilemap/roads/RoadPanCache;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxBytes ()J
+	public final fun getMinRoads ()I
+	public final fun getPadding-D9Ej5fM ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/roads/RoadPolylinesKt {
+	public static final fun withPolylineBatching (Ldev/tilemap/roads/RoadLayer;ZIILandroidx/compose/runtime/Composer;II)Ldev/tilemap/roads/RoadLayer;
+}
+
+public final class dev/tilemap/roads/RoadSegmentsKt {
+	public static final fun withSegmentBatching (Ldev/tilemap/roads/RoadLayer;ZILandroidx/compose/runtime/Composer;II)Ldev/tilemap/roads/RoadLayer;
+}
+
+public final class dev/tilemap/roads/RoadSimplification {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (DIZ)V
+	public synthetic fun <init> (DIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()I
+	public final fun component3 ()Z
+	public final fun copy (DIZ)Ldev/tilemap/roads/RoadSimplification;
+	public static synthetic fun copy$default (Ldev/tilemap/roads/RoadSimplification;DIZILjava/lang/Object;)Ldev/tilemap/roads/RoadSimplification;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMinSegments ()I
+	public final fun getOnlyWhileMoving ()Z
+	public final fun getTolerancePx ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/roads/RoadVisibilityKt {
+	public static final fun rememberRoads-6BC80vA (Ldev/tilemap/TileMapState;Ljava/util/List;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;FFFLdev/tilemap/roads/RoadGrouping;Ldev/tilemap/roads/RoadPanCache;Ldev/tilemap/roads/RoadSimplification;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)Ldev/tilemap/roads/RoadLayer;
+}
+

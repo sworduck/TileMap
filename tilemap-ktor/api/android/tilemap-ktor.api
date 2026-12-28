@@ -1,0 +1,66 @@
+public final class dev/tilemap/ComposableSingletons$OsmMapKt {
+	public static final field INSTANCE Ldev/tilemap/ComposableSingletons$OsmMapKt;
+	public fun <init> ()V
+	public final fun getLambda$86490866$tilemap_ktor ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/tilemap/OsmMapKt {
+	public static final fun OsmAttribution (Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun OsmMap (Landroidx/compose/ui/Modifier;Ldev/tilemap/GeoPoint;Ljava/lang/Double;Ldev/tilemap/TileMapState;Ldev/tilemap/TileSource;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Ldev/tilemap/TileLoading;Ldev/tilemap/TilePlaceholders;Ldev/tilemap/TileGestureMode;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;Ldev/tilemap/TileDiskCache;Lkotlin/ranges/IntRange;ILjava/lang/String;Ldev/tilemap/TileHttpOptions;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;IIII)V
+}
+
+public final class dev/tilemap/OsmTileSourceKt {
+	public static final fun rememberOsmTileSource (Ljava/lang/String;Ljava/lang/String;Ldev/tilemap/TileDiskCache;Lkotlin/ranges/IntRange;ILjava/lang/String;Ldev/tilemap/TileHttpOptions;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/TileSource;
+}
+
+public final class dev/tilemap/TileDiskCache {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun clear$default (Ldev/tilemap/TileDiskCache;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;J)Ldev/tilemap/TileDiskCache;
+	public static synthetic fun copy$default (Ldev/tilemap/TileDiskCache;Ljava/lang/String;Ljava/lang/String;JILjava/lang/Object;)Ldev/tilemap/TileDiskCache;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirectory ()Ljava/lang/String;
+	public final fun getMaxBytes ()J
+	public final fun getNamespace ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/TileDiskCacheKt {
+	public static final fun rememberUrlTileSource (Ljava/lang/String;Ldev/tilemap/TileDiskCache;Lkotlin/ranges/IntRange;ILjava/lang/String;Ldev/tilemap/TileHttpOptions;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/TileSource;
+}
+
+public final class dev/tilemap/TileHttpOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (JIII)V
+	public synthetic fun <init> (JIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun copy (JIII)Ldev/tilemap/TileHttpOptions;
+	public static synthetic fun copy$default (Ldev/tilemap/TileHttpOptions;JIIIILjava/lang/Object;)Ldev/tilemap/TileHttpOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxConcurrentRequests ()I
+	public final fun getMaxResponseBytes ()I
+	public final fun getMaxRetries ()I
+	public final fun getTimeoutMillis ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/tilemap/UrlTileSourceKt {
+	public static final fun TileMap (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/tilemap/TileMapState;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Ldev/tilemap/TileLoading;Ldev/tilemap/TileDiskCache;Ldev/tilemap/TilePlaceholders;Ldev/tilemap/TileGestureMode;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+	public static final fun TileMap (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ldev/tilemap/TileMapState;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+	public static final fun TileMap (Ljava/lang/String;Ldev/tilemap/TileLoading;Landroidx/compose/ui/Modifier;Ldev/tilemap/TileMapState;Landroidx/compose/foundation/layout/PaddingValues;Ldev/tilemap/TileMapStyle;Ldev/tilemap/TileMapBehavior;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+	public static final fun isValidTileUrlTemplate (Ljava/lang/String;)Z
+	public static final fun rememberUrlTileSource (Ljava/lang/String;Lkotlin/ranges/IntRange;ILjava/lang/String;Ldev/tilemap/TileHttpOptions;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/TileSource;
+}
+
