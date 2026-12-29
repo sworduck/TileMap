@@ -84,7 +84,7 @@ jobs:
       - name: Generate the public Kotlin API reference
         if: matrix.suite == 'applications'
         run: python -B tools/dokka/generate.py --repo android-only/repository
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.suite == 'applications'
         with:
           name: TileMap-Dokka
@@ -178,7 +178,7 @@ jobs:
       - name: Package the standalone Android Studio example
         if: matrix.suite == 'central'
         run: python tools/android_bundle.py
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.suite == 'central'
         with:
           name: TileMap-Android-Studio
@@ -186,7 +186,7 @@ jobs:
       - name: Verify fit model
         if: matrix.suite == 'library'
         run: python tools/fit_model.py
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: reports-${{ matrix.suite }}
