@@ -73,9 +73,13 @@ class HttpMapTest {
                         factory) { emptyMap() }
                     TileMap(tiles, state = camera, style = still)
                 }) {
-                    until { camera.tileError?.kind == TileErrorKind.INVALID_IMAGE }
+                    // The error callback can arrive before the render frame contains the failure.
+                    // Enable retry from loadState, just as a visible retry button would.
+                    until { camera.tileError?.kind == TileErrorKind.INVALID_IMAGE && camera.loadState.failed == 1 }
                     assertEquals(1, server.requests.size)
-                    camera.retryFailedTiles { it.tile == origin }
+                    val selected = mutableListOf<TileId>()
+                    camera.retryFailedTiles { selected += it.tile; it.tile == origin }
+                    assertEquals(listOf(origin), selected)
                     until { camera.loadState.loaded == 1 && camera.tileError == null }
                     assertEquals(2, server.requests.size)
                     camera.reloadTiles()
