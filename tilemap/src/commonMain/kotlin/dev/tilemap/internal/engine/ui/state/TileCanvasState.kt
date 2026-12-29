@@ -32,6 +32,7 @@ import dev.tilemap.internal.engine.core.Layer
 import dev.tilemap.internal.engine.core.SpaceKey
 import dev.tilemap.internal.engine.core.Tile
 import dev.tilemap.internal.engine.core.TileCollector
+import dev.tilemap.internal.engine.core.TileDrawList
 import dev.tilemap.internal.engine.core.TileFrame
 import dev.tilemap.internal.engine.core.progress
 import dev.tilemap.internal.engine.core.TileMatrix
@@ -81,7 +82,8 @@ internal class TileCanvasState(
     private val scope = CoroutineScope(
         parentScope.coroutineContext + singleThreadDispatcher + exceptionHandler
     )
-    internal var tilesToRender: List<Tile> by mutableStateOf(listOf())
+    internal var tilesToRender by mutableStateOf(TileDrawList(emptyList()))
+        private set
     private var tilesCollectedBySpace: Map<SpaceKey, Tile> = mapOf()
 
     private val _layerFlow = MutableStateFlow<List<Layer>>(listOf())
@@ -141,7 +143,7 @@ internal class TileCanvasState(
             priority + if (layerIds == it.layerIds && opacities == it.opacities) 1 else 0
         }
 
-        tilesToRender = tilesToRenderCopy
+        tilesToRender = TileDrawList(tilesToRenderCopy)
         frame = visibleTiles.progress(tilesToRenderCopy, layerIds.singleOrNull())
     }
 

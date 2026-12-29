@@ -3,6 +3,19 @@ package dev.tilemap.internal.engine.core
 import dev.tilemap.TileError
 import dev.tilemap.TileLoadState
 
+/**
+ * The scheduler compares tiles by address. Compose needs to distinguish a new decoded
+ * tile from an earlier error at that address, even if both updates arrive between frames.
+ * Rebuilding a list of the same instances in the same order still skips redundant draws.
+ */
+internal class TileDrawList(val cells: List<Tile>) : Iterable<Tile> by cells {
+    override fun equals(other: Any?): Boolean = this === other ||
+        (other is TileDrawList && cells.size == other.cells.size &&
+            cells.indices.all { cells[it] === other.cells[it] })
+
+    override fun hashCode(): Int = cells.hashCode()
+}
+
 internal data class TileFrame(
     val layer: String?,
     val state: TileLoadState,

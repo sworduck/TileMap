@@ -66,8 +66,8 @@ private class RasterRun(
     private val retryGeneration = MutableStateFlow(0)
     private val tiles = mutableStateMapOf<TileSpec, Tile>()
     private var window by mutableStateOf<VisibleTiles?>(null)
-    val images by derivedStateOf { tiles.values.toList() }
-    val frame by derivedStateOf { window?.progress(images, id) }
+    val images by derivedStateOf { TileDrawList(tiles.values.toList()) }
+    val frame by derivedStateOf { window?.progress(images.cells, id) }
     override val loadState: TileLoadState get() = frame?.state ?: TileLoadState()
     override var tileError by mutableStateOf<TileError?>(null)
         private set

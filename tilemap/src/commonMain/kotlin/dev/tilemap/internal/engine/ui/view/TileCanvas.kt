@@ -11,6 +11,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.clipRect
+import dev.tilemap.internal.engine.core.TileDrawList
 import dev.tilemap.internal.engine.core.TileFrame
 import dev.tilemap.internal.engine.core.VisibleWindow
 import androidx.compose.ui.graphics.Canvas
@@ -43,7 +44,7 @@ internal fun TileCanvas(
     fadeInDuration: Int,
     colorFilterProvider: ColorFilterProvider?,
     frame: TileFrame?,
-    tilesToRender: List<Tile>,
+    tilesToRender: TileDrawList,
     isFilteringBitmap: () -> Boolean,
     opacity: Float = 1f,
 ) {

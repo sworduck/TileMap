@@ -153,6 +153,31 @@ class TileRetryTest {
         assertSame(bytes, cache.get(key))
     }
 
+    @Test fun replacingErrorsBetweenFramesRepaintsBothBaseAndOverlay() = ui {
+        val baseCalls = AtomicInteger()
+        val inkCalls = AtomicInteger()
+        val base = xyzTileSource("base", 0..0) { if (baseCalls.incrementAndGet() == 1) bad else png() }
+        val ink = xyzTileSource("ink", 0..0) { if (inkCalls.incrementAndGet() == 1) bad else png("B/0/0/0") }
+        val state = TileMapState(origin, 0.0)
+        val layer = TileOverlayState()
+        withScene(content = {
+            TileMap(base, state = state, style = flat) { tileOverlay("ink", ink, state = layer) }
+        }) {
+            until("failed frame") { state.loadState.failed == 1 && layer.loadState.failed == 1 }
+            frames(2)
+            assertEquals(WHITE, pixel())
+            // Deliberately let the worker replace the tile without rendering an empty frame.
+            state.retryFailedTiles()
+            withTimeout(5000) { while (state.loadState.loaded != 1) delay(5) }
+            until("base actually drawn") { pixel() == MINT }
+            layer.retryFailedTiles()
+            withTimeout(5000) { while (layer.loadState.loaded != 1) delay(5) }
+            until("overlay actually drawn") { pixel() == PEACH }
+            assertEquals(2, baseCalls.get())
+            assertEquals(2, inkCalls.get())
+        }
+    }
+
     @Test fun identicalFailuresRequireNewExplicitRetriesEvenWithCoalescedEvents() = ui {
         val calls = AtomicInteger()
         val state = TileMapState(origin, 0.0)
