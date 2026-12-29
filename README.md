@@ -16,6 +16,8 @@ Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a fl
 
 Use a regular Android app with Compose. **No Kotlin Multiplatform plugin is required.** The tested Android configuration uses `minSdk 24`, `compileSdk 36`, Gradle 8.14.9 and AGP 8.13.2. See the [Kotlin and R8 settings](docs/compatibility.md) for that combination.
 
+[All six modules](#choose-the-modules) · [Run the examples](#run-the-examples)
+
 1. For version `0.1.0` from Maven Central, use `google()` and `mavenCentral()` in `dependencyResolutionManagement.repositories` in your root `settings.gradle.kts`. To use a local build, see [Build from source](#build-from-source).
 
 2. Add this line to `dependencies` in `app/build.gradle.kts` and sync Gradle. It brings in the core module and the Android internet permission.
@@ -43,16 +45,16 @@ The standard OpenStreetMap endpoint needs no API key. On Android, `OsmMap` suppl
 
 ## Choose the modules
 
-Use `io.github.sworduck:<artifact>:0.1.0` for each row you need. Each add-on brings in `tilemap`. For a local source or your own transport, start with the core alone.
+Choose the rows you need and copy the dependency lines into `app/build.gradle.kts`. Every add-on brings in the core. For OSM alone, use just `tilemap-ktor`. The module links open Maven Central and the feature links open the examples.
 
-| Artifact | Use it for | Android | Desktop JVM |
-| --- | --- | :---: | :---: |
-| [`tilemap`](docs/examples.md#local-tiles-and-markers) | Custom tiles, camera, clusters, overlays and shapes | ✓ | ✓ |
-| [`tilemap-ktor`](docs/examples.md#online-tiles) | OSM, HTTPS templates, caching and retry | ✓ | ✓ |
-| [`tilemap-roads`](docs/examples.md#clickable-roads) | Large line collections and picking a road | ✓ | ✓ |
-| [`tilemap-editor`](docs/examples.md#edit-geometry) | Lines and polygons, validation, undo and redo | ✓ | ✓ |
-| [`tilemap-mbtiles`](docs/examples.md#offline-archives) | Local raster MBTiles files | ✓ | — |
-| [`tilemap-location`](docs/examples.md#foreground-location) | Android foreground location updates | ✓ | — |
+| Maven Central | Gradle dependency | Example | Platforms |
+| --- | --- | --- | --- |
+| [tilemap](https://central.sonatype.com/artifact/io.github.sworduck/tilemap/0.1.0) | `implementation("io.github.sworduck:tilemap:0.1.0")` | [Custom tiles, camera, markers, clusters, lines and shapes](docs/examples.md#local-tiles-and-markers) | Android, Desktop JVM |
+| [tilemap-ktor](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-ktor/0.1.0) | `implementation("io.github.sworduck:tilemap-ktor:0.1.0")` | [OSM, HTTPS tiles, caching and retry](docs/examples.md#online-tiles) | Android, Desktop JVM |
+| [tilemap-roads](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-roads/0.1.0) | `implementation("io.github.sworduck:tilemap-roads:0.1.0")` | [Road collections and hit testing](docs/examples.md#clickable-roads) | Android, Desktop JVM |
+| [tilemap-editor](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-editor/0.1.0) | `implementation("io.github.sworduck:tilemap-editor:0.1.0")` | [Lines and polygons, holes, undo and redo](docs/examples.md#edit-geometry) | Android, Desktop JVM |
+| [tilemap-mbtiles](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-mbtiles/0.1.0) | `implementation("io.github.sworduck:tilemap-mbtiles:0.1.0")` | [Read raster MBTiles offline](docs/examples.md#offline-archives) | Android |
+| [tilemap-location](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-location/0.1.0) | `implementation("io.github.sworduck:tilemap-location:0.1.0")` | [Foreground location updates](docs/examples.md#foreground-location) | Android |
 
 In a Kotlin Multiplatform app targeting Android and Desktop JVM, add the shared artifacts to `commonMain.dependencies` and Android adapters to `androidMain.dependencies`. A plain Android app puts all dependencies in `app`. [Compatibility matrix](docs/compatibility.md) · [Desktop projects](desktop-only/README.md)
 
@@ -99,19 +101,31 @@ fun PlacesMap(places: List<PlacePin>) {
 
 For dense datasets see [clustering](README.ru.md#кластеры) and [zoom visibility](README.ru.md#видимость-по-масштабу). For a complete offline route, see [Routes.kt](examples/showcase/Routes.kt).
 
+## Run the examples
+
+Open [android-only](android-only/README.md) or [tesmcomposemap](tesmcomposemap/README.md) directly in Android Studio with JDK 21 and SDK 37. Gradle fetches TileMap 0.1.0 from Maven Central. No local publication, Python or KMP plugin is required for these two projects.
+
+For **River Walk** with all six modules, use JDK 21, Android SDK 36 and Python 3.11+. Run this command from the checkout root, then open the new `build/river-walk` directory in Android Studio.
+
+~~~sh
+python -B examples/showcase/prepare.py build/river-walk
+~~~
+
+[More Android and KMP examples](docs/examples.md) · [Desktop JVM](desktop-only/README.md)
+
 ## Build from source
 
 Use JDK 21, Python 3.11+ and [the SDK packages used in CI](.github/workflows/verify.yml), including Android platforms 36 and 37.0. The library checkout uses its own Gradle wrapper. The generated Android project uses Gradle 8.
 
-Run these commands in PowerShell at the checkout root. Pick a fresh output directory for River Walk.
+To test unpublished changes, run these commands in PowerShell at the checkout root.
 
 ~~~powershell
 .\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
 python -B tools/pin_local.py
-python -B examples/showcase/prepare.py build/river-walk --repo android-only/repository
+python -B examples/showcase/prepare.py build/river-local --repo android-only/repository
 ~~~
 
-Open `build/river-walk` as a standalone Android Studio project, or copy `android-only/repository` into an existing project. For a portable Maven ZIP, run `python -B tools/maven_bundle.py` after the local publication. [Generate the HTML reference](docs/api.md) · [Run the checks](CONTRIBUTING.md)
+Open `build/river-local` for a self-contained local build. For the checked-in Android and Desktop examples add `-PtilemapLocal` to the Gradle command after pinning the local artifacts. Without this flag they keep using Maven Central. For a portable Maven ZIP, run `python -B tools/maven_bundle.py` after the local publication. [Generate the HTML reference](docs/api.md) · [Run the checks](CONTRIBUTING.md)
 
 ## AI agent skill
 

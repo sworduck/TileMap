@@ -1,13 +1,6 @@
 # tesmcomposemap
 
-
-В общем репозитории выполните из корня TileMap локальную публикацию, затем откройте каталог `tesmcomposemap` в Android Studio. Вариант из отдельного архива уже содержит локальный Maven-репозиторий `tilemap-repo`.
-
-~~~powershell
-.\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal
-python -B tools/pin_local.py
-~~~
-
+Откройте папку `tesmcomposemap` в Android Studio. Gradle загрузит TileMap 0.1.0 из Maven Central.
 
 [Группировка, маршрут, загрузка и проверки жестов](FEATURES.md)
 
@@ -41,13 +34,7 @@ python -B tools/pin_local.py
 
 ## Подключённая библиотека
 
-В отдельном архиве в [settings.gradle.kts](settings.gradle.kts) каталог tilemap-repo назначен только группе dev.tilemap. [Модуль app](app/build.gradle.kts) получает dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT и ядро транзитивно. Это локальная публикация. После изменения исходников библиотеки заново опубликуйте её в этот каталог и синхронизируйте Gradle. Из корня TileMap на Windows можно выполнить следующую команду.
-
-~~~powershell
-$target = Join-Path $HOME "AndroidStudioProjects/tesmcomposemap/tilemap-repo"
-.\gradlew.bat "-Dmaven.repo.local=$target" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal
-python -B tools/pin_local.py --standalone-tesm (Split-Path -Parent $target)
-~~~
+В [settings.gradle.kts](settings.gradle.kts) подключены `google()` и `mavenCentral()`. [Модуль app](app/build.gradle.kts) использует `io.github.sworduck:tilemap-ktor:0.1.0`. Для тестирования собственной сборки из исходников передайте Gradle `-PtilemapLocal` после публикации и проверки контрольных сумм.
 
 В каталоге tesmcomposemap для сборки и тестов без публичных тайлов используйте следующие команды. Для второй команды оставьте один выбранный тестовый аппарат.
 

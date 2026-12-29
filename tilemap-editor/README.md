@@ -4,11 +4,11 @@
 
 ## Подключение
 
-[Настройте локальный Maven-репозиторий](../docs/local-install.md). В обычном Android-проекте с Compose добавьте в `app/build.gradle.kts` одну зависимость.
+Подключите `google()` и `mavenCentral()` в `dependencyResolutionManagement.repositories`. В обычном Android-проекте с Compose добавьте в `app/build.gradle.kts` одну зависимость.
 
 ```kotlin
 dependencies {
-    implementation("dev.tilemap:tilemap-editor:0.1.0-SNAPSHOT")
+    implementation("io.github.sworduck:tilemap-editor:0.1.0")
 }
 ```
 
@@ -49,9 +49,13 @@ fun TrackEditor(
 - Редактируется один объект. Можно создать линию и внешний контур, менять существующие отверстия. Добавление новых отверстий, операции над несколькими участками и привязка к дорожному графу в этот модуль не входят.
 - Для перехода с экспериментального `example.editor` нужно заменить локальную зависимость и импорты. Между Simple и Advanced переключение зависит только от вызовов в коде.
 
+## Запуск примеров
+
+[Готовые команды для Android и KMP](../examples/geometry-editor/README.md) используют Maven Central. Параметр `--repo` нужен только для проверки локальных сборок ниже.
+
 ## Проверка из исходников
 
-Из корня TileMap в PowerShell с JDK 21 и Android SDK выполните следующие команды. В примерах используются Gradle 8.14.5, AGP 8.13.2, Kotlin 2.3.10, compileSdk 36 и minSdk 24. Версия Gradle, которой собирается сам репозиторий, относится к разработке библиотеки.
+Из корня TileMap в PowerShell с JDK 21 и Android SDK выполните следующие команды. В примерах используются Gradle 8.14.9, AGP 8.13.2, Kotlin 2.4.21, compileSdk 36 и minSdk 24. Версия Gradle, которой собирается сам репозиторий, относится к разработке библиотеки.
 
 ```powershell
 $repo = "$pwd/android-only/repository"

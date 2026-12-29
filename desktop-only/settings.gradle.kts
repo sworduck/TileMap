@@ -4,9 +4,11 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        exclusiveContent {
-            forRepository { maven { url = uri("../android-only/repository") } }
-            filter { includeGroup("dev.tilemap") }
+        if (providers.gradleProperty("tilemapLocal").isPresent) {
+            exclusiveContent {
+                forRepository { maven { url = uri("../android-only/repository") } }
+                filter { includeGroup("dev.tilemap") }
+            }
         }
         google()
         mavenCentral()

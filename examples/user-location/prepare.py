@@ -1,4 +1,4 @@
-"""Generate a standalone Android or KMP sample from a local Maven repository."""
+"""Generate a standalone Android or KMP sample using Maven Central by default."""
 import argparse
 from pathlib import Path
 import runpy
@@ -10,15 +10,16 @@ tools = runpy.run_path(str(root / "consumer-tests/prepare.py"))
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("kind", choices=["android", "kmp", "legacy"])
 parser.add_argument("output", type=Path)
-parser.add_argument("--repo", type=Path, required=True)
+tools["repository_arg"](parser)
 parser.add_argument("--fixture", action="store_true", help="One local test PNG, no network permission")
 args = parser.parse_args()
-out, repo = args.output.resolve(), args.repo.resolve()
+out, repo = args.output.resolve(), tools["resolve_repo"](args)
 shared = args.kind != "android"
 tools["generate"](out, repo, shared, True, agp8=True, legacy_kmp=args.kind == "legacy", project_only=True)
-rel = Path("dev/tilemap/tilemap-location")
-shutil.copytree(repo / rel, out / "repository" / rel)
-tools["write_verification"](out)
+if repo:
+    rel = Path("dev/tilemap/tilemap-location")
+    shutil.copytree(repo / rel, out / "repository" / rel)
+    tools["write_verification"](out)
 app = out / "app/src/main"
 activity = app / "kotlin/example/MainActivity.kt"
 ui = (out / "shared/src/commonMain" if shared else app) / "kotlin/example"
@@ -28,7 +29,7 @@ shutil.copy2(here / "LocationMap.kt", ui / "LocationMap.kt")
 code = (here / "MainActivity.kt").read_text(encoding="utf8")
 gradle = out / "app/build.gradle.kts"
 build = gradle.read_text(encoding="utf8").replace("dependencies {",
-    'dependencies {\n    implementation("dev.tilemap:tilemap-location:0.1.0-SNAPSHOT")', 1)
+    'dependencies {\n    ' + tools["dependency"](repo, "tilemap-location"), 1)
 build = build.replace("dev.tilemap.check.", "dev.tilemap.position.")
 gradle.write_text(build, encoding="utf8")
 manifest = app / "AndroidManifest.xml"

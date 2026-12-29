@@ -1,0 +1,59 @@
+"""Exercise the same commands users run from a clean checkout, without Gradle or network access."""
+from pathlib import Path
+import argparse
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+root = Path(__file__).resolve().parents[1]
+
+
+def generate(base, repo=None):
+    cases = [("showcase", "examples/showcase", [])]
+    for kind in ("android", "kmp"):
+        for name in ("geometry-editor", "user-location", "place-picker"):
+            cases.append((name + "-" + kind, "examples/" + name, [kind]))
+        cases.append(("simple-" + kind, "examples/geometry-editor", [kind, "--variant", "simple", "--polygon"]))
+        for name in ("mbtiles", "drag", "contracts"):
+            cases.append((name + "-" + kind, "consumer-tests/" + name, [kind]))
+        cases.append(("roads-" + kind, "consumer-tests", [kind, "--agp8", "--roads", "--local"]))
+        cases.append(("network-" + kind, "consumer-tests", [kind, "--agp8"]))
+    cases.append(("legacy", "examples/user-location", ["legacy"]))
+    group, version = ("dev.tilemap", "0.1.0-SNAPSHOT") if repo else ("io.github.sworduck", "0.1.0")
+    for name, path, args in cases:
+        dest = base / name
+        command = [sys.executable, "-B", root / path / "prepare.py", *args, dest]
+        if repo:
+            command.extend(["--repo", repo])
+        subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
+        settings = (dest / "settings.gradle.kts").read_text(encoding="utf8")
+        scripts = "\n".join(p.read_text(encoding="utf8") for p in dest.rglob("build.gradle.kts"))
+        assert (dest / "repository").is_dir() == bool(repo), name
+        assert ("exclusiveContent" in settings) == bool(repo) and "mavenCentral()" in settings, name
+        assert "mavenLocal()" not in settings and "includeBuild" not in settings, name
+        assert all(key not in scripts for key in ("@group", "@map", "@editor", "@network")), name
+        if not repo:
+            assert "dev.tilemap:" not in scripts and "SNAPSHOT" not in scripts, name
+        assert group + ":tilemap" in scripts and ":" + version + '"' in scripts, name
+        if repo:
+            assert 'includeGroup("' + group + '")' in settings and "uri(\"repository\")" in settings, name
+        kmp = name.endswith("-kmp") or name == "legacy"
+        assert ('id("org.jetbrains.kotlin.multiplatform")' in scripts) == kmp, name
+        pins = ET.parse(dest / "gradle/verification-metadata.xml")
+        assert pins.findtext(".//{*}verify-metadata") == "true"
+        assert pins.find(f'.//{{*}}component[@group="{group}"][@version="{version}"]') is not None
+    print(f"Checked {len(cases)} generated projects for {group}:{version}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path)
+    parser.add_argument("--output", type=Path, help="Keep the projects in this new directory for Gradle tests")
+    args = parser.parse_args()
+    if args.output:
+        args.output.mkdir(parents=True)
+        generate(args.output.resolve(), args.repo)
+    else:
+        with tempfile.TemporaryDirectory() as temp:
+            generate(Path(temp), args.repo)

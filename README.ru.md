@@ -4,7 +4,7 @@
 
 Растровые карты для Jetpack Compose и Compose Desktop. Карта, маркеры и линии рисуются в Compose без `AndroidView`. Можно начать с `OsmMap()`, подключить другой XYZ-сервер или передать собственный загрузчик тайлов.
 
-[Первая карта](#первая-карта) · [Моё местоположение](#моё-местоположение) · [Список маркеров](#кликабельный-список-маркеров) · [Кластеры](#кластеры) · [Маршрут](#маршрут) · [Свой сервер](#свой-сервер-и-накладка) · [Локальные тайлы](#локальные-тайлы) · [MBTiles](docs/mbtiles.md) · [Редактор линий и полигонов](examples/geometry-editor/API.md)
+[Модули](#модули) · [Запуск примеров](#запуск-примеров) · [Первая карта](#первая-карта) · [Моё местоположение](#моё-местоположение) · [Список маркеров](#кликабельный-список-маркеров) · [Кластеры](#кластеры) · [Маршрут](#маршрут) · [Свой сервер](#свой-сервер-и-накладка) · [Локальные тайлы](#локальные-тайлы) · [MBTiles](docs/mbtiles.md) · [Редактор линий и полигонов](examples/geometry-editor/API.md)
 
 <p align="center">
   <img src="docs/media/river.gif" width="31%" alt="Переход между остановками">
@@ -29,6 +29,21 @@ implementation("io.github.sworduck:tilemap-ktor:0.1.0")
 `tilemap-ktor` включает ядро и разрешение `INTERNET` в Android-манифесте. Для [локальных тайлов](#локальные-тайлы) или своего HTTP-клиента достаточно `io.github.sworduck:tilemap:0.1.0`. Этот вариант не добавляет Ktor и OkHttp.
 
 **Для KMP** поместите ту же зависимость в `kotlin.sourceSets.commonMain.dependencies` общего модуля вместо `app`. Убедитесь, что приложение подключает общий модуль. Общий код карты можно разместить в `commonMain`. Получение координат из Android остаётся в Android-части. [Какие платформы и варианты проверены](#android-в-kmp).
+
+## Модули
+
+Скопируйте нужные строки в `dependencies` файла `app/build.gradle.kts`. Каждый дополнительный модуль подключает ядро. Для карты OSM достаточно `tilemap-ktor`. Название модуля ведёт на Maven Central, описание — к примеру.
+
+| Maven Central | Зависимость Gradle | Пример | Платформы |
+| --- | --- | --- | --- |
+| [tilemap](https://central.sonatype.com/artifact/io.github.sworduck/tilemap/0.1.0) | `implementation("io.github.sworduck:tilemap:0.1.0")` | [Свои тайлы, камера, маркеры, кластеры, линии и фигуры](docs/features.md) | Android, Desktop JVM |
+| [tilemap-ktor](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-ktor/0.1.0) | `implementation("io.github.sworduck:tilemap-ktor:0.1.0")` | [OSM, тайлы по HTTPS, кэш и повтор загрузки](docs/loading.md) | Android, Desktop JVM |
+| [tilemap-roads](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-roads/0.1.0) | `implementation("io.github.sworduck:tilemap-roads:0.1.0")` | [Дороги и нажатия на линии](docs/roads.md) | Android, Desktop JVM |
+| [tilemap-editor](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-editor/0.1.0) | `implementation("io.github.sworduck:tilemap-editor:0.1.0")` | [Редактирование линий и полигонов с отверстиями, отмена и повтор](examples/geometry-editor/API.md) | Android, Desktop JVM |
+| [tilemap-mbtiles](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-mbtiles/0.1.0) | `implementation("io.github.sworduck:tilemap-mbtiles:0.1.0")` | [Чтение растровых карт MBTiles без сети](docs/mbtiles.md) | Android |
+| [tilemap-location](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-location/0.1.0) | `implementation("io.github.sworduck:tilemap-location:0.1.0")` | [Геолокация при открытом приложении](docs/user-location.md) | Android |
+
+В KMP используйте `commonMain.dependencies` для общих модулей и `androidMain.dependencies` или Android-приложение для MBTiles и геолокации.
 
 ## Первая карта
 
@@ -506,6 +521,18 @@ fun CityMap() {
 
 Для ручного поиска из корня проекта выполните `python skills/tilemap/scripts/api.py rememberMarkerClusters`. [Инструкция подключения](skills/tilemap/references/setup.md) различает сборку из исходников и релизный кандидат.
 
+## Запуск примеров
+
+Откройте папку [android-only](android-only/README.md) или [tesmcomposemap](tesmcomposemap/README.md) в Android Studio. Нужны JDK 21 и Android SDK 37. Gradle загрузит TileMap 0.1.0 из Maven Central. Оба проекта работают без KMP и Python.
+
+Для River Walk со всеми шестью модулями нужны JDK 21, Android SDK 36 и Python 3.11+. Из корня репозитория создайте проект и откройте папку `build/river-walk` в Android Studio.
+
+~~~sh
+python -B examples/showcase/prepare.py build/river-walk
+~~~
+
+[Остальные примеры для Android и KMP](docs/examples.md) · [Desktop JVM](desktop-only/README.md)
+
 ## Сборка
 
 Для работы с исходниками нужны JDK 21 и Android SDK 37. В корне репозитория на Windows выполните команды ниже. Они соберут локальную публикацию в `android-only/repository` и архив `build/distributions/TileMap-local-maven.zip` с исходниками примеров.
@@ -516,7 +543,7 @@ python -B tools/pin_local.py
 python tools/maven_bundle.py
 ~~~
 
-После локальной публикации можно открыть в Android Studio [android-only](android-only/README.md) или [tesmcomposemap](tesmcomposemap/README.md) как отдельный проект. В `android-only` модуль `app` читает локальные файлы, `network` принимает шаблон HTTPS. Для автономного примера выполните `python tools/android_bundle.py`.
+Для проверки локальной версии передайте генератору `--repo android-only/repository`. В проектах `android-only`, `tesmcomposemap` и `desktop-only` добавьте к команде Gradle `-PtilemapLocal`. Без флага они используют Maven Central.
 
 `.\gradlew.bat stage10` проверяет библиотеки, сигнатуры и тесты на хосте. [Проверка примеров README во внешних проектах](consumer-tests/README.md) · [Ограничения](docs/compatibility.md).
 

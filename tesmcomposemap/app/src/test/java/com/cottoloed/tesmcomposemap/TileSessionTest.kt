@@ -60,6 +60,9 @@ class TileSessionTest {
         assertTrue(dir.listFiles()!!.single().setLastModified(System.currentTimeMillis() - 8L*86_400_000))
         assertArrayEquals(byteArrayOf(5),second.load(tile) { byteArrayOf(5) })
         assertEquals(1,second.traffic.value.attempts)
+        assertArrayEquals(byteArrayOf(5), dir.listFiles()!!.single().readBytes())
+        val reopened = RequestBudget(dir, spacingMs = 0)
+        assertArrayEquals(byteArrayOf(5), reopened.load(tile) { error("replacement not persisted") })
     }
 
     @Test fun normalMissIsNotAnErrorAndCancellationDoesNotBlockTheNextTile() = runBlocking {

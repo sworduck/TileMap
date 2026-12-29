@@ -1,6 +1,6 @@
 # Редактор TileMap · два способа подключения
 
-Подключите одну зависимость `dev.tilemap:tilemap-editor:0.1.0-SNAPSHOT`. Она включает оба уровня API и транзитивно подключает ядро. Приложения с одной только картой не получают редактор. Модули Ktor, дорог и MBTiles подключаются отдельно по необходимости.
+Подключите одну зависимость `io.github.sworduck:tilemap-editor:0.1.0`. Она включает оба уровня API и транзитивно подключает ядро. Приложения с одной только картой не получают редактор. Модули Ktor, дорог и MBTiles подключаются отдельно по необходимости.
 
 | Задача | Где начать |
 |---|---|
@@ -11,16 +11,7 @@
 
 ## Подключение к своему проекту
 
-Для версии `0.1.0-SNAPSHOT` нужен локальный Maven-репозиторий. Скопируйте папку `repository` из архива подходящего примера рядом с корневым `settings.gradle.kts`. Для KMP с Desktop возьмите репозиторий из KMP-примера или полного архива. Используйте ядро и редактор из одного снимка.
-
-В существующий блок `dependencyResolutionManagement.repositories` добавьте локальный источник. Сохраните `google()` и `mavenCentral()`.
-
-```kotlin
-exclusiveContent {
-    forRepository { maven { url = uri(rootDir.resolve("repository")) } }
-    filter { includeGroup("dev.tilemap") }
-}
-```
+В `settings.gradle.kts` проверьте, что в `dependencyResolutionManagement.repositories` есть `google()` и `mavenCentral()`. Используйте одну версию всех модулей TileMap.
 
 ### Обычный Android без KMP
 
@@ -28,7 +19,7 @@ exclusiveContent {
 
 ```kotlin
 dependencies {
-    implementation("dev.tilemap:tilemap-editor:0.1.0-SNAPSHOT")
+    implementation("io.github.sworduck:tilemap-editor:0.1.0")
 }
 ```
 
@@ -40,7 +31,7 @@ dependencies {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("dev.tilemap:tilemap-editor:0.1.0-SNAPSHOT")
+            implementation("io.github.sworduck:tilemap-editor:0.1.0")
         }
     }
 }
@@ -50,7 +41,7 @@ kotlin {
 
 Уберите ссылку на старый локальный `editor-simple` или `editor-advanced` и замените импорты `example.editor.*` на `dev.tilemap.editor.*`. Оставьте собственные экраны, модели и адаптеры хранилища. Если вы изменяли исходники прототипа, сохраните свои правки перед заменой. Между Simple и Advanced теперь можно переходить в одном экране без изменений Gradle.
 
-Для фрагментов ниже импортируйте `androidx.compose.runtime.Composable`, `dev.tilemap.*` и `dev.tilemap.editor.*`. Проверенные конфигурации примеров используют Gradle 8.14.5, AGP 8.13.2, Kotlin 2.3.10, JDK 21, compileSdk 36 и minSdk 24.
+Для фрагментов ниже импортируйте `androidx.compose.runtime.Composable`, `dev.tilemap.*` и `dev.tilemap.editor.*`. Проверенные конфигурации примеров используют Gradle 8.14.9, AGP 8.13.2, Kotlin 2.4.21, JDK 21, compileSdk 36 и minSdk 24.
 
 ## Simple
 

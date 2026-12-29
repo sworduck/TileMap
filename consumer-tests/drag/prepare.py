@@ -6,16 +6,16 @@ import sys
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
-from prepare import generate
+from prepare import generate, repository_arg, resolve_repo
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("kind", choices=("android", "kmp"))
 parser.add_argument("output", type=Path)
-parser.add_argument("--repo", required=True, type=Path)
+repository_arg(parser)
 args = parser.parse_args()
 out = args.output.resolve()
 kmp = args.kind == "kmp"
-generate(out, args.repo.resolve(), kmp, network=False, agp8=True)
+generate(out, resolve_repo(args), kmp, network=False, agp8=True)
 app = out / "app/src/main/kotlin/example"
 ui = out / "shared/src/commonMain/kotlin/example" if kmp else app
 shutil.copyfile(here / "MainActivity.kt", app / "MainActivity.kt")

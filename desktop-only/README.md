@@ -1,11 +1,10 @@
 # Проверка Desktop JVM
 
-Отдельная Gradle-сборка на Kotlin JVM и Compose Compiler. Проекты local и network получают опубликованные зависимости из `../android-only/repository`. Для запуска нужны все варианты Maven из исходного проекта, включая Desktop. В архив Android Studio включены только варианты для Android.
+Проекты `local` и `network` получают TileMap 0.1.0 из Maven Central. Для данных примеров нужны папки `desktop-only` и `sample/fixtures` из этого репозитория.
 
 В корне TileMap на Windows x64 с JDK 21 выполните следующие команды.
 
 ~~~powershell
-.\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal
 .\gradlew.bat -p desktop-only clean smoke
 ~~~
 

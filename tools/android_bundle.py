@@ -1,7 +1,12 @@
-"""Package a clean, standalone Android Studio project from the checked local publication."""
+"""Package a clean, standalone Android Studio project using Maven Central by default."""
+import argparse
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import xml.etree.ElementTree as ET
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--local", action="store_true", help="Include a pinned local publication for -PtilemapLocal")
+args = parser.parse_args()
 
 repo = Path(__file__).resolve().parents[1]
 root = repo / "android-only"
@@ -15,19 +20,20 @@ for name in ("README.md", "cases.csv", "fixture.py", "run.py", "usb_fixture.py")
     paths.add(root / "device" / name)
 for folder in ("gradle/wrapper", "app/src", "network/src", "notices"):
     paths.update(f for f in (root / folder).rglob("*") if f.is_file())
-maven = root / "repository/dev/tilemap"
-for name in ("tilemap", "tilemap-android", "tilemap-ktor", "tilemap-ktor-android"):
-    module = maven / name
-    poms = list(module.glob("*/*.pom"))
-    if len(poms) != 1:
-        raise SystemExit(f"Expected one version of {name}. Publish both libraries into a clean repository.")
-    pom = ET.parse(poms[0])
-    if pom.findtext("{*}artifactId") != name or pom.findtext("{*}licenses/{*}license/{*}name") != "MIT License":
-        raise SystemExit(f"Unexpected publication: {name}")
-    paths.update(f for f in module.rglob("*") if f.is_file() and f.suffix in
-                 {".jar", ".aar", ".module", ".pom", ".xml", ".json"})
-if sum(p.suffix == ".aar" for p in paths) != 2:
-    raise SystemExit("Missing Android AARs")
+if args.local:
+    maven = root / "repository/dev/tilemap"
+    for name in ("tilemap", "tilemap-android", "tilemap-ktor", "tilemap-ktor-android"):
+        module = maven / name
+        poms = list(module.glob("*/*.pom"))
+        if len(poms) != 1:
+            raise SystemExit(f"Expected one version of {name}. Publish both libraries into a clean repository.")
+        pom = ET.parse(poms[0])
+        if pom.findtext("{*}artifactId") != name or pom.findtext("{*}licenses/{*}license/{*}name") != "MIT License":
+            raise SystemExit(f"Unexpected publication: {name}")
+        paths.update(f for f in module.rglob("*") if f.is_file() and f.suffix in
+                     {".jar", ".aar", ".module", ".pom", ".xml", ".json"})
+    if sum(p.suffix == ".aar" for p in paths) != 2:
+        raise SystemExit("Missing Android AARs")
 with ZipFile(output, "w", ZIP_DEFLATED) as archive:
     for filename in ("LICENSE", "LICENSES/Apache-2.0.txt", "NOTICE"):
         archive.write(repo / filename, "TileMapAndroid/" + filename)

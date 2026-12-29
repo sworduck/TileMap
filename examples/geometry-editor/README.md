@@ -2,7 +2,14 @@
 
 [Подключение и API](API.md) · [Сборка и проверка](../../tilemap-editor/README.md) · Аудит прототипа
 
-В Android Studio откройте каталог с `settings.gradle.kts`. Выберите Gradle JDK 21. В примере используются Android SDK 36, minSdk 24, Gradle 8.14.5, AGP 8.13.2 и Kotlin 2.3.10. На первой сборке Gradle может загрузить зависимости. Локальный репозиторий TileMap и схема города включены. Запущенному приложению не нужны ключ, GPS и сеть.
+Из корня TileMap выполните одну из команд. Первая создаёт обычный проект Android с простым редактором, вторая — KMP с редактированием полигона. Для каждой команды нужен новый каталог.
+
+~~~sh
+python -B examples/geometry-editor/prepare.py android build/editor --variant simple
+python -B examples/geometry-editor/prepare.py kmp build/polygon --polygon
+~~~
+
+В Android Studio откройте созданный каталог с `settings.gradle.kts`. Выберите Gradle JDK 21. В примере используются Android SDK 36, minSdk 24, Gradle 8.14.9, AGP 8.13.2 и Kotlin 2.4.21. На первой сборке Gradle может загрузить зависимости. Gradle получает библиотеку из Maven Central. Схема города уже включена. Запущенному приложению не нужны ключ, GPS и сеть.
 
 ### Попробовать
 
@@ -19,7 +26,7 @@
 - [LineEditorState.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditorState.kt) координирует перемещение, вставку и прицел.
 - [EditGeometry.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/EditGeometry.kt), [VertexChange.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/VertexChange.kt), [GeometryEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/GeometryEditor.kt) и [RememberEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/RememberEditor.kt) описывают модель правок, историю и проверку версий.
 
-Для интеграции подключите `dev.tilemap:tilemap-editor:0.1.0-SNAPSHOT` и импортируйте `dev.tilemap.editor.*`. В исходниках примера нет дополнительного SDK карт или зависимости на Android View. Смотрите [восстановление черновика и переключение между картами](LIFECYCLE.md).
+Для интеграции подключите `io.github.sworduck:tilemap-editor:0.1.0` и импортируйте `dev.tilemap.editor.*`. В исходниках примера нет дополнительного SDK карт или зависимости на Android View. Смотрите [восстановление черновика и переключение между картами](LIFECYCLE.md).
 
 ## Проверка в репозитории
 

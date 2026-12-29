@@ -1,6 +1,7 @@
-"""Generate the River Walk Android Studio project with a local copy of all six modules."""
+"""Generate the River Walk Android Studio project with all six modules from Maven Central by default."""
 import argparse
 from pathlib import Path
+import runpy
 import shutil
 import sqlite3
 import subprocess
@@ -8,27 +9,34 @@ import sys
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
+tools = runpy.run_path(str(root / "consumer-tests/prepare.py"))
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
-parser.add_argument("--repo", type=Path, required=True)
+tools["repository_arg"](parser)
 args = parser.parse_args()
 dest = args.output.resolve()
+repo = tools["resolve_repo"](args)
 if dest.exists():
     parser.error("Choose a new project directory")
 subprocess.run([sys.executable, "-B", root / "consumer-tests/contracts/prepare.py", "android", dest,
-                "--repo", args.repo.resolve(), "--with-location"], check=True)
+                "--with-location", *(["--repo", repo] if repo else [])], check=True)
 app = dest / "app"
 main = app / "src/main"
 # Only replace files just generated in the new project.
 (main / "kotlin/audit/Screen.kt").unlink()
 for name in ("MainActivity.kt", "Routes.kt", "Screens.kt"):
     shutil.copy2(here / name, main / "kotlin/example" / name)
-shutil.copy2(here / "README.md", dest / "README.md")
+guide = (here / "README.md").read_text(encoding="utf8").split("## From the TileMap source checkout")[0]
+(dest / "README.md").write_text(guide.rstrip() + "\n", encoding="utf8")
 manifest = main / "AndroidManifest.xml"
 xml = manifest.read_text(encoding="utf8").replace('android:label="TileMap"', 'android:label="TileMap Walk"')
 xml = xml.replace("<application ", '<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <application ')
 manifest.write_text(xml, encoding="utf8")
-shutil.copy2(here / "app.gradle.kts", app / "build.gradle.kts")
+script = (here / "app.gradle.kts").read_text(encoding="utf8")
+if repo:
+    group, version = tools["coordinates"](repo)
+    script = script.replace("io.github.sworduck", group).replace(":0.1.0\"", f":{version}\"")
+(app / "build.gradle.kts").write_text(script, encoding="utf8")
 settings = dest / "settings.gradle.kts"
 settings.write_text(settings.read_text(encoding="utf8").replace('"MapAndroid"', '"RiverWalk"'), encoding="utf8")
 city = main / "assets/city"

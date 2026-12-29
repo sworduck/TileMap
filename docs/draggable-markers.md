@@ -1,6 +1,6 @@
 # Перенос маркеров
 
-Расширение `dev.tilemap.draggableMarker` входит в `dev.tilemap:tilemap` и работает в `TileMap` и `OsmMap`. Для приложения с Jetpack Compose достаточно обычного Android-модуля. Для KMP тот же экран можно объявить в `commonMain`. К жестам не привязаны сеть, тип тайлов или GPS. [Пример с GeoPoint](../README.ru.md#перенос-маркера) также собирается в обоих тестовых приложениях.
+Расширение `dev.tilemap.draggableMarker` входит в `io.github.sworduck:tilemap` и работает в `TileMap` и `OsmMap`. Для приложения с Jetpack Compose достаточно обычного Android-модуля. Для KMP тот же экран можно объявить в `commonMain`. К жестам не привязаны сеть, тип тайлов или GPS. [Пример с GeoPoint](../README.ru.md#перенос-маркера) также собирается в обоих тестовых приложениях.
 
 ## Минимальный вариант
 

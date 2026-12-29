@@ -7,28 +7,29 @@ import sys
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent))
-from prepare import generate, write_verification
+from prepare import coordinates, dependency, generate, repository_arg, resolve_repo, write_verification
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("kind", choices=("android", "kmp"))
 parser.add_argument("out", type=Path)
-parser.add_argument("--repo", type=Path, required=True)
+repository_arg(parser)
 parser.add_argument("--countries", type=Path)
 parser.add_argument("--region", type=Path)
 args = parser.parse_args()
 d = args.out.resolve()
-repo = args.repo.resolve()
+repo = resolve_repo(args)
 kmp = args.kind == "kmp"
 generate(d, repo, kmp, network=False, agp8=True)
-module = Path("dev/tilemap/tilemap-mbtiles")
-shutil.copytree(repo/module, d/"repository"/module)
-write_verification(d)
+if repo:
+    module = Path("dev/tilemap/tilemap-mbtiles")
+    shutil.copytree(repo/module, d/"repository"/module)
+    write_verification(d)
 app = d/"app/src/main/kotlin/example"
 shared = d/"shared/src/commonMain/kotlin/example" if kmp else app
 shutil.copyfile(here/"MapScreen.kt", shared/"MapScreen.kt")
 for file in ["MainActivity.kt", "ArchiveChecks.kt", "OfflineMap.kt"]:
     shutil.copyfile(here/file, app/file)
-archive = 'implementation("dev.tilemap:tilemap-mbtiles:0.1.0-SNAPSHOT")'
+archive = dependency(repo, "tilemap-mbtiles")
 build = d/"app/build.gradle.kts"
 text = build.read_text(encoding="utf8").replace('namespace = "dev.tilemap.check.', 'namespace = "dev.tilemap.offlinecheck.')
 text = text.replace('isMinifyEnabled = true',
@@ -36,20 +37,20 @@ text = text.replace('isMinifyEnabled = true',
 if kmp:
     text = text.replace('implementation(project(":shared"))', 'implementation(project(":shared"))\n    '+archive)
 else:
-    text = text.replace('implementation("dev.tilemap:tilemap:0.1.0-SNAPSHOT")', archive)
+    text = text.replace(dependency(repo, "tilemap"), archive)
 assert archive in text
 text += """
 tasks.register("checkArchive") {
     dependsOn("checkConsumer")
     doLast {
         val graph = layout.buildDirectory.file("graphs/releaseRuntimeClasspath.txt").get().asFile.readText()
-        check("dev.tilemap:tilemap-mbtiles:" in graph)
+        check("@group:tilemap-mbtiles:" in graph)
         check(listOf("androidx.room:", "androidx.sqlite:", "org.xerial:", "io.ktor:", "okhttp", "tilemap-roads")
             .none { it in graph })
     }
 }
 """
-build.write_text(text, encoding="utf8")
+build.write_text(text.replace("@group", coordinates(repo)[0]), encoding="utf8")
 if args.countries or args.region:
     for src, name, digest in [
         (args.countries, "world", "31bc159cad3b8e86fce3148678248651566e590c7b22cd6aefbfce6587e3aa72"),

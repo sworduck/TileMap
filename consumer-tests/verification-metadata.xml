@@ -7845,5 +7845,255 @@
             <sha256 value="e4b7dd0b5570aa7ae6597d1f479bcea94e78e12735fa86f80afa95e7014efed6"/>
          </artifact>
       </component>
+      <component group="io.github.sworduck" name="tilemap" version="0.1.0">
+         <artifact name="tilemap-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-0.1.0-sources.jar">
+            <sha256 value="ddc03840689cfce7727bc93740698840b2f138c431d19464ed9a643f9a10cead" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-0.1.0.jar">
+            <sha256 value="4d2192dbccf50b3beedb871c59573a2ab1360200aa7f934c27d872b6f7a10d5a" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-0.1.0.module">
+            <sha256 value="31e54846b83a8967d4b20d139aa86a881d4c1bd0b4addd317e4b9eec33c2d414" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-0.1.0.pom">
+            <sha256 value="ab77bfeed1d85f23e4dd62bc05080c362e3b0ef50ee139a065cc33881ac82ebd" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-android" version="0.1.0">
+         <artifact name="tilemap-android-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-android-0.1.0-sources.jar">
+            <sha256 value="06cb7e65e011390850bf466f1f7b042d258109e332f073025d4da57e4e03b260" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-android-0.1.0.aar">
+            <sha256 value="d738443fcb7748b5bd9651c54b3fcf8b4d3d202598ae004b8d405cdb4afdf8db" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap.aar">
+            <sha256 value="d738443fcb7748b5bd9651c54b3fcf8b4d3d202598ae004b8d405cdb4afdf8db" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-android-0.1.0.module">
+            <sha256 value="5d13f75514bd1867ac40d850534f936539999d2fca6b1768b5b398857ed5098a" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-android-0.1.0.pom">
+            <sha256 value="ffec63f2d0004c5daba36398eaa3503f6cfa464115a1ffc77e333deef5be7d0e" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-desktop" version="0.1.0">
+         <artifact name="tilemap-desktop-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-desktop-0.1.0-sources.jar">
+            <sha256 value="3906a00e7918d9e8b93b281772b689f35ae80531838192588c96c45cc6294c2b" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-desktop-0.1.0.jar">
+            <sha256 value="6a1046ae86bdb517833c26eab773b483af0da0e918214651617cdde480f642cf" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-desktop-0.1.0.module">
+            <sha256 value="b94632d378aa684cefb6675371709984c5bd659b9d0243e8fb05dfa260f7894a" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-desktop-0.1.0.pom">
+            <sha256 value="0f980411e7148e63573f592e59bf1d9ec6f2cf9f478dff89212d3bb8ac075691" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-editor" version="0.1.0">
+         <artifact name="tilemap-editor-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-0.1.0-sources.jar">
+            <sha256 value="62e701634f28890eb1a04a26e91df0aefd39177c275050fa43539211c572983d" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-0.1.0.jar">
+            <sha256 value="68986ef4b4d0624f09433649d6e03a5e8981c10202d35b077373ecf67bc9f0e4" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-0.1.0.module">
+            <sha256 value="680630de9b5d6b063c0c53c7eaf4d039a2eee3952c2689b9948ca03852531828" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-0.1.0.pom">
+            <sha256 value="9350ac62210088a2d29232506fcd6c1f91b517c49a1ac38e37ae28bec30a5def" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-editor-android" version="0.1.0">
+         <artifact name="tilemap-editor-android-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-android-0.1.0-sources.jar">
+            <sha256 value="9abd22b5c34269ef6e208b8783be97a66efea11c01b336184c47c71f76ea3e9b" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-android-0.1.0.aar">
+            <sha256 value="fea03eac1b83ff35c2074e188148ff17f1891b345c3d6a6e93fbac9cb796422d" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor.aar">
+            <sha256 value="fea03eac1b83ff35c2074e188148ff17f1891b345c3d6a6e93fbac9cb796422d" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-android-0.1.0.module">
+            <sha256 value="fcb311ae53e01170299d65fe09160a5f9b672def1fada0986a126e546eeeef67" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-android-0.1.0.pom">
+            <sha256 value="0c7cd67da291159cb5813823a29df2f76c2f03b9531347dd11f6435d62ac64de" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-editor-desktop" version="0.1.0">
+         <artifact name="tilemap-editor-desktop-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-desktop-0.1.0-sources.jar">
+            <sha256 value="9abd22b5c34269ef6e208b8783be97a66efea11c01b336184c47c71f76ea3e9b" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-desktop-0.1.0.jar">
+            <sha256 value="610ebfb942edcddcff2ecfe3534299ffa4f431bcff67d6a78c0bb535b3d18e4f" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-desktop-0.1.0.module">
+            <sha256 value="59dad2f35eaece7a4e2923fab6398e521c417b29534b5b82efd96f8064b8d9d8" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-editor-desktop-0.1.0.pom">
+            <sha256 value="b7ba06a16cc8a44eb1c4fefed6198219e71a431343b5555fc07d30eddca678aa" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-ktor" version="0.1.0">
+         <artifact name="tilemap-ktor-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-0.1.0-sources.jar">
+            <sha256 value="e734d598a845c2d490dd97e8a23cd4a5436b21d1f14b9c5f5d1105a47d5f3618" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-0.1.0.jar">
+            <sha256 value="29694e41308f6dabbabe614104464bb2b3944d78f1badde29ca02a11294b87a8" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-0.1.0.module">
+            <sha256 value="67925f73a37c010fa1c890c847f35f190c2eac6aff31ca1674c5e57106b241cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-0.1.0.pom">
+            <sha256 value="bea291bedc10fac4feb23eb6737d732a85a47d91433cf504711457fda0ac4968" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-ktor-android" version="0.1.0">
+         <artifact name="tilemap-ktor-android-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-android-0.1.0-sources.jar">
+            <sha256 value="34def476b515f708d10dd401b2ba946de1fe6c8829eaca246b1971f9962fd275" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-android-0.1.0.aar">
+            <sha256 value="bc382a0cbd839733d04e263bf138f8d9308356442ee90d5107294435722e616f" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor.aar">
+            <sha256 value="bc382a0cbd839733d04e263bf138f8d9308356442ee90d5107294435722e616f" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-android-0.1.0.module">
+            <sha256 value="1f84c30cd7a2222f75209f9af533dcf277f7f39e739c56b83fc5ddcaef2bf0ec" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-android-0.1.0.pom">
+            <sha256 value="c23bcc6e07685ca971d17f43641d7c53160b8d9565c333fc30279696368c4a8d" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-ktor-desktop" version="0.1.0">
+         <artifact name="tilemap-ktor-desktop-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-desktop-0.1.0-sources.jar">
+            <sha256 value="2cdff0e097a4cd10918f44312d04c8cc8888ea2be866617a09a054552e43f5c7" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-desktop-0.1.0.jar">
+            <sha256 value="04b0aa63a554681eb41a505f6697eb1cde754b49587cff1af680a3f2f783c42b" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-desktop-0.1.0.module">
+            <sha256 value="e8a24bd20450de0ec1301b139d6c939195201252dda6f0b78c142211b3f67273" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-ktor-desktop-0.1.0.pom">
+            <sha256 value="7e2b391afe3d2672a1e93871c7d8e023f19b0c7f49cd98ca593b51f09d12d4aa" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-location" version="0.1.0">
+         <artifact name="tilemap-location-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-location-0.1.0-sources.jar">
+            <sha256 value="bafeaf9596dc19c92454c49b5afbfb086671457a820979321da7530b54b7c2ce" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-location-0.1.0.aar">
+            <sha256 value="c874f120653d2729d273c261e17c2d9c2aec2d581e7c2c473825f51e7d27aa21" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-location-0.1.0.module">
+            <sha256 value="7cb0ccf947a79f744f5e2ac8ba04e90fb6778a40b93fbfa961de40e9290ad7b2" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-location-0.1.0.pom">
+            <sha256 value="eed922e78efffdc92ee8543e6729d2ab0f83fc3101ad7f9c44a039586c8ab6b7" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-mbtiles" version="0.1.0">
+         <artifact name="tilemap-mbtiles-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-mbtiles-0.1.0-sources.jar">
+            <sha256 value="ed3feff95a03f5de180a512736836b50d8efb4da1e0bb3d7c5ce43f85b60ef82" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-mbtiles-0.1.0.aar">
+            <sha256 value="1f297cb4579b1afc6ee07aa144a490b934551f1cd6deb99e5e22cd30f057c1c2" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-mbtiles-0.1.0.module">
+            <sha256 value="c8aa3c833dde5fb0728f93102b4181818f3ff12fb9483db3b60d08adda274f19" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-mbtiles-0.1.0.pom">
+            <sha256 value="03dd4451f65f9f9662c4618ab70714e26731b86b9eaa77f8c79b10d7f60f0d62" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-roads" version="0.1.0">
+         <artifact name="tilemap-roads-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-0.1.0-sources.jar">
+            <sha256 value="35c55e84ac619453f60403d39b0b9ca57a359aecdad26887a4dc99702d518cee" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-0.1.0.jar">
+            <sha256 value="4f9341ff54ade1baba5ea0a72ad4c44d59d82168ef4b62eed84b5c7d8adc4c84" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-0.1.0.module">
+            <sha256 value="b8cd5089aa01e091ed75266cee0d2a84e87c84753193130c432c2ca6177babb2" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-0.1.0.pom">
+            <sha256 value="37c0147fa85911db1ba0ef4da465db0ad5895828f6cba0ad2f34357022aa17fe" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-roads-android" version="0.1.0">
+         <artifact name="tilemap-roads-android-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-android-0.1.0-sources.jar">
+            <sha256 value="4524a756a61e94c8d3823f2140960622b50c81cc6be32805eeed65e894c50369" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-android-0.1.0.aar">
+            <sha256 value="48b1a14211af57d5b79079ad60bfd89cd0477648e35563bb59475453bfbdefd6" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads.aar">
+            <sha256 value="48b1a14211af57d5b79079ad60bfd89cd0477648e35563bb59475453bfbdefd6" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-android-0.1.0.module">
+            <sha256 value="aff4b6f6d8c6e604a0acce999f409dc6cd1a02936c8cb9143914c2508613d2d7" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-android-0.1.0.pom">
+            <sha256 value="a2c5014498ede577431fe32e0f8a15bf9f9bdb50fb68babad8fc8896ffdfa8a1" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
+      <component group="io.github.sworduck" name="tilemap-roads-desktop" version="0.1.0">
+         <artifact name="tilemap-roads-desktop-0.1.0-javadoc.jar">
+            <sha256 value="c215dedc0e028f7116336bc94760adb61f77251586ee30b2115fd6b3dfac73cb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-desktop-0.1.0-sources.jar">
+            <sha256 value="1ff84040054751f7f5c34bef12cfe61634d86fc39ab8220e10f677af5c419354" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-desktop-0.1.0.jar">
+            <sha256 value="a8342d96fc65a47be9117ba74d2af447a321d815ec7694fbefdc00664cccef9f" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-desktop-0.1.0.module">
+            <sha256 value="e31e7f3875a95bf25542cb66e7ae1105eb5905633cc3f997acdfc9d9036fe5a5" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+         <artifact name="tilemap-roads-desktop-0.1.0.pom">
+            <sha256 value="e2d5c5138077202f4a683a837f284e47dbd4978f82d61ef87537586abf1db9eb" origin="TileMap 0.1.0 verified against Maven Central"/>
+         </artifact>
+      </component>
    </components>
 </verification-metadata>

@@ -4,7 +4,7 @@
 
 ## Run River Walk in Android Studio
 
-Generate the [standalone project](../README.md#build-from-source), then open `build/river-walk` and run the app. It includes all six modules. The first three tabs share a fictional town and work offline from the first launch. Try the app on an emulator before granting any permissions.
+Run `python -B examples/showcase/prepare.py build/river-walk` at the repository root. Open `build/river-walk` with JDK 21 and SDK 36 and run the app. The [standalone project](../README.md#run-the-examples) resolves TileMap from Maven Central. It includes all six modules. The first three tabs share a fictional town and work offline from the first launch. Try the app on an emulator before granting any permissions.
 
 | Try this | Expected result | Source |
 | --- | --- | --- |
@@ -51,9 +51,25 @@ Give `rememberMbTiles` a local file and handle Loading, Failed and Ready. The [p
 
 The core can draw a `UserLocation` from your own feed on both platforms. Add the Android adapter if the app needs device readings. Declare the appropriate permission in the app, request it in context and pass the grant state to `rememberAndroidLocation`. River Walk keeps the camera over London to avoid fetching online tiles near the device automatically. The overview labels the age of the last approximate fix and accepts up to 12 minutes to accommodate infrequent coarse updates. The library default remains 30 seconds. Use a shorter limit for navigation. On Android 12 or later **Try fused** selects the platform fused provider. After a fix arrives, **Center on me** moves the viewport to the dot. This requests tiles for the surrounding area.
 
+## Generate a standalone project
+
+Use a new output directory for each command. The generated projects use JDK 21, compileSdk 36, Gradle 8 and AGP 8. Choose `android` for a regular app or `kmp` for an Android app with shared code. River Walk is Android-only.
+
+~~~sh
+python -B examples/geometry-editor/prepare.py android build/editor --variant simple
+python -B examples/geometry-editor/prepare.py kmp build/polygon --polygon
+python -B examples/place-picker/prepare.py android build/picker
+python -B examples/user-location/prepare.py android build/location
+python -B consumer-tests/prepare.py kmp build/roads --agp8 --local --roads
+python -B consumer-tests/mbtiles/prepare.py android build/archive
+python -B consumer-tests/drag/prepare.py android build/drag
+~~~
+
+The roads example uses `--local` for offline tiles. All commands use Maven Central unless you explicitly supply `--repo PATH` for a [local library build](../README.md#build-from-source).
+
 ## Other projects
 
 - [Local and network Android apps](../android-only/README.md) separate a core-only dependency from HTTP.
 - [Editor variants](../examples/geometry-editor/README.md) cover Android and KMP integration.
-- [Consumer builds](../consumer-tests/README.md) compile the README snippets from the local Maven repository.
+- [Consumer builds](../consumer-tests/README.md) compile the README snippets from Maven Central.
 - [Desktop JVM](../desktop-only/README.md) covers the desktop setup.

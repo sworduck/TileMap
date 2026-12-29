@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [library, applications, editor, examples]
+        suite: [library, applications, editor, examples, central]
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -41,16 +41,37 @@ jobs:
       - name: Build, check dependency boundaries and run tests
         if: matrix.suite == 'library'
         run: .\gradlew.bat stage10 --max-workers=2 --stacktrace
+      - name: Build examples from Maven Central without a local publication
+        if: matrix.suite == 'central'
+        shell: pwsh
+        run: |
+          python -B tools/check_examples.py --output build/central
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($case in "showcase", "network-kmp") {
+            $project = "build/central/$case"
+            $tasks = @(":app:assembleDebug", ":app:assembleRelease")
+            if ($case -eq "showcase") { $tasks += ":app:checkShowcase" }
+            else { $tasks += @(":app:checkConsumer", ":shared:compileKotlinDesktop") }
+            & "$project/gradlew.bat" -p $project @tasks --dependency-verification strict
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          .\android-only\gradlew.bat -p android-only :app:assembleDebug :network:assembleDebug verifyRelease
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\tesmcomposemap\gradlew.bat -p tesmcomposemap :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\gradlew.bat -p desktop-only smoke
       - name: Check publications in an isolated local repository
-        if: matrix.suite != 'library'
+        if: matrix.suite != 'library' && matrix.suite != 'central'
         run: .\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
       - name: Pin the locally published snapshots for standalone projects
-        if: matrix.suite != 'library'
+        if: matrix.suite != 'library' && matrix.suite != 'central'
         run: python -B tools/pin_local.py
       - name: Check documentation and build the standalone Android showcase
         if: matrix.suite == 'applications'
         shell: pwsh
         run: |
+          python -B tools/check_examples.py --repo android-only/repository
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B tools/skill/verify.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B tools/release/test_release.py
@@ -150,15 +171,15 @@ jobs:
       - name: Verify standalone Android consumer
         if: matrix.suite == 'applications'
         working-directory: android-only
-        run: .\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :network:assembleDebug :network:assembleDebugAndroidTest verifyRelease --stacktrace
+        run: .\gradlew.bat -PtilemapLocal :app:assembleDebug :app:assembleDebugAndroidTest :network:assembleDebug :network:assembleDebugAndroidTest verifyRelease --stacktrace
       - name: Run Desktop JVM consumers from Maven
         if: matrix.suite == 'applications'
-        run: .\gradlew.bat -p desktop-only smoke --stacktrace
+        run: .\gradlew.bat -p desktop-only -PtilemapLocal smoke --stacktrace
       - name: Package the standalone Android Studio example
-        if: matrix.suite == 'applications'
+        if: matrix.suite == 'central'
         run: python tools/android_bundle.py
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: matrix.suite == 'applications'
+        if: matrix.suite == 'central'
         with:
           name: TileMap-Android-Studio
           path: build/distributions/TileMap-Android-Studio.zip

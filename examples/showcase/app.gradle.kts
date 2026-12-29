@@ -34,11 +34,11 @@ android {
 }
 
 dependencies {
-    implementation("dev.tilemap:tilemap-location:0.1.0-SNAPSHOT")
-    implementation("dev.tilemap:tilemap-mbtiles:0.1.0-SNAPSHOT")
-    implementation("dev.tilemap:tilemap-editor:0.1.0-SNAPSHOT")
-    implementation("dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT")
-    implementation("dev.tilemap:tilemap-roads:0.1.0-SNAPSHOT")
+    implementation("io.github.sworduck:tilemap-location:0.1.0")
+    implementation("io.github.sworduck:tilemap-mbtiles:0.1.0")
+    implementation("io.github.sworduck:tilemap-editor:0.1.0")
+    implementation("io.github.sworduck:tilemap-ktor:0.1.0")
+    implementation("io.github.sworduck:tilemap-roads:0.1.0")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.foundation:foundation:1.11.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
@@ -49,7 +49,7 @@ tasks.register("checkShowcase") {
         check(!plugins.hasPlugin("org.jetbrains.kotlin.multiplatform"))
         for (name in listOf("debugRuntimeClasspath", "releaseRuntimeClasspath")) {
             val modules = configurations.getByName(name).incoming.resolutionResult.allComponents
-                .mapNotNull { it.moduleVersion }.filter { it.group == "dev.tilemap" }
+                .mapNotNull { it.moduleVersion }.filter { it.group == "io.github.sworduck" }
             val expected = setOf("tilemap-android", "tilemap-ktor-android", "tilemap-roads-android",
                 "tilemap-editor-android", "tilemap-mbtiles", "tilemap-location")
             check(modules.map { it.name }.containsAll(expected)) { "$name resolved $modules" }

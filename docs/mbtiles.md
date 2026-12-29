@@ -4,15 +4,15 @@
 
 ## Обычный Android Studio
 
-Добавьте локальный Maven-репозиторий TileMap в `settings.gradle.kts` по основной инструкции. В `app/build.gradle.kts` укажите зависимость той же версии, что и остальные модули TileMap.
+В `settings.gradle.kts` проверьте, что `dependencyResolutionManagement.repositories` содержит `google()` и `mavenCentral()`. В `app/build.gradle.kts` укажите зависимость той же версии, что и остальные модули TileMap.
 
 ~~~kotlin
 dependencies {
-    implementation("dev.tilemap:tilemap-mbtiles:0.1.0-SNAPSHOT")
+    implementation("io.github.sworduck:tilemap-mbtiles:0.1.0")
 }
 ~~~
 
-Ядро приходит транзитивно. Пример требует Jetpack Compose. Адаптер собран с `minSdk 24` и `compileSdk 36`. Проверены Gradle 8.14.5 и AGP 8.13.2 в приложении без плагина Multiplatform.
+Ядро приходит транзитивно. Пример требует Jetpack Compose. Адаптер собран с `minSdk 24` и `compileSdk 36`. Проверены Gradle 8.14.9 и AGP 8.13.2 в приложении без плагина Multiplatform.
 
 ## Первый экран
 
@@ -123,7 +123,7 @@ suspend fun readOne(file: File): ByteArray? =
 
 ## Android в KMP
 
-В `commonMain` подключите `dev.tilemap:tilemap:0.1.0-SNAPSHOT`. В Android-приложении или `androidMain` подключите `dev.tilemap:tilemap-mbtiles:0.1.0-SNAPSHOT`. В Android-коде файл открывается тем же `rememberMbTiles`, затем в общий экран передаются `archive.source`, `archive.initialCenter` и `archive.initialZoom`. Общий код не импортирует `File` или SQLite.
+В `commonMain` подключите `io.github.sworduck:tilemap:0.1.0`. В Android-приложении или `androidMain` подключите `io.github.sworduck:tilemap-mbtiles:0.1.0`. В Android-коде файл открывается тем же `rememberMbTiles`, затем в общий экран передаются `archive.source`, `archive.initialCenter` и `archive.initialZoom`. Общий код не импортирует `File` или SQLite.
 
 ~~~kotlin
 import androidx.compose.runtime.Composable

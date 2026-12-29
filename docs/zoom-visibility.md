@@ -2,7 +2,7 @@
 
 ## 9.1. Группа в TileMap
 
-Условия работают в обычном Android с Compose, Android в KMP и на Desktop. Для базового варианта достаточно `dev.tilemap:tilemap` и импорта `dev.tilemap.visibleAtZoom`. Можно пользоваться и картой без явного `state`.
+Условия работают в обычном Android с Compose, Android в KMP и на Desktop. Для базового варианта достаточно `io.github.sworduck:tilemap` и импорта `dev.tilemap.visibleAtZoom`. Можно пользоваться и картой без явного `state`.
 
 ~~~kotlin
 TileMap(source) {
@@ -43,7 +43,7 @@ OsmMap(state = state) {
 
 ## 9.2. Собственные дороги
 
-В приложении добавьте `implementation("dev.tilemap:tilemap-roads:0.1.0-SNAPSHOT")`. В обычном Android плагин KMP не требуется. В KMP зависимость можно добавить в `commonMain`. Существующие вызовы без фильтра работают по-прежнему.
+В приложении добавьте `implementation("io.github.sworduck:tilemap-roads:0.1.0")`. В обычном Android плагин KMP не требуется. В KMP зависимость можно добавить в `commonMain`. Существующие вызовы без фильтра работают по-прежнему.
 
 ~~~kotlin
 val layer = rememberRoads(

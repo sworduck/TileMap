@@ -22,9 +22,20 @@
 
 Для проверки на Gradle 8 используйте команды раздела сборки ниже, добавьте `--agp8` при генерации и вызывайте Gradle Wrapper сгенерированного проекта.
 
+## Через Maven Central
+
+Запустите из корня TileMap. После генерации откройте нужный каталог в Android Studio.
+
+~~~sh
+python -B consumer-tests/prepare.py android build/map-android --agp8
+python -B consumer-tests/prepare.py kmp build/map-kmp --agp8
+~~~
+
+По умолчанию используется `io.github.sworduck:tilemap-ktor:0.1.0`. Флаг `--local` выбирает локальные тайлы без сетевого клиента. Для проверки сборки самой библиотеки укажите `--repo PATH`.
+
 ## Проверка зависимостей
 
-`prepare.py` включает проверку SHA-256 для внешних зависимостей и добавляет суммы файлов из локального Maven в создаваемый проект. Используйте публикацию из доверенного исходного кода. После её обновления создайте проект в новом каталоге, чтобы не смешать две сборки SNAPSHOT. Указанные в стенде правила для AGP и Lint относятся к инструментам тестового проекта. Для подключения TileMap в своё приложение копировать их не требуется.
+`prepare.py` включает проверку SHA-256 для внешних зависимостей и поставляется с контрольными суммами версии из Maven Central. При передаче `--repo` генератор добавит суммы локальной публикации. Используйте публикацию из доверенного исходного кода. После её обновления создайте проект в новом каталоге, чтобы не смешать две сборки SNAPSHOT. Указанные в стенде правила для AGP и Lint относятся к инструментам тестового проекта. Для подключения TileMap в своё приложение копировать их не требуется.
 
 ## Gradle 8
 
@@ -32,15 +43,14 @@
 
 ~~~powershell
 $work = "$PWD/build/consumers8"
-$repo = "$PWD/android-only/repository"
 foreach ($kind in "android","kmp") {
-    python consumer-tests/prepare.py $kind "$work/$kind" --agp8 --roads --repo $repo
+    python consumer-tests/prepare.py $kind "$work/$kind" --agp8 --roads
     if ($LASTEXITCODE) { throw "Generation failed for $kind" }
     & "$work/$kind/gradlew.bat" -p "$work/$kind" :app:assembleDebug :app:assembleRelease :app:checkConsumer
     if ($LASTEXITCODE) { throw "Build failed for $kind" }
 }
 & "$work/kmp/gradlew.bat" -p "$work/kmp" :shared:compileKotlinDesktop
-python consumer-tests/prepare.py kmp "$work/legacy" --agp8 --legacy-kmp --roads --repo $repo
+python consumer-tests/prepare.py kmp "$work/legacy" --agp8 --legacy-kmp --roads
 & "$work/legacy/gradlew.bat" -p "$work/legacy" :app:assembleDebug :app:assembleRelease :app:checkConsumer :shared:compileKotlinDesktop
 ~~~
 

@@ -11,10 +11,10 @@ The first three screens are local. Gradle still needs network access for any unc
 
 ## From the TileMap source checkout
 
-After publishing the six modules to the local repository, run this command from the checkout root. Use a new directory for each generated project.
+Run this command from the checkout root with Python 3.11+. Gradle resolves TileMap 0.1.0 from Maven Central. Use a new directory for each generated project.
 
 ~~~sh
-python -B examples/showcase/prepare.py build/river-walk --repo android-only/repository
+python -B examples/showcase/prepare.py build/river-walk
 ~~~
 
 Open `build/river-walk`. The three Kotlin files live together in the app's `example` package. Use `:app:checkShowcase` to verify that all six Android artifacts resolve.

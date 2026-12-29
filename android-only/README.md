@@ -1,6 +1,6 @@
 # TileMap XYZ · пример для Android Studio
 
-В готовом архиве Android Studio зависимости TileMap уже находятся в `repository`. При клонировании исходного репозитория сначала выполните в его корне `.\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal`. После успешной сборки из исходников выполните в корне `python -B tools/pin_local.py` для сверки локальных артефактов в примерах. В готовом архиве этот шаг уже выполнен.
+Откройте эту папку как отдельный проект. Gradle загрузит TileMap 0.1.0 из Maven Central. Для первой синхронизации потребуется интернет.
 
 Откройте каталог с этим README через **File → Open**, дождитесь синхронизации Gradle и выберите **network** для сетевой карты или **app** для локальной. Это отдельный проект Android с Jetpack Compose. Плагины Kotlin Multiplatform и Compose Multiplatform приложению не нужны.
 
@@ -16,7 +16,7 @@
 
 ## Маркеры
 
-Слой маркеров включён в обычный Android-артефакт по умолчанию. Для существующих вызовов `marker` и `markers` достаточно обновить локальную публикацию. Версия зависимости осталась `0.1.0-SNAPSHOT`. Если Gradle сохранил предыдущую сборку, обновите зависимости через `.\gradlew.bat --refresh-dependencies :app:assembleDebug`.
+Слой маркеров входит в ядро TileMap. Для `marker` и `markers` достаточно зависимости `tilemap`.
 
 Для проверки откройте **app → Метки**. Указывайте стабильные ключи. Передавайте `contentDescription` для доступных меток и `onClick` для действий. Декоративные точки могут обходиться без обоих параметров. Для больших каталогов пример [ViewportSearch.kt](app/src/main/kotlin/dev/tilemap/demo/ViewportSearch.kt) отбирает данные по области карты. Содержимое каждой переданной метки остаётся в композиции даже за экраном.
 
@@ -104,20 +104,13 @@ setContent { TileMap(tileSource = source) }
 
 ## Как подключить в свой проект
 
-В готовом архиве каталог `repository` содержит локальную Maven-публикацию. Скопируйте его в корень своего Android-проекта. В существующем блоке `dependencyResolutionManagement.repositories` файла `settings.gradle.kts` добавьте репозиторий. Сохраните `google()` и `mavenCentral()`.
-
-~~~kotlin
-maven {
-    url = uri("repository")
-    content { includeGroup("dev.tilemap") }
-}
-~~~
+В `settings.gradle.kts` проверьте, что в `dependencyResolutionManagement.repositories` есть `google()` и `mavenCentral()`.
 
 Для HTTPS подключите в `app/build.gradle.kts` один артефакт. Он включает ядро, Ktor, движок OkHttp и разрешение INTERNET через слияние манифестов.
 
 ~~~kotlin
 dependencies {
-    implementation("dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT")
+    implementation("io.github.sworduck:tilemap-ktor:0.1.0")
 }
 ~~~
 
@@ -125,11 +118,11 @@ dependencies {
 
 ~~~kotlin
 dependencies {
-    implementation("dev.tilemap:tilemap:0.1.0-SNAPSHOT")
+    implementation("io.github.sworduck:tilemap:0.1.0")
 }
 ~~~
 
-Эти координаты пока доступны локально. Gradle выбирает вариант Android и загружает его зависимости. Отдельно добавлять MapComposeMP не требуется. Для публикации из исходников библиотеки используйте инструкцию из основного проекта.
+Gradle выбирает вариант Android и загружает его зависимости. Отдельно добавлять MapComposeMP не требуется. Для публикации из исходников библиотеки используйте инструкцию из основного проекта.
 
 ## Проверка из консоли
 
@@ -138,7 +131,7 @@ dependencies {
 .\gradlew.bat :network:assembleDebug :network:assembleRelease :network:checkNetworkVariant
 ~~~
 
-Проверка записывает графы в `app/build/graphs` и `network/build/graphs`. Убедитесь, что в `releaseCompileClasspath.txt` есть `dev.tilemap:tilemap-android`. Отдельная зависимость движка в графе отсутствует. TileMap содержит изменённую версию [MapComposeMP](https://github.com/p-lr/MapComposeMP) от Pierre Laurence и участников проекта ([Apache 2.0](https://github.com/p-lr/MapComposeMP/blob/78500f506ca4f6bf3bd80c189966164251fdabff/LICENSE)).
+Проверка записывает графы в `app/build/graphs` и `network/build/graphs`. Убедитесь, что в `releaseCompileClasspath.txt` есть `io.github.sworduck:tilemap-android`. Отдельная зависимость движка в графе отсутствует. TileMap содержит изменённую версию [MapComposeMP](https://github.com/p-lr/MapComposeMP) от Pierre Laurence и участников проекта ([Apache 2.0](https://github.com/p-lr/MapComposeMP/blob/78500f506ca4f6bf3bd80c189966164251fdabff/LICENSE)).
 
 ## Проверка доступности
 

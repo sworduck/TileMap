@@ -2,7 +2,7 @@
 
 ### Если приложение уже получает координаты
 
-Добавьте `userLocation` внутрь `TileMap` или `OsmMap`. Вся отрисовка находится в `dev.tilemap:tilemap` и работает в общем коде Android и Desktop. Источником может быть состояние Compose, результат подписки во ViewModel или тестовый маршрут.
+Добавьте `userLocation` внутрь `TileMap` или `OsmMap`. Вся отрисовка находится в `io.github.sworduck:tilemap` и работает в общем коде Android и Desktop. Источником может быть состояние Compose, результат подписки во ViewModel или тестовый маршрут.
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -20,13 +20,13 @@ fun MyMap(source: TileSource<GeoPoint>, fix: UserLocation?) {
 
 ### Если координаты нужны от Android
 
-Для обычного Android-проекта добавьте зависимость в `app/build.gradle.kts`. [Как подключить локальный Maven](local-install.md). Минимальная версия Android — API 24. Поддерживается обычный плагин приложения с Compose без KMP.
+Для обычного Android-проекта добавьте зависимость в `app/build.gradle.kts`. Gradle загрузит TileMap из Maven Central. Минимальная версия Android — API 24. Поддерживается обычный плагин приложения с Compose без KMP.
 
 ```kotlin
-implementation("dev.tilemap:tilemap-location:0.1.0-SNAPSHOT")
+implementation("io.github.sworduck:tilemap-location:0.1.0")
 ```
 
-Модуль подключает ядро. Для `OsmMap` добавьте также `dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT`. В проекте с KMP оставьте `tilemap-location` в Android-приложении или `androidMain`. Общему экрану достаточно передать `UserLocation?`. В Desktop координату предоставляет приложение.
+Модуль подключает ядро. Для `OsmMap` добавьте также `io.github.sworduck:tilemap-ktor:0.1.0`. В проекте с KMP оставьте `tilemap-location` в Android-приложении или `androidMain`. Общему экрану достаточно передать `UserLocation?`. В Desktop координату предоставляет приложение.
 
 Манифест библиотеки не добавляет разрешений геолокации. В манифесте приложения перед `<application>` объявите нужный уровень доступа.
 
@@ -136,11 +136,11 @@ val reading = rememberAndroidLocation(
 
 ## Сборка примера из исходников
 
-В корне TileMap подготовьте [локальный репозиторий](../README.ru.md#сборка). Затем выполните в PowerShell следующие команды.
+Из корня TileMap создайте проект для Android или KMP. Gradle получит TileMap из Maven Central.
 
 ```powershell
-python -B examples/user-location/prepare.py android build/location-android --repo android-only/repository
-python -B examples/user-location/prepare.py kmp build/location-kmp --repo android-only/repository
+python -B examples/user-location/prepare.py android build/location-android
+python -B examples/user-location/prepare.py kmp build/location-kmp
 ```
 
 Откройте созданный каталог в Android Studio. Для локального стенда добавьте к команде `--fixture` и используйте новый каталог. В нём одна тестовая картинка повторяется на всех тайлах, разрешение INTERNET удалено. По умолчанию пример использует обычную карту OpenStreetMap.

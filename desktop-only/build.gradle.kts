@@ -30,8 +30,10 @@ subprojects {
         }
         kotlin.sourceSets.getByName("main").kotlin.srcDir(extractReadme)
     }
+    val localTileMap = providers.gradleProperty("tilemapLocal").isPresent
+    val tileMapGroup = if (localTileMap) "dev.tilemap" else "io.github.sworduck"
     dependencies {
-        add("implementation", "dev.tilemap:$library:0.1.0-SNAPSHOT")
+        add("implementation", if (localTileMap) "dev.tilemap:$library:0.1.0-SNAPSHOT" else "io.github.sworduck:$library:0.1.0")
         add("implementation", "org.jetbrains.compose.foundation:foundation:1.12.2")
         add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.11.0")
         add("runtimeOnly", "org.jetbrains.skiko:skiko-awt-runtime-windows-x64:0.150.2")
@@ -57,7 +59,7 @@ subprojects {
             })
             check(runtime.any { it.startsWith("com.squareup.okhttp3:okhttp-jvm:") } == network)
             check(runtime.none { it.startsWith("com.squareup.okhttp3:okhttp-android:") })
-            check(api.any { it.startsWith("dev.tilemap:$library-desktop:") })
+            check(api.any { it.startsWith("$tileMapGroup:$library-desktop:") })
             check(runtime.none { it.startsWith("ovh.plrapps:mapcompose-mp-desktop:") })
             check(runtime.any { it.startsWith("io.ktor:") } == network)
             check(runtime.none { "macos-arm64" in it || "tilemap-android" in it })

@@ -32,7 +32,7 @@ def examples(network=True):
     return {name: code for name, code in files.items() if network or name in LOCAL}
 
 
-def check_setup(settings, dependencies):
+def check_setup(settings, dependencies, *, local=True):
     """Check the documented quick start and the fixture generated for this checkout."""
     text = (ROOT / "README.ru.md").read_text(encoding="utf8")
     blocks = re.findall(r"^~~~kotlin\n(.*?)^~~~$", text, re.M | re.S)
@@ -40,12 +40,16 @@ def check_setup(settings, dependencies):
         raise ValueError("Missing README Gradle setup")
     # The public README uses Central. Development fixtures resolve the same module
     # from a local repository. Release preparation rewrites the two fixture values.
-    group = "dev.tilemap"
-    version = "0.1.0-SNAPSHOT"
+    group = "dev.tilemap" if local else "io.github.sworduck"
+    version = "0.1.0-SNAPSHOT" if local else "0.1.0"
     fixture = f'implementation("{group}:tilemap-ktor:{version}")'
     repositories = settings.partition("dependencyResolutionManagement")[2]
-    if not all(token in repositories for token in ("google()", "mavenCentral()", f'includeGroup("{group}")')):
+    if not all(token in repositories for token in ("google()", "mavenCentral()")):
         raise ValueError("Missing consumer repositories or TileMap group filter")
+    if local and f'includeGroup("{group}")' not in repositories:
+        raise ValueError("Missing local group filter")
+    if not local and any(key in repositories for key in ("exclusiveContent", "mavenLocal", "uri(")):
+        raise ValueError("The public example must resolve TileMap from Maven Central")
     if blocks[0].startswith("exclusiveContent {"):
         # The development guide includes the local repository snippet.
         if " ".join(blocks[0].split()) not in " ".join(repositories.split()):

@@ -8,10 +8,9 @@
 
 ## Как собрать
 
-Из корня TileMap выполните в PowerShell команды ниже. Генератор создаёт отдельные проекты в новых каталогах. Для повторного запуска укажите свободные пути. В обычном Android-проекте подключён только модуль приложения. В KMP экран размещён в `shared/src/commonMain`. Android-часть читает локальные файлы и создаёт прозрачную тестовую плитку. Обе сборки используют артефакт ядра без сетевых зависимостей.
+Из корня TileMap выполните в PowerShell команды ниже. Gradle загрузит TileMap из Maven Central. Генератор создаёт отдельные проекты в новых каталогах. Для повторного запуска укажите свободные пути. В обычном Android-проекте подключён только модуль приложения. В KMP экран размещён в `shared/src/commonMain`. Android-часть читает локальные файлы и создаёт прозрачную тестовую плитку. Обе сборки используют артефакт ядра без сетевых зависимостей.
 
 ~~~powershell
-.\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal
 python examples/place-picker/prepare.py android build/picker-android
 python examples/place-picker/prepare.py kmp build/picker-kmp
 .\gradlew.bat -p build/picker-android :app:assembleDebug :app:checkConsumer

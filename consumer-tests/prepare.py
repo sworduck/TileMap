@@ -12,8 +12,27 @@ here = Path(__file__).resolve().parent
 repo = here.parent
 
 
+def repository_arg(parser):
+    parser.add_argument("--repo", type=Path,
+                        help="Copy artifacts from a trusted local Maven repository instead of Maven Central")
+
+
+def resolve_repo(args):
+    return args.repo.resolve() if args.repo else None
+
+
+def coordinates(maven):
+    # Release preparation rewrites the local coordinates for its own checkout.
+    return ("dev.tilemap", "0.1.0-SNAPSHOT") if maven else ("io.github.sworduck", "0.1.0")
+
+
+def dependency(maven, name):
+    group, version = coordinates(maven)
+    return f'implementation("{group}:{name}:{version}")'
+
+
 def write_verification(out, *, template=None, local_repo=None, allowed=None):
-    """Pin local artifacts, including detached configurations used by KGP and AGP."""
+    """Retain checked-in Central pins. Recompute pins only for explicit local publications."""
     namespace = "https://schema.gradle.org/dependency-verification"
     ET.register_namespace("", namespace)
     ET.register_namespace("xsi", "http://www.w3.org/2001/XMLSchema-instance")
@@ -93,13 +112,16 @@ def generate(out, maven, kmp, network, roads=False, *, agp8=False, legacy_kmp=Fa
         modules.append("tilemap-ktor")
     if roads:
         modules.append("tilemap-roads")
-    for module in modules:
-        for suffix in ("", "-android", "-desktop") if kmp else ("", "-android"):
-            rel = Path("dev/tilemap") / (module + suffix)
-            folder = maven / rel
-            assert len(list(folder.glob("0.1.0-SNAPSHOT/*.module"))) == 1, folder
-            shutil.copytree(folder, out / "repository" / rel)
-    write_verification(out)
+    if maven:
+        for module in modules:
+            for suffix in ("", "-android", "-desktop") if kmp else ("", "-android"):
+                rel = Path("dev/tilemap") / (module + suffix)
+                folder = maven / rel
+                assert len(list(folder.glob("0.1.0-SNAPSHOT/*.module"))) == 1, folder
+                shutil.copytree(folder, out / "repository" / rel)
+        write_verification(out)
+    else:
+        shutil.copyfile(here / "verification-metadata.xml", out / "gradle/verification-metadata.xml")
 
     def write(path, text):
         target = out / path
@@ -114,7 +136,8 @@ def generate(out, maven, kmp, network, roads=False, *, agp8=False, legacy_kmp=Fa
     shutil.copytree(repo / "android-only/notices", out / "notices")
     variant = "Kmp" if kmp else "Android"
     namespace = "dev.tilemap.check." + variant.lower() + ("" if network else ".local")
-    settings = (repo / "android-only/settings.gradle.kts").read_text(encoding="utf8").split("rootProject.name")[0]
+    local = source("local-repository.gradle.kts") if maven else ""
+    settings = source("settings.gradle.kts").replace("        // @localRepository\n", local)
     write("settings.gradle.kts", settings + f'rootProject.name = "Map{variant}"\ninclude(":app")\n'
           + ('include(":shared")\n' if kmp else ""))
     write("gradle.properties", "android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2304m -Dfile.encoding=UTF-8\norg.gradle.workers.max=2\n")
@@ -142,8 +165,8 @@ def generate(out, maven, kmp, network, roads=False, *, agp8=False, legacy_kmp=Fa
         f'    id("{plugin}") version "{version}" apply false\n' for plugin, version in plugins
     ) + "}\n\n" + tools + "\n")
     # Every optional library exports the core. Avoid masking a missing API dependency.
-    sdk = "\n            ".join(f'implementation("dev.tilemap:{name}:0.1.0-SNAPSHOT")'
-                                  for name in (modules[1:] or modules))
+    group, version = coordinates(maven)
+    sdk = "\n            ".join(dependency(maven, name) for name in (modules[1:] or modules))
     app = source("app.gradle.kts").replace("@id", namespace).replace("@roads", str(roads).lower())
     app = app.replace("@editor", str(editor).lower())
     app = app.replace("@kotlinAndroid\n", '    id("org.jetbrains.kotlin.android")\n' if agp8 else "")
@@ -157,7 +180,7 @@ def generate(out, maven, kmp, network, roads=False, *, agp8=False, legacy_kmp=Fa
     app = app.replace("@resMethod", "srcDir" if agp8 else "directories.add")
     app = app.replace("@map", 'implementation(project(":shared"))' if kmp else sdk)
     app = app.replace("@http", 'implementation("com.squareup.okhttp3:okhttp:" + providers.gradleProperty("appHttp").getOrElse("4.12.0"))' if network else "")
-    write("app/build.gradle.kts", app.replace("@network", str(network).lower()))
+    write("app/build.gradle.kts", app.replace("@network", str(network).lower()).replace("@group", group))
     if kmp:
         template = "shared-legacy.gradle.kts" if legacy_kmp else "shared.gradle.kts"
         shared = source(template).replace("@map", sdk)
@@ -197,13 +220,15 @@ def generate(out, maven, kmp, network, roads=False, *, agp8=False, legacy_kmp=Fa
         write(folder + name, code)
     if network:
         module = out / ("shared" if kmp else "app")
-        recipes["check_setup"](settings, (module / "build.gradle.kts").read_text(encoding="utf8"))
+        recipes["check_setup"](settings, (module / "build.gradle.kts").read_text(encoding="utf8"), local=bool(maven))
         write(ui + "NetworkProbe.kt", source("NetworkProbe.kt"))
         groups = (repo / "docs/features.md").read_text(encoding="utf8").split("## OSM")[1].split("~~~kotlin")[1].split("~~~")[0]
         write(ui + "Places.kt", "package example.readme\n" + groups)
     write("app/src/main/kotlin/example/MainActivity.kt", source("MainActivity.kt" if network else "OfflineActivity.kt"))
     shutil.copytree(repo / "sample/fixtures/A", out / "app/src/main/assets/city")
-    guide = source("START.md")
+    description = (f"Локальная публикация `{group}:@artifact:{version}` скопирована в `repository`."
+                   if maven else f"Gradle получит `{group}:@artifact:{version}` из Maven Central.")
+    guide = source("START.md").replace("@publication", description)
     if roads and not network:
         guide = (guide.split("## Первый экран")[0] +
             "## Выбор участка\n\nКнопка «Весь город» показывает все 5 000 участков на общем Canvas. "
@@ -232,11 +257,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("kind", choices=("android", "kmp"))
     p.add_argument("output", type=Path)
-    p.add_argument("--repo", type=Path, required=True)
+    repository_arg(p)
     p.add_argument("--local", action="store_true")
     p.add_argument("--roads", action="store_true")
     p.add_argument("--agp8", action="store_true", help="Gradle 8.14.9, AGP 8.13.2 and Kotlin Android")
     p.add_argument("--legacy-kmp", action="store_true", help="Use com.android.library + androidTarget with kmp --agp8")
     args = p.parse_args()
-    generate(args.output.resolve(), args.repo.resolve(), args.kind == "kmp", not args.local, args.roads,
+    generate(args.output.resolve(), resolve_repo(args), args.kind == "kmp", not args.local, args.roads,
              agp8=args.agp8, legacy_kmp=args.legacy_kmp)

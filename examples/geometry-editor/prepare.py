@@ -1,4 +1,4 @@
-"""Build offline consumers against the local Maven publication of tilemap-editor."""
+"""Build offline consumers using tilemap-editor."""
 import argparse
 from pathlib import Path
 import runpy
@@ -6,10 +6,11 @@ import shutil
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
+prepare = runpy.run_path(str(root / "consumer-tests/prepare.py"))
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("kind", choices=("android", "kmp"))
 parser.add_argument("output", type=Path)
-parser.add_argument("--repo", required=True, type=Path)
+prepare["repository_arg"](parser)
 parser.add_argument("--polygon", action="store_true", help="Use the parcel and its two holes")
 parser.add_argument("--variant", choices=("simple", "advanced"),
                     default="advanced", help="Choose the demo screen. Both use the same published editor.")
@@ -20,8 +21,8 @@ if simple:
     name = "simple" + name
 out = args.output.resolve()
 kmp = args.kind == "kmp"
-prepare = runpy.run_path(str(root / "consumer-tests/prepare.py"))
-prepare["generate"](out, args.repo.resolve(), kmp, network=False, agp8=True, project_only=True, editor=True)
+repo = prepare["resolve_repo"](args)
+prepare["generate"](out, repo, kmp, network=False, agp8=True, project_only=True, editor=True)
 build = out / "app/build.gradle.kts"
 build.write_text(build.read_text(encoding="utf8").replace(
     "dev.tilemap.check.", f"dev.tilemap.{name}."), encoding="utf8")
@@ -35,10 +36,11 @@ if kmp:
     # The Android host references types exposed by the shared UI.
     shared = out / "shared/build.gradle.kts"
     text = shared.read_text(encoding="utf8")
-    dependency = 'implementation("dev.tilemap:tilemap-editor:'
+    dependency = prepare["dependency"](repo, "tilemap-editor")
     if text.count(dependency) != 1:
         raise ValueError("Expected one editor dependency")
-    shared.write_text(text.replace(dependency, 'api("dev.tilemap:tilemap-editor:'), encoding="utf8")
+    exported = dependency.replace("implementation(", "api(")
+    shared.write_text(text.replace(dependency, exported), encoding="utf8")
 ui.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(here / "API.md", out / "API.md")
 (app / "kotlin/example/MainActivity.kt").write_bytes(activity)

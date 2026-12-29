@@ -2,7 +2,7 @@
 
 По умолчанию участок показывает принятую заливку. Включите «Заливка» рядом с выбором колец, чтобы цветная область следовала за вершиной до отпускания. Проверьте изменение выреза, прицел и возврат к принятому состоянию при ошибке. Настройка и пример кода.
 
-Откройте каталог с `settings.gradle.kts` в Android Studio и выберите Gradle JDK 21. Используются Gradle 8.14.5, AGP 8.13.2, Kotlin 2.3.10, compileSdk 36 и minSdk 24. При первой сборке Gradle может скачать зависимости. Локальный репозиторий TileMap и схема города включены. Приложение работает без сети, GPS и ключа.
+Откройте каталог с `settings.gradle.kts` в Android Studio и выберите Gradle JDK 21. Используются Gradle 8.14.9, AGP 8.13.2, Kotlin 2.4.21, compileSdk 36 и minSdk 24. При первой сборке Gradle может скачать зависимости. Локальный репозиторий TileMap и схема города включены. Приложение работает без сети, GPS и ключа.
 
 ### Попробовать
 
@@ -14,7 +14,7 @@
 
 ### Код примера
 
-[PolygonScreen.kt](PolygonScreen.kt) содержит экран и русские сообщения. Для переноса редактора подключите `dev.tilemap:tilemap-editor:0.1.0-SNAPSHOT` и импортируйте `dev.tilemap.editor.*`. [PolygonEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/PolygonEditor.kt) рисует фигуру и ручки, [PolygonValidation.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/PolygonValidation.kt) проверяет форму в координатах карты, [GeometryEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/GeometryEditor.kt) хранит черновик и историю. [LineEditorState.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditorState.kt) управляет общими жестами для линий и колец.
+[PolygonScreen.kt](PolygonScreen.kt) содержит экран и русские сообщения. Для переноса редактора подключите `io.github.sworduck:tilemap-editor:0.1.0` и импортируйте `dev.tilemap.editor.*`. [PolygonEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/PolygonEditor.kt) рисует фигуру и ручки, [PolygonValidation.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/PolygonValidation.kt) проверяет форму в координатах карты, [GeometryEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/GeometryEditor.kt) хранит черновик и историю. [LineEditorState.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditorState.kt) управляет общими жестами для линий и колец.
 
 Редактируются существующие кольца одного участка. Создание и удаление целых вырезов не входят в этот пример. [Общая сессия и восстановление](LIFECYCLE.md) сохраняют черновик, выбор кольца и историю.
 

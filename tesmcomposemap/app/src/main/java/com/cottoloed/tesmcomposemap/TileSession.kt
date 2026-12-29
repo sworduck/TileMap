@@ -8,6 +8,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 internal const val OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 internal const val MAX_CALLS = 64
@@ -123,7 +125,7 @@ internal class RequestBudget(
             val tmp = File.createTempFile("tile", ".part", dir)
             try {
                 tmp.writeBytes(bytes)
-                if (!tmp.renameTo(file)) throw IOException("Tile cache unavailable")
+                Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
             } finally { tmp.delete() }
         } catch (_: IOException) {
             // Stop consuming the public service if the cache cannot be used.

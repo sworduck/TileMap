@@ -46,6 +46,11 @@ def main():
     for readme in pages[:2]:
         if "(skills/tilemap/SKILL.md)" not in text(root / readme):
             raise ValueError(f"Missing skill entry point in {readme}")
+        for module in ("tilemap", "tilemap-ktor", "tilemap-roads", "tilemap-editor", "tilemap-mbtiles", "tilemap-location"):
+            central = f"https://central.sonatype.com/artifact/io.github.sworduck/{module}/0.1.0"
+            dependency = f'implementation("io.github.sworduck:{module}:0.1.0")'
+            if not any(central in line and dependency in line for line in text(root / readme).splitlines()):
+                raise ValueError(f"Missing Maven Central link or coordinate for {module} in {readme}")
     media = root / "docs/media"
     for name, magic in (("river.gif", b"GIF89a"), ("offline.png", b"\x89PNG\r\n\x1a\n"),
                         ("editor.png", b"\x89PNG\r\n\x1a\n")):

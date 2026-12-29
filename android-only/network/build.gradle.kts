@@ -29,11 +29,13 @@ android {
     sourceSets["main"].assets.directories.add("../app/src/main/assets")
 }
 
+val localTileMap = providers.gradleProperty("tilemapLocal").isPresent
+val tileMapGroup = if (localTileMap) "dev.tilemap" else "io.github.sworduck"
 dependencies {
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("junit:junit:4.13.2")
     androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    implementation("dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT")
+    implementation(if (localTileMap) "dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT" else "io.github.sworduck:tilemap-ktor:0.1.0")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.foundation:foundation:1.12.1")
 }
@@ -52,8 +54,8 @@ tasks.register("checkNetworkVariant") {
         val compile = graph("releaseCompileClasspath")
         val runtime = graph("releaseRuntimeClasspath")
         check(!plugins.hasPlugin("org.jetbrains.kotlin.multiplatform"))
-        check(compile.any { it.startsWith("dev.tilemap:tilemap-ktor-android:") })
-        check(compile.any { it.startsWith("dev.tilemap:tilemap-android:") })
+        check(compile.any { it.startsWith("$tileMapGroup:tilemap-ktor-android:") })
+        check(compile.any { it.startsWith("$tileMapGroup:tilemap-android:") })
         check(compile.none {
             it.startsWith("ovh.plrapps:") || it.startsWith("io.ktor:") || it.startsWith("com.squareup.okhttp3:")
         })

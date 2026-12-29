@@ -2,7 +2,7 @@
 
 [Совместимость R8 с Kotlin](https://developer.android.com/studio/build/kotlin-d8-r8-versions) зависит от инструментов приложения. Для Gradle 8 и AGP 8.13.2 в примере используется компилятор Kotlin 2.4.21 с языком 2.3.
 
-Откройте эту папку в Android Studio с Gradle JDK 21 и установленным SDK 36. Выберите модуль `app` и устройство с Android API 24 или новее. Gradle скачает внешние зависимости при первом подключении. Локальная публикация `dev.tilemap:@artifact:0.1.0-SNAPSHOT` вместе с исходниками уже лежит в `repository`.
+Откройте эту папку в Android Studio с Gradle JDK 21 и установленным SDK 36. Выберите модуль `app` и устройство с Android API 24 или новее. Gradle скачает внешние зависимости при первом подключении. @publication
 
 ## Первый экран
 

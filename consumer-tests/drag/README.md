@@ -2,17 +2,14 @@
 
 Генератор создаёт два изолированных проекта. Обычное приложение использует Kotlin Android и Compose без плагина KMP. В KMP тот же [экран](MapScreen.kt) лежит в `shared/src/commonMain`. Тестовая оболочка [MainActivity](MainActivity.kt) отправляет MotionEvent в приложение на эмуляторе. Сеть не нужна, тайлы запрашиваются у пустого локального источника. Требуются Android SDK 36, JDK 21, Python и отдельный запущенный эмулятор с включённым экраном.
 
-Из корня TileMap в PowerShell можно собрать локальный Maven-репозиторий и выполнить проверки. Для существующей публикации укажите её путь в `$repo` и пропустите задачу публикации.
+Команды запускаются из корня TileMap. Gradle получает библиотеку из Maven Central.
 
 ~~~powershell
 $work = Join-Path ([IO.Path]::GetTempPath()) ("tilemap-drag-" + [guid]::NewGuid())
-$repo = Join-Path $work "repository"
 New-Item -ItemType Directory -Path $work | Out-Null
-.\gradlew.bat "-Dmaven.repo.local=$repo" :tilemap:publishToMavenLocal
-if ($LASTEXITCODE) { throw "Publication failed" }
 foreach ($kind in "android", "kmp") {
     $project = Join-Path $work $kind
-    python -B consumer-tests/drag/prepare.py $kind $project --repo $repo
+    python -B consumer-tests/drag/prepare.py $kind $project
     if ($LASTEXITCODE) { throw "Generate $kind" }
     $tasks = @(":app:assembleDebug", ":app:assembleRelease", ":app:checkConsumer")
     if ($kind -eq "kmp") { $tasks += ":shared:compileKotlinDesktop" }
