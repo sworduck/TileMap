@@ -33,10 +33,27 @@ def examples(network=True):
 
 
 def check_setup(settings, dependencies):
+    """Check the documented quick start and the fixture generated for this checkout."""
     text = (ROOT / "README.ru.md").read_text(encoding="utf8")
-    setup = re.findall(r"^~~~kotlin\n(.*?)^~~~$", text, re.M | re.S)[:2]
-    if len(setup) != 2:
+    blocks = re.findall(r"^~~~kotlin\n(.*?)^~~~$", text, re.M | re.S)
+    if not blocks:
         raise ValueError("Missing README Gradle setup")
-    for snippet, script in zip(setup, (settings, dependencies)):
-        if " ".join(snippet.split()) not in " ".join(script.split()):
-            raise ValueError(f"README setup differs from consumer build: {snippet}")
+    # The public README uses Central. Development fixtures resolve the same module
+    # from a local repository. Release preparation rewrites the two fixture values.
+    group = "dev.tilemap"
+    version = "0.1.0-SNAPSHOT"
+    fixture = f'implementation("{group}:tilemap-ktor:{version}")'
+    repositories = settings.partition("dependencyResolutionManagement")[2]
+    if not all(token in repositories for token in ("google()", "mavenCentral()", f'includeGroup("{group}")')):
+        raise ValueError("Missing consumer repositories or TileMap group filter")
+    if blocks[0].startswith("exclusiveContent {"):
+        # The development guide includes the local repository snippet.
+        if " ".join(blocks[0].split()) not in " ".join(repositories.split()):
+            raise ValueError("README Maven repository differs from consumer settings")
+        expected, index = fixture, 1
+    else:
+        expected, index = 'implementation("io.github.sworduck:tilemap-ktor:0.1.0")', 0
+    if len(blocks) <= index or blocks[index].strip() != expected:
+        raise ValueError(f"Expected this README dependency: {expected}")
+    if fixture not in dependencies:
+        raise ValueError(f"Consumer does not include {fixture}")
