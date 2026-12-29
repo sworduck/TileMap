@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ("QuickStart.kt", "LayerStatus.kt", "PlacesMap.kt", "MovePinMap.kt", "PickLocationMap.kt", "StopsMap.kt",
+ORDER = ("QuickStart.kt", "StatusMap.kt", "LayerStatus.kt", "PlacesMap.kt", "MovePinMap.kt", "PickLocationMap.kt", "StopsMap.kt",
          "ZoomMap.kt", "RouteMap.kt", "ThemedMap.kt", "LayersMap.kt", "CityTiles.kt", "CityMap.kt")
 LOCAL = ("LayerStatus.kt", "MovePinMap.kt", "PickLocationMap.kt", "ZoomMap.kt", "CityTiles.kt", "CityMap.kt")
 

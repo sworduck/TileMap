@@ -8,6 +8,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -15,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -25,6 +29,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.tilemap.editor.rememberLineEditor
 
 internal val Ink = Color(0xFF12293B)
 internal val Muted = Color(0xFF526775)
@@ -47,9 +52,11 @@ internal fun Label(text: String, size: Int, color: Color = Ink, bold: Boolean = 
 }
 
 @Composable
-internal fun Chip(text: String, action: () -> Unit) {
-    Box(Modifier.clip(RoundedCornerShape(16.dp)).background(Violet).clickable(onClick = action)
-        .heightIn(min = 48.dp).padding(horizontal = 17.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+internal fun Chip(text: String, enabled: Boolean = true, action: () -> Unit) {
+    val inset = if (LocalDensity.current.fontScale > 1.3f) 9.dp else 17.dp
+    Box(Modifier.clip(RoundedCornerShape(16.dp)).background(if (enabled) Violet else Muted)
+        .clickable(enabled = enabled, role = Role.Button, onClick = action)
+        .heightIn(min = 48.dp).padding(horizontal = inset, vertical = 10.dp), contentAlignment = Alignment.Center) {
         Label(text, 14, Color.White, true)
     }
 }
@@ -130,6 +137,8 @@ private fun NavIcon(index: Int, tint: Color) {
 @Composable
 private fun WalkApp() {
     var page by rememberSaveable { mutableIntStateOf(0) }
+    // Keep the in-memory document and its undo stack across tab changes.
+    val draft = rememberLineEditor("walk", route, rememberTown().space)
     Column(Modifier.fillMaxSize().background(Color.White).windowInsetsPadding(WindowInsets.safeDrawing)) {
         Brand(page == 3)
         Box(Modifier.fillMaxWidth().weight(1f)) {
@@ -137,18 +146,18 @@ private fun WalkApp() {
                 when (page) {
                     0 -> RouteScreen()
                     1 -> ArchiveScreen()
-                    2 -> EditScreen()
+                    2 -> EditScreen(draft)
                     else -> LiveScreen()
                 }
             }
         }
         Box(Modifier.height(1.dp).fillMaxWidth().background(Color(0xFFE8EDF0)))
-        Row(Modifier.padding(horizontal = 7.dp, vertical = 8.dp)) {
+        Row(Modifier.selectableGroup().padding(horizontal = 7.dp, vertical = 8.dp)) {
             listOf("Route", "Offline", "Edit", "Live").forEachIndexed { i, label ->
                 val tint = if (page == i) Violet else Muted
                 Column(Modifier.weight(1f).clip(RoundedCornerShape(15.dp))
                     .background(if (page == i) Lilac else Color.Transparent)
-                    .clickable { page = i }.padding(vertical = 8.dp),
+                    .selectable(page == i, role = Role.Tab, onClick = { page = i }).padding(vertical = 8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally) {
                     NavIcon(i, tint)
                     Spacer(Modifier.height(3.dp))

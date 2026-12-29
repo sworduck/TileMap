@@ -3,7 +3,12 @@
 
 package dev.tilemap.editor
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.*
@@ -12,6 +17,32 @@ import dev.tilemap.sample.*
 import kotlin.test.*
 
 class EditorWidthTest {
+    @Test fun handleSymbolsSurviveLargeFontsAndMultipleDigits() = onUi {
+        var scale by mutableFloatStateOf(1f)
+        var index by mutableIntStateOf(0)
+        val screen = scene(64) {
+            CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    DefaultLineHandle(index, index == -1, Color.Black)
+                }
+            }
+        }
+        try {
+            for (font in listOf(1f, 1.5f, 2f)) for (value in listOf(-1, 0, 41, 998, 9999)) {
+                scale = font
+                index = value
+                screen.frames(3)
+                val marked = screen.frame { bitmap ->
+                    (26..37).sumOf { x -> (26..37).count { y ->
+                        val intensity = bitmap.getColor(x, y) and 255
+                        if (value == -1) intensity < 100 else intensity > 140
+                    } }
+                }
+                assertTrue(marked >= 3, "Empty handle for index $value at scale $font")
+            }
+        } finally { screen.close() }
+    }
+
     @Test fun narrowWidthsAndLargeFontsNeverCompressFiveActionsIntoTinyTargets() {
         for (width in 48..1024) for (scale in listOf(.75f, 1f, 1.5f, 2f)) for (count in 2..5) {
             val n = editorColumns(width.dp, scale, count)

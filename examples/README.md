@@ -3,7 +3,7 @@
 Open **this folder** in Android Studio with **File → Open**. Keep `examples/` together if you copy it out of the repository. The Gradle wrapper, settings and demo maps are included. Each row below is a runnable Android app.
 
 1. Select Gradle JDK 21 and install Android SDK Platform 36. Sync once online to download Gradle and dependencies, including TileMap 0.1.0 from Maven Central.
-2. Select **quick-start** for a minimal OpenStreetMap screen or **showcase** for River Walk.
+2. Select **quick-start** for OpenStreetMap with loading and retry controls. To start offline, select **showcase** and open Route after Gradle sync. Download [main](https://github.com/sworduck/TileMap/archive/refs/heads/main.zip) for these projects. The 0.1.0 tag predates them.
 3. Choose a device or emulator on API 24 or later and press **Run**.
 
 | Run configuration | What to try | Network at runtime |
@@ -14,7 +14,7 @@ Open **this folder** in Android Studio with **File → Open**. Keep `examples/` 
 | [markers](markers/src/main/kotlin/example/MapScreen.kt) | Select a pin or cluster and change the zoom | Offline |
 | [drag](drag/src/main/kotlin/example/MovePinMap.kt) | Move a marker and keep its new position | Offline |
 | [place-picker](place-picker/README.md) | Select a place, change floors and retry a failed tile | Offline |
-| [roads](roads/src/main/kotlin/example/MapScreen.kt) | Pick a street among 5,000 segments | Offline |
+| [roads](roads/src/main/kotlin/example/MapScreen.kt) | Tap a street or search 5,000 segments with the keyboard | Offline |
 | [mbtiles](mbtiles/src/main/kotlin/example/MainActivity.kt) | Install a bundled archive and handle opening errors | Offline |
 | [simple-editor](simple-editor/src/main/kotlin/example/SimpleScreen.kt) | Edit a line with the built-in controls | Offline |
 | [geometry-editor](geometry-editor/README.md) | Edit polygon holes, customize controls and restore a draft | Offline |

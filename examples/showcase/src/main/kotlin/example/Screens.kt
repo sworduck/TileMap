@@ -4,7 +4,21 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -67,18 +81,51 @@ internal fun ArchiveScreen() {
 }
 
 @Composable
-internal fun EditScreen() {
+internal fun EditScreen(draft: GeometryEditor<GeoPoint, Unit>) {
     val source = rememberTown()
     val camera = rememberTileMapState(overview, 2.35)
-    val draft = rememberLineEditor("walk", route, source.space)
     val editing = rememberLineEditing(draft, camera)
+    val scope = rememberCoroutineScope()
     Column {
         TileMap(source, Modifier.fillMaxWidth().weight(1f), state = camera) {
-            lineEditor(editing, color = Violet, width = 5.dp)
+            lineEditor(editing, color = Violet, width = 5.dp, handle = { info, active ->
+                WalkHandle(info.isMidpoint, info.index + 1, if (active) Mint else Violet)
+            })
         }
-        Panel("EDIT ROUTE", "Drag a point") {
-            Chip("Undo") { draft.undo() }
-            Chip("Redo") { draft.redo() }
+        // This also reaches vertices omitted by the collision filter at the current zoom.
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Chip("Next vertex", editing.canAct) {
+                if (editing.canAct) {
+                    editing.selectAdjacent(true)
+                    editing.path.vertices.firstOrNull { it.id == editing.selectedId }?.let { vertex ->
+                        scope.launch { if (camera.isReady) camera.moveTo(vertex.point) }
+                    }
+                }
+            }
+            Chip("Undo", editing.canUndo) { editing.undo() }
+            Chip("Redo", editing.canRedo) { editing.redo() }
+        }
+    }
+}
+
+// The published 0.1.0 handle slot supplies the 48 dp touch target and accessibility label.
+@Composable
+private fun WalkHandle(midpoint: Boolean, number: Int, tint: Color) {
+    if (midpoint) {
+        Canvas(Modifier.size(24.dp)) {
+            drawCircle(tint)
+            drawCircle(Color.White, radius = 10.dp.toPx())
+            drawLine(tint, Offset(6.dp.toPx(), center.y), Offset(18.dp.toPx(), center.y), 2.dp.toPx())
+            drawLine(tint, Offset(center.x, 6.dp.toPx()), Offset(center.x, 18.dp.toPx()), 2.dp.toPx())
+        }
+    } else {
+        val large = LocalDensity.current.fontScale > 1f || number > 99
+        Box(Modifier.size(if (large) 46.dp else 32.dp).background(Color.White, CircleShape)
+            .padding(3.dp).background(tint, CircleShape), contentAlignment = Alignment.Center) {
+            BasicText(number.toString(), Modifier.padding(horizontal = 2.dp),
+                style = TextStyle(Color.White, 13.sp, FontWeight.Bold),
+                maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(2.sp, 13.sp, .5.sp))
         }
     }
 }

@@ -1,6 +1,7 @@
 package dev.tilemap.internal.scene
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.unit.IntSize
 import dev.tilemap.internal.camera.Geometry
 import kotlin.math.roundToInt
@@ -55,27 +56,43 @@ internal class MarkerHits {
         geometry = view
     }
 
-    fun at(tap: Offset): MarkerSlot? {
+    // Match Compose touch bounds without enlarging the painted icon or moving its anchor.
+    // A real hit always wins. For padding only, prefer the closest box, then paint order.
+    fun at(tap: Offset, minimum: Size): MarkerSlot? {
         val view = geometry ?: return null
         var best: MarkerSlot? = null
+        var distance = Float.POSITIVE_INFINITY
         var z = Float.NEGATIVE_INFINITY
         var order = Long.MIN_VALUE
-        index.visit(view, tap.x, tap.x) { entry ->
+        val reach = minimum.width / 2f
+        index.visit(view, tap.x - reach, tap.x + reach) { entry ->
             val slot = entry.slot
             val p = entry.placement
-            if (!slot.active || (slot.action == null && slot.drag == null) || p.z < z) return@visit
+            if (!slot.active || (slot.action == null && slot.drag == null)) return@visit
             val w = entry.size.width
             val h = entry.size.height
             val pixel = view.project(p.point)
-            val dx = tap.x - (pixel.x - w * p.anchor.x).roundToInt()
-            val dy = tap.y - (pixel.y - h * p.anchor.y).roundToInt()
-            if (dx < 0f || dy < 0f || dx >= w || dy >= h) return@visit
-            // A remounted slot has a fresh token but retains its logical paint order.
-            // X-index traversal order and distance from the centre do not determine paint order.
-            if (p.z > z || slot.order > order) {
+            val x = (pixel.x - w * p.anchor.x).roundToInt()
+            val y = (pixel.y - h * p.anchor.y).roundToInt()
+            val dx = tap.x - x
+            val dy = tap.y - y
+            val d = if (dx >= 0f && dy >= 0f && dx < w && dy < h) {
+                -1f
+            } else {
+                if (distance < 0f || x >= view.frame.size.width || y >= view.frame.size.height ||
+                    x <= -w || y <= -h) return@visit
+                val padX = ((minimum.width - w) / 2f).coerceAtLeast(0f)
+                val padY = ((minimum.height - h) / 2f).coerceAtLeast(0f)
+                if (dx < -padX || dy < -padY || dx >= w + padX || dy >= h + padY) return@visit
+                val gapX = maxOf(-dx, dx - w, 0f)
+                val gapY = maxOf(-dy, dy - h, 0f)
+                gapX * gapX + gapY * gapY
+            }
+            if (d < distance || d == distance && (p.z > z || p.z == z && slot.order > order)) {
+                best = slot
+                distance = d
                 z = p.z
                 order = slot.order
-                best = slot
             }
         }
         return best

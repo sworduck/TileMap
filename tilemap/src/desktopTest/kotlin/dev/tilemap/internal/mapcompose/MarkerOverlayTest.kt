@@ -18,6 +18,43 @@ import kotlin.math.roundToInt
 import kotlin.test.*
 
 class MarkerOverlayTest {
+    @Test fun touchPaddingUsesNearestIconWithoutStealingExactHitsOrMouseClicks() = ui {
+        val camera = TileMapState(PixelPoint(512.0, 512.0), 2.0)
+        val tiles = TileSource("touch", PixelSpace("touch", 1024, 1024, 3)) { null }
+        val events = mutableListOf<String>()
+        var count by mutableIntStateOf(2)
+        withScene(content = {
+            TileMap(tiles, state = camera, style = flat, onMapClick = { events += "map" }) {
+                repeat(count - 2) { i ->
+                    marker("other-$i", PixelPoint(412.0, 414.0), contentDescription = "other",
+                        onClick = { events += "other" }) { Box(Modifier.size(4.dp)) }
+                }
+                marker("left", PixelPoint(512.0, 512.0), Offset(.5f, .5f),
+                    contentDescription = "left", onClick = { events += "left" }) { Box(Modifier.size(12.dp)) }
+                marker("right", PixelPoint(536.0, 512.0), Offset(.5f, .5f), zIndex = 1f,
+                    contentDescription = "right", onClick = { events += "right" }) { Box(Modifier.size(12.dp)) }
+            }
+        }) {
+            until("ready") { camera.isReady }
+            for (amount in listOf(2, 128)) {
+                count = amount
+                frames(6)
+                events.clear()
+                touch(105, 128) // 23px away, even outside the index's normal X range
+                touch(132, 128) // exact left, padding of higher right
+                touch(137, 128) // closer to left
+                touch(140, 128) // equal distance, higher z wins
+                touch(103, 128) // outside both
+                val mouse = Offset(105f, 128f)
+                sendPointerEvent(PointerEventType.Press, mouse, type = PointerType.Mouse)
+                frames(2)
+                sendPointerEvent(PointerEventType.Release, mouse, type = PointerType.Mouse)
+                frames(28)
+                assertEquals(listOf("left", "left", "left", "right", "map", "map"), events, "$amount entries")
+            }
+        }
+    }
+
     @Test fun paintOrderWinsAcrossIndexThresholdAndModes() = ui {
         val camera = TileMapState(PixelPoint(512.0,512.0),2.0)
         val source = TileSource("overlap",PixelSpace("plan",1024,1024,3)) { null }

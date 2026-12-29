@@ -66,6 +66,35 @@ fun MoscowMap() = OsmMap(center = GeoPoint(55.7512, 37.6184), zoom = 12.0)
 fun WorldMap() = OsmMap()
 ~~~
 
+**Для медленного соединения** можно добавить индикатор, масштаб и повтор временных ошибок. [Готовый экран](examples/quick-start/src/main/kotlin/example/MainActivity.kt) также сообщает об отсутствии данных. Чтобы проверить карту **без интернета**, после синхронизации Gradle откройте [River Walk](examples/showcase/README.md) на вкладке Route.
+
+~~~kotlin
+// StatusMap.kt
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import dev.tilemap.GeoPoint
+import dev.tilemap.MapLoadIndicator
+import dev.tilemap.MapZoomButtons
+import dev.tilemap.OsmMap
+import dev.tilemap.TileErrorBanner
+import dev.tilemap.rememberTileMapState
+
+@Composable
+fun StatusMap() {
+    val camera = rememberTileMapState(GeoPoint(55.7512, 37.6184), 12.0)
+    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+        OsmMap(state = camera)
+        MapZoomButtons(camera, Modifier.align(Alignment.CenterEnd))
+        if (camera.loadState.failed > 0) TileErrorBanner(camera)
+        else MapLoadIndicator(camera.loadState)
+    }
+}
+~~~
+
 На Android `OsmMap` задаёт User-Agent по имени пакета приложения, включает дисковый кэш и показывает подпись © OpenStreetMap contributors. Оставьте подпись видимой. Стандартный сервер рассчитан на интерактивное использование по [правилам OSM](https://operations.osmfoundation.org/policies/tiles/). Для массовой выгрузки и офлайн-режима выберите другой источник.
 
 ## Камера и ошибки слоёв
@@ -504,7 +533,7 @@ fun CityMap() {
 | Обычный Android | `app/build.gradle.kts` → `dependencies` | `app/src/main/kotlin` |
 | KMP с Android и JVM | `shared/build.gradle.kts` → `kotlin.sourceSets.commonMain.dependencies` | `shared/src/commonMain/kotlin`. Android-ресурсы и `LocalContext` остаются на стороне Android |
 
-Скопируйте `repository` целиком, включая варианты `-android` и `-desktop`. Проверены Android и JVM Desktop на Windows x64. Поддержка iOS и браузеров не заявлена. Если приложение уже использует OkHttp, проверьте выбранную Gradle версию в releaseRuntimeClasspath. При строгой фиксации 4.x можно передать свой загрузчик в `xyzTileSource` и подключить только ядро.
+Для версии из Maven Central Gradle сам выбирает нужный вариант. Копировать каталог `repository` с вариантами `-android` и `-desktop` нужно только для [локальной сборки](docs/local-install.md). Проверены Android и JVM Desktop на Windows x64. Поддержка iOS и браузеров не заявлена. Если приложение уже использует OkHttp, проверьте выбранную Gradle версию в releaseRuntimeClasspath. При строгой фиксации 4.x можно передать свой загрузчик в `xyzTileSource` и подключить только ядро.
 
 ## Сетевые ошибки
 
@@ -526,6 +555,8 @@ fun CityMap() {
 [Инструкция подключения](skills/tilemap/references/setup.md) различает сборку из исходников и релизный кандидат.
 
 ## Запуск примеров
+
+Используйте [архив ветки main](https://github.com/sworduck/TileMap/archive/refs/heads/main.zip). Готовый проект Android Studio появился после тега 0.1.0 и в архив этого тега не входит.
 
 1. Склонируйте репозиторий или скачайте его на GitHub через **Code → Download ZIP** и распакуйте.
 2. В Android Studio выберите **File → Open** и откройте [папку examples](examples/). Для Gradle выберите JDK 21 и установите Android SDK Platform 36.

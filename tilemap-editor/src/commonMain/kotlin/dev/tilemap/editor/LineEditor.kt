@@ -1,11 +1,14 @@
 package dev.tilemap.editor
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -137,14 +140,27 @@ internal fun <P : Any, A> MapScope<P>.editHandles(
 
 @Composable
 internal fun DefaultLineHandle(index: Int, middle: Boolean, color: Color) {
+    val number = (index + 1).toString()
+    val scale = LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
+    val diameter = if (middle) 24.dp else ((if (number.length < 3) 32 else 40) * scale).dp.coerceAtMost(48.dp)
     Box(
-        Modifier.size(if (middle) 24.dp else 32.dp)
+        Modifier.size(diameter)
             .background(if (middle) color else Color.White, CircleShape)
             .padding(if (middle) 2.dp else 3.dp)
             .background(if (middle) Color.White else color, CircleShape),
         contentAlignment = Alignment.Center
     ) {
-        BasicText(if (middle) "+" else "${index + 1}",
-            style = TextStyle(if (middle) color else Color.White, if (middle) 16.sp else 13.sp, FontWeight.Bold))
+        if (middle) {
+            Canvas(Modifier.size(12.dp)) {
+                drawLine(color, Offset(0f, center.y), Offset(size.width, center.y), 2.dp.toPx())
+                drawLine(color, Offset(center.x, 0f), Offset(center.x, size.height), 2.dp.toPx())
+            }
+        } else {
+            // Fit the actual font metrics within the handle, retaining the full spoken label.
+            BasicText(number, Modifier.padding(horizontal = 2.dp),
+                style = TextStyle(Color.White, 13.sp, FontWeight.Bold),
+                autoSize = TextAutoSize.StepBased(minFontSize = 2.sp, maxFontSize = 13.sp, stepSize = .5.sp),
+                maxLines = 1, softWrap = false)
+        }
     }
 }

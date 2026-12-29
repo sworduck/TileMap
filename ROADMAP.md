@@ -2,12 +2,15 @@
 
 [Current features](CHANGELOG.md) · [Choose a module](docs/examples.md)
 
-## Before the first public release
+## Available now
 
-1. Confirm the public repository, publisher namespace, version and release metadata. Verify the signed artifacts and source archives in a staging repository.
-2. Recheck the release candidate in a fresh Android app without KMP, a KMP Android app and a Desktop JVM app. Check the documentation against the final coordinates, refresh the dependency review and configure private vulnerability reporting.
-3. Prepare the optional AI agent skill against the frozen API immediately before publication. Test its instructions in both Android project layouts.
-4. Publish only after release approval. Verify that a clean project can install the public artifacts without the local repository.
+[Version 0.1.0](https://github.com/sworduck/TileMap/releases/tag/v0.1.0) ships six modules on Maven Central. The [Android Studio projects](examples/README.md) in main use the published artifacts. The [API reference](docs/api.md) and [optional agent skill](skills/tilemap/SKILL.md) cover that version.
+
+## Current priorities
+
+- Improve the first map experience when the network fails or a provider has no coverage.
+- Test small touch targets, keyboard navigation and large fonts on Android, including the default editor controls.
+- Keep the Android-only, KMP Android and Desktop examples aligned with supported APIs.
 
 ## After feedback
 

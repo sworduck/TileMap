@@ -3,6 +3,8 @@ package dev.tilemap.internal.scene
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
@@ -114,10 +116,13 @@ internal fun MarkerInputs(router: EventRouter, gestures: Boolean, geometry: () -
     val taps = if (!shared) Modifier else Modifier.pointerInput(router, gestures, twoFinger) {
         awaitEachGesture {
             val down = awaitFirstDown()
-            val original = hits.at(down.position)
+            val minimum = if (down.type == PointerType.Touch) {
+                viewConfiguration.minimumTouchTargetSize.toSize()
+            } else Size.Zero
+            val original = hits.at(down.position, minimum)
             if (original?.drag != null) {
                 pending?.cancel()
-                handleMarkerDrag(down, original, hits, router, geometry)
+                handleMarkerDrag(down, original, hits, minimum, router, geometry)
                 return@awaitEachGesture
             }
             // Regular pins only claim taps. MapUI and the parent keep navigation gestures.
@@ -130,7 +135,7 @@ internal fun MarkerInputs(router: EventRouter, gestures: Boolean, geometry: () -
                     if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop) moved = true
                     if (change.changedToUp()) {
                         if (moved) { change.consume(); break }
-                        val target = hits.at(change.position)
+                        val target = hits.at(change.position, minimum)
                         if (original != null || target != null) {
                             change.consume()
                             if (target != null && target === original) router.activate(target)

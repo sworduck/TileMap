@@ -21,9 +21,19 @@ The app's [dependency list](../examples/showcase/build.gradle.kts) is a regular 
 
 ## Local tiles and markers
 
-**`tilemap`** · [Load assets and draw markers](../examples/showcase/src/main/kotlin/example/Routes.kt) · [Cluster a list](../README.ru.md#кластеры) · [Pick a point](../README.ru.md#выбор-точки-прицелом)
+**`tilemap`** · [Load assets and draw markers](../examples/showcase/src/main/kotlin/example/Routes.kt) · [Cluster a list](#cluster-markers) · [Pick a point](../README.ru.md#выбор-точки-прицелом)
 
-Use `xyzTileSource` when the files follow a Web Mercator XYZ pyramid. In River Walk, `town` converts design pixels on the fictional world into `GeoPoint` values. For a floor plan with its own coordinate system, start with the [local plan example](../README.ru.md#локальные-тайлы). Keep IDs stable when filtering or reordering markers. Give actions accessible labels.
+Use `xyzTileSource` when the files follow a Web Mercator XYZ pyramid. In River Walk, `town` converts design pixels on the fictional world into `GeoPoint` values. For a floor plan with its own coordinate system, start with the [PixelSpace floor plan](../examples/place-picker/common/PickerData.kt). Keep IDs stable when filtering or reordering markers. Give actions accessible labels.
+
+A floor plan uses `PixelSpace("floor-1", 1024, 1024, 1)` for a single 1024 × 1024 image. The upper-left corner is `PixelPoint(0.0, 0.0)`. The center is `PixelPoint(512.0, 512.0)`. Use a different space ID for each independent floor. The [picker](../examples/place-picker/common/PickerLab.kt) demonstrates this with two floors.
+
+## Cluster markers
+
+Create [the groups](../examples/kmp/shared/src/commonMain/kotlin/example/StopsMap.kt) with `rememberMarkerClusters` before the map. Pass the same camera to both calls, supply a stable ID per item and use `onItemClick` for selection. Call `clusteredMarkers(groups, clusterDescription = …)` inside the map. Tapping a group normally zooms in. Coincident points can be chosen from a list.
+
+## Show objects by zoom
+
+Use `visibleAtZoom(maxZoom = 14.0)` for a district overview and `visibleAtZoom(minZoom = 14.0)` for its individual stops. At exactly 14 only the stops are visible. For costly preparation outside the map, use `rememberZoomVisibility` first. See [road groups by zoom](../consumer-tests/ZoomRoads.kt).
 
 ## Online tiles
 
@@ -33,6 +43,8 @@ Use `OsmMap` for an interactive preview. For a different provider, pass an HTTPS
 
 ## Clickable roads
 
+In [roads](../examples/roads/src/main/kotlin/example/MapScreen.kt), choose **Список дорог** to browse streets by their middle point in the viewport. Enter a number such as `2525` to search the whole city. Press Tab and Enter to select a result. The list and direct taps use the same selection. **Настройки** opens the drawing options in a scrollable dialog.
+
 **`tilemap-roads`** · [Select a route segment](../examples/showcase/src/main/kotlin/example/Routes.kt) · [Show roads by zoom level](../consumer-tests/ZoomRoads.kt)
 
 Pass line data with stable keys to `rememberRoads` and draw the returned layer with `roads`. The example uses each leg's destination to select the next stop. Supply separate feature data for picking. Streets already painted into raster tiles have no separate geometry to select or hide.
@@ -41,7 +53,7 @@ Pass line data with stable keys to `rememberRoads` and draw the returned layer w
 
 **`tilemap-editor`** · [Editable line](../examples/showcase/src/main/kotlin/example/Screens.kt) · [Simple editor](../examples/simple-editor/src/main/kotlin/example/SimpleScreen.kt) · [Polygons with holes](../examples/geometry-editor/src/main/kotlin/example/PolygonScreen.kt) · [Draft storage](../examples/geometry-editor/LIFECYCLE.md)
 
-Use `LineEditorMap` for a dedicated screen. To share a map with other overlays, bind `rememberLineEditor` to the source's space, pass the camera to `rememberLineEditing` and call `lineEditor` in the map content. River Walk discards a draft when you leave the Edit tab. In a real app, persist the draft separately from camera state.
+Use `LineEditorMap` for a dedicated screen. To share a map with other overlays, bind `rememberLineEditor` to the source's space, pass the camera to `rememberLineEditing` and call `lineEditor` in the map content. River Walk keeps its draft above the tabs for the lifetime of the activity. Use **Next vertex** to reveal a point hidden to avoid an overlap. In a real app, persist the draft separately from camera state.
 
 ## Offline archives
 

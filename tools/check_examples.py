@@ -26,6 +26,10 @@ def check_studio_projects():
                 assert 'id("org.jetbrains.kotlin.multiplatform")' not in code, script
             if script.parent != project:
                 assert f'":{script.parent.name}"' in settings, script
+    # The standalone local bundle and KMP consumer exercise the Android Studio road screen.
+    assert (examples / "roads/src/main/kotlin/example/MapScreen.kt").read_text(encoding="utf8") == (
+        root / "consumer-tests/RoadScreen.kt"
+    ).read_text(encoding="utf8"), "Road sample and consumer fixture differ"
     # These files are part of the checkout, so a standalone copy can run offline.
     for folder in ("city", "floor", "floor2"):
         demo = examples / ("maps" if folder == "city" else "plans") / folder

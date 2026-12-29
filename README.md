@@ -45,6 +45,35 @@ fun MoscowMap() = OsmMap(center = GeoPoint(55.7512, 37.6184), zoom = 12.0)
 fun WorldMap() = OsmMap()
 ~~~
 
+**Need feedback on a slow connection?** The controls are optional. This version offers a retry for transient failures. The [runnable screen](examples/quick-start/src/main/kotlin/example/MainActivity.kt) also handles missing coverage. For a first run **without internet**, open [River Walk](examples/showcase/README.md) on its Route tab after Gradle sync.
+
+~~~kotlin
+// StatusMap.kt
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import dev.tilemap.GeoPoint
+import dev.tilemap.MapLoadIndicator
+import dev.tilemap.MapZoomButtons
+import dev.tilemap.OsmMap
+import dev.tilemap.TileErrorBanner
+import dev.tilemap.rememberTileMapState
+
+@Composable
+fun StatusMap() {
+    val camera = rememberTileMapState(GeoPoint(55.7512, 37.6184), 12.0)
+    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+        OsmMap(state = camera)
+        MapZoomButtons(camera, Modifier.align(Alignment.CenterEnd))
+        if (camera.loadState.failed > 0) TileErrorBanner(camera)
+        else MapLoadIndicator(camera.loadState)
+    }
+}
+~~~
+
 The standard OpenStreetMap endpoint needs no API key. On Android, `OsmMap` supplies an app-specific User-Agent, a disk cache and visible attribution. Keep the credit visible and follow the [OSM tile policy](https://operations.osmfoundation.org/policies/tiles/). Use an authorized offline dataset for downloadable maps.
 
 ## Choose the modules
@@ -103,11 +132,11 @@ fun PlacesMap(places: List<PlacePin>) {
 }
 ~~~
 
-For dense datasets see [clustering](README.ru.md#кластеры) and [zoom visibility](README.ru.md#видимость-по-масштабу). For a complete offline route, see [Routes.kt](examples/showcase/src/main/kotlin/example/Routes.kt).
+For dense datasets see [clustering](docs/examples.md#cluster-markers) and [zoom visibility](docs/examples.md#show-objects-by-zoom). For a complete offline route, see [Routes.kt](examples/showcase/src/main/kotlin/example/Routes.kt).
 
 ## Run the examples
 
-1. Clone the repository or choose **Code → Download ZIP** on GitHub and extract it.
+1. Clone the repository or download [the main branch ZIP](https://github.com/sworduck/TileMap/archive/refs/heads/main.zip) and extract it. The source archive attached to the 0.1.0 tag predates the standalone Android Studio project.
 2. In Android Studio choose **File → Open** and select [examples/](examples/). Set Gradle JDK 21, install Android SDK Platform 36 and sync online.
 3. Select **quick-start** for OpenStreetMap, **showcase** for River Walk or any of the [eleven Android apps](examples/README.md). Press **Run** on API 24 or later.
 

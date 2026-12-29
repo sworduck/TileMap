@@ -49,7 +49,10 @@ fun MapScreen(read: (String) -> ByteArray) {
                         onMapClick = { choice = "Точка на карте" }) {
                         polyline("walk", listOf(start, center, stops.first().point), color = accent)
                         marker("station", start, contentDescription = "Вокзал", onClick = { choice = "Выбран вокзал" }) {
-                            DefaultMapMarker(Modifier.size(32.dp, 40.dp), accent)
+                            // On 0.1.0 give touch and keyboard the same target. Keep the tip anchored.
+                            Box(Modifier.size(48.dp), contentAlignment = Alignment.BottomCenter) {
+                                DefaultMapMarker(Modifier.size(32.dp, 40.dp), accent)
+                            }
                         }
                         clusteredMarkers(groups, clusterDescription = { "Две остановки" })
                     }

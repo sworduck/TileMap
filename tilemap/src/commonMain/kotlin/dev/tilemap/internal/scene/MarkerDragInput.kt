@@ -1,5 +1,6 @@
 package dev.tilemap.internal.scene
 
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.*
 import dev.tilemap.MarkerDragStart
 import dev.tilemap.internal.camera.Geometry
@@ -12,6 +13,7 @@ internal suspend fun AwaitPointerEventScope.handleMarkerDrag(
     down: PointerInputChange,
     slot: MarkerSlot,
     hits: MarkerHits,
+    minimum: Size,
     router: EventRouter,
     geometry: () -> Geometry?
 ) {
@@ -30,7 +32,7 @@ internal suspend fun AwaitPointerEventScope.handleMarkerDrag(
             if (!change.pressed) {
                 change.consume()
                 if (!moved && change.uptimeMillis - down.uptimeMillis < timeout &&
-                    hits.at(change.position) === slot) router.activate(slot)
+                    hits.at(change.position, minimum) === slot) router.activate(slot)
                 break
             }
             if (moved) {

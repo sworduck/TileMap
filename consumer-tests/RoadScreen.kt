@@ -1,6 +1,17 @@
 package example
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
@@ -59,47 +70,19 @@ fun MapScreen(read: (String) -> ByteArray) {
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var mode by rememberSaveable { mutableStateOf(TileTapMode.Confirmed) }
     val preview = state.pendingTap?.lineId
+    var panel by rememberSaveable { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            BasicText("Весь город", Modifier.clickable(enabled = state.isReady, role = Role.Button) {
-                scope.launch { state.fitBounds(MapBounds(PixelPoint(0.0,0.0),PixelPoint(16384.0,16384.0))) }
-            }.padding(16.dp))
-            BasicText("Район", Modifier.clickable(enabled = state.isReady, role = Role.Button) {
-                scope.launch { state.moveTo(center,6.0) }
-            }.padding(16.dp))
-        }
-        val title = when (mode) {
-            TileTapMode.Confirmed -> "С подтверждением"
-            TileTapMode.ImmediateOnLines -> "Сразу на дорогах"
-            TileTapMode.Immediate -> "Сразу везде"
-        }
-        BasicText("Нажатие · $title", Modifier.clickable(role = Role.Button, onClickLabel = "Сменить режим") {
-            mode = when (mode) {
-                TileTapMode.Confirmed -> TileTapMode.ImmediateOnLines
-                TileTapMode.ImmediateOnLines -> TileTapMode.Immediate
-                TileTapMode.Immediate -> TileTapMode.Confirmed
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+            Action("Список дорог") { panel = "list" }
+            Action("Настройки") { panel = "settings" }
+            Action("Весь город", state.isReady) {
+                scope.launch { if (state.isReady) state.fitBounds(MapBounds(PixelPoint(0.0,0.0),PixelPoint(16384.0,16384.0))) }
             }
-        }.padding(16.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            BasicText(if (adaptive) "Группировка · вкл" else "Группировка · выкл",
-                Modifier.clickable(role = Role.Button, onClickLabel = "Переключить группировку") {
-                    adaptive = !adaptive
-                }.padding(vertical = 14.dp))
-            BasicText(if (cache) "Кэш сдвига · вкл" else "Кэш сдвига · выкл",
-                Modifier.clickable(role = Role.Button, onClickLabel = "Переключить кэш сдвига") {
-                    cache = !cache
-                }.padding(vertical = 14.dp))
+            Action("Район", state.isReady) {
+                scope.launch { if (state.isReady) state.moveTo(center,6.0) }
+            }
         }
-        val detail = when (traceMode) {
-            1 -> "при движении"
-            2 -> "всегда"
-            else -> "выкл"
-        }
-        BasicText("Упрощение трека · $detail", Modifier.clickable(
-            role = Role.Button, onClickLabel = "Переключить упрощение трека"
-        ) { traceMode = (traceMode + 1) % 3 }.padding(horizontal = 16.dp, vertical = 12.dp))
-        BasicText(selected ?: "Выберите дорогу", Modifier.padding(horizontal = 16.dp))
-        BasicText("В области отрисовки ${layer.selectedCount} из ${streets.size}", Modifier.padding(16.dp))
+        BasicText(selected ?: "Выберите дорогу", Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         TileMap(source, state=state, modifier=Modifier.fillMaxSize(), onMapClick={ selected=null },
             behavior=TileMapBehavior(tapMode=mode)) {
             roads(track, color = { Color(0xff813099) }, zIndex = { -1f })
@@ -110,6 +93,97 @@ fun MapScreen(read: (String) -> ByteArray) {
                     else -> Color(0xff195097)
                 }
             }, zIndex={ if (it.id == selected) 1f else 0f }) { road,_ -> selected=road.id }
+        }
+    }
+    if (panel == "list") {
+        StreetList(streets, state.viewport?.bounds, selected, { panel = null }) { street ->
+            selected = street.id
+            panel = null
+            scope.launch { if (state.isReady) state.moveTo(street.path[1], 6.0) }
+        }
+    }
+    if (panel == "settings") Dialog(onDismissRequest = { panel = null }) {
+        Column(Modifier.background(Color.White).verticalScroll(rememberScrollState())) {
+            BasicText("В области отрисовки ${layer.selectedCount} из ${streets.size}", Modifier.padding(16.dp))
+            val title = when (mode) {
+                TileTapMode.Confirmed -> "С подтверждением"
+                TileTapMode.ImmediateOnLines -> "Сразу на дорогах"
+                TileTapMode.Immediate -> "Сразу везде"
+            }
+            BasicText("Нажатие · $title", Modifier.clickable(role = Role.Button, onClickLabel = "Сменить режим") {
+                mode = when (mode) {
+                    TileTapMode.Confirmed -> TileTapMode.ImmediateOnLines
+                    TileTapMode.ImmediateOnLines -> TileTapMode.Immediate
+                    TileTapMode.Immediate -> TileTapMode.Confirmed
+                }
+            }.padding(16.dp))
+            Column(Modifier.fillMaxWidth()) {
+                BasicText(if (adaptive) "Группировка · вкл" else "Группировка · выкл",
+                    Modifier.clickable(role = Role.Button, onClickLabel = "Переключить группировку") {
+                        adaptive = !adaptive
+                    }.padding(horizontal = 16.dp, vertical = 14.dp))
+                BasicText(if (cache) "Кэш сдвига · вкл" else "Кэш сдвига · выкл",
+                    Modifier.clickable(role = Role.Button, onClickLabel = "Переключить кэш сдвига") {
+                        cache = !cache
+                    }.padding(horizontal = 16.dp, vertical = 14.dp))
+            }
+            val detail = when (traceMode) {
+                1 -> "при движении"
+                2 -> "всегда"
+                else -> "выкл"
+            }
+            BasicText("Упрощение трека · $detail", Modifier.clickable(
+                role = Role.Button, onClickLabel = "Переключить упрощение трека"
+            ) { traceMode = (traceMode + 1) % 3 }.padding(horizontal = 16.dp, vertical = 12.dp))
+            Action("Готово") { panel = null }
+        }
+    }
+}
+
+@Composable
+private fun Action(title: String, enabled: Boolean = true, action: () -> Unit) {
+    BasicText(title, Modifier.clickable(enabled = enabled, role = Role.Button, onClick = action)
+        .heightIn(min = 48.dp).padding(14.dp))
+}
+
+@Composable
+private fun StreetList(
+    streets: List<Street>, bounds: MapBounds<PixelPoint>?, chosen: String?,
+    close: () -> Unit, choose: (Street) -> Unit
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    // The demo has one representative point per street. Build this list only while it is open.
+    val choices = remember(streets, bounds, query) {
+        streets.filter { street ->
+            val p = street.path[1]
+            if (query.isNotBlank()) street.id.contains(query.trim(), ignoreCase = true)
+            else bounds == null || p.x in bounds.topLeft.x..bounds.bottomRight.x &&
+                p.y in bounds.topLeft.y..bounds.bottomRight.y
+        }.sortedBy { it.id.removePrefix("road-").toInt() }
+    }
+    Dialog(onDismissRequest = close) {
+        Column(Modifier.fillMaxWidth().background(Color.White).padding(12.dp)) {
+            BasicText("Найти по номеру во всём городе")
+            BasicTextField(query, { query = it }, singleLine = true,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)
+                    .background(Color(0xffe8effa)).semantics { contentDescription = "Номер дороги" }
+                    .heightIn(min = 48.dp).padding(12.dp))
+            BasicText(when {
+                choices.isEmpty() -> "Дорог не найдено"
+                query.isBlank() -> "На карте · ${choices.size}"
+                else -> "Найдено · ${choices.size}"
+            })
+            key(query) {
+                LazyColumn(Modifier.weight(1f, fill = false)) {
+                    items(choices, key = { it.id }) { street ->
+                        BasicText(street.id, Modifier.fillMaxWidth()
+                            .semantics { selected = street.id == chosen }
+                            .clickable(role = Role.Button, onClickLabel = "Показать на карте") { choose(street) }
+                            .heightIn(min = 48.dp).padding(12.dp))
+                    }
+                }
+            }
+            Action("Закрыть", action = close)
         }
     }
 }

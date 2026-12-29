@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Match Compose touch targets for small markers while preserving exact hits, paint order and mouse precision.
+- Keep default editor handles legible at larger font scales. Allow selecting overlapping vertices in River Walk.
+- Show network failures in quick-start and provide a searchable road list for keyboard users.
+
 - Switch between raster providers and an independent place label overlay in [tile-sources](examples/tile-sources/README.md).
 
 - Retry only visible failures in the place picker and Android demos. Dismissing a tile warning keeps the retry action available.
@@ -32,4 +36,4 @@ The first release includes six modules. A retry after a rejected cached image re
 - River Walk shows the age of approximate location readings and offers the platform fused provider on Android 12 or newer.
 
 - Added the [standalone Android showcase](examples/showcase/README.md), [task examples](docs/examples.md) and [Dokka reference generator](docs/api.md).
-- Checked [Android and KMP compatibility](docs/compatibility.md) with Gradle 8 and AGP 8, including minified Android builds. The local preview may change before the first release.
+- Checked [Android and KMP compatibility](docs/compatibility.md) with Gradle 8 and AGP 8, including minified Android builds.
