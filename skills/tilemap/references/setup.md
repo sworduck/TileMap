@@ -4,11 +4,15 @@
 
 Check the host settings, version catalog and the repository that actually contains the requested version before changing Gradle. Choose one source for a given release.
 
-- The **0.1.0** uses `io.github.sworduck`. For offline integration, the Maven ZIP unpacks to a folder containing `repository/io/github/sworduck/`. A signed Central bundle instead starts at `io/github/sworduck/`. Point Gradle at the directory directly containing `io/`. Keep Gradle module metadata and relative paths. Check the requested module and Android variants exist. A ZIP, single AAR or source checkout is insufficient as a Maven directory.
-- A development checkout normally publishes `dev.tilemap:<artifact>:0.1.0-SNAPSHOT` under `android-only/repository/dev/tilemap/`. Use the checkout's build instructions and that group in both filters and dependencies. Kotlin imports stay under `dev.tilemap` in either case.
-- For a release confirmed on Central use the existing `mavenCentral()` and remove any obsolete exclusive local filter for these modules. If no usable repository exists, identify the missing bundle or repository instead of inventing a URL or claiming availability.
+Use `google()` and `mavenCentral()` in `dependencyResolutionManagement.repositories` for [TileMap 0.1.0](https://central.sonatype.com/artifact/io.github.sworduck/tilemap/0.1.0). Choose the required modules under `io.github.sworduck`. Check for an obsolete exclusive local filter if the host cannot resolve the release.
 
-For the local candidate, merge this into the existing `dependencyResolutionManagement.repositories` in root `settings.gradle.kts`. Adapt the relative path. Keep `google()` and `mavenCentral()` for other dependencies. Where the same group also hosts other libraries, narrow the filter to the required TileMap modules and variants.
+## Optional local builds
+
+Use a local repository only for offline integration or a build from source. The Maven ZIP unpacks to a folder containing `repository/io/github/sworduck/`. A signed Central bundle starts at `io/github/sworduck/`. Point Gradle at the directory directly containing `io/`. Keep Gradle module metadata and relative paths.
+
+A development checkout normally publishes `dev.tilemap:<artifact>:0.1.0-SNAPSHOT` under `android-only/repository/dev/tilemap/`. Use the checkout's build instructions and that group in both filters and dependencies. Kotlin imports stay under `dev.tilemap` in either case.
+
+For a local copy of the release, merge this into the existing `dependencyResolutionManagement.repositories` in root `settings.gradle.kts`. Adapt the relative path. Keep `google()` and `mavenCentral()` for other dependencies. Where the same group also hosts other libraries, narrow the filter to the required TileMap modules and variants.
 
 ~~~kotlin
 exclusiveContent {
@@ -45,7 +49,7 @@ fun CityMap() {
 
 ## Check the host
 
-- Tested app configuration for this candidate uses minSdk 24, compileSdk 36, Gradle 8.14.9, AGP 8.13.2, JDK 21, JVM target 17, Kotlin and Compose plugins 2.4.21 with Kotlin language 2.3. These are tested versions, not a reason to replace the host wrapper or change targetSdk. The library's own build uses a different wrapper.
+- Tested app configuration for this release uses minSdk 24, compileSdk 36, Gradle 8.14.9, AGP 8.13.2, JDK 21, JVM target 17, Kotlin and Compose plugins 2.4.21 with Kotlin language 2.3. These are tested versions, not a reason to replace the host wrapper or change targetSdk. The library's own build uses a different wrapper.
 - For unresolved imports, inspect `:app:dependencyInsight --dependency tilemap --configuration debugCompileClasspath`. Check package names, the consuming module, scope and sync errors. Published dependencies use unsuffixed artifact names. Let Gradle resolve variants.
 - Run `./gradlew :app:assembleDebug :app:assembleRelease` or `.\gradlew.bat` with the same tasks on Windows. Use actual module and flavor names. Check the merged manifest and R8 warnings. A successful debug build alone cannot establish release compatibility.
 - If AGP 8.13.2 reports Kotlin 2.4 metadata parsing problems in R8, the tested fallback is `compilerOptions.languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_3)` inside the module's `kotlin` block. Only use it when the code accepts that language level. Otherwise check compatible tooling. Keep host plugin and dependency choices unless a concrete incompatibility requires a change.

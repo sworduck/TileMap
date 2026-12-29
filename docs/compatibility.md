@@ -1,6 +1,6 @@
 # Совместимость TileMap
 
-Подключайте [готовые артефакты](local-install.md) в обычном Android-проекте с Compose. Плагин Kotlin Multiplatform нужен только приложению, которое само использует KMP.
+Подключайте [модули из Maven Central](../README.ru.md#модули) в обычном Android-проекте с Compose. Плагин Kotlin Multiplatform нужен только приложению, которое само использует KMP.
 
 | Модуль | Android | Desktop JVM |
 |---|---|---|

@@ -1,6 +1,6 @@
 # TileMap · Редактор трека и участка
 
-Откройте папку с `settings.gradle.kts` в Android Studio. Для сборки используются Gradle JDK 21, Android SDK 36, minSdk 24, Gradle 8.14.5, AGP 8.13.2 и Kotlin 2.3.10. Зависимости могут скачиваться при первой сборке. Репозиторий TileMap и тайлы включены в проект. Приложению не нужны сеть, ключ или GPS.
+Откройте папку с `settings.gradle.kts` в Android Studio. Для сборки используются Gradle JDK 21, Android SDK 36, minSdk 24, Gradle 8.14.9, AGP 8.13.2 и Kotlin 2.4.21. Зависимости могут скачиваться при первой сборке. По умолчанию Gradle получает TileMap из Maven Central. Тайлы включены в проект. Приложению не нужны сеть, ключ или GPS.
 
 ## Как попробовать
 
