@@ -12,6 +12,8 @@ Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a fl
 
 **[River Walk](examples/showcase/README.md)** demonstrates a clickable route, offline MBTiles and an editable line on a fictional map. The blue dot is simulated. Only the Live tab requests online tiles.
 
+**[Switch tile sources](examples/tile-sources/README.md)** between OpenStreetMap, Esri imagery and shaded terrain without moving the camera. [Watch the 11-second video](https://raw.githubusercontent.com/sworduck/TileMap/main/docs/media/tile-sources.mp4).
+
 To browse the API offline, extract the entire reference ZIP and open `index.html` in your browser. Search and navigation work without a server.
 
 ## Android quick start
@@ -107,7 +109,7 @@ For dense datasets see [clustering](README.ru.md#кластеры) and [zoom vis
 
 1. Clone the repository or choose **Code → Download ZIP** on GitHub and extract it.
 2. In Android Studio choose **File → Open** and select [examples/](examples/). Set Gradle JDK 21, install Android SDK Platform 36 and sync online.
-3. Select **quick-start** for OpenStreetMap, **showcase** for River Walk or any of the [ten Android apps](examples/README.md). Press **Run** on API 24 or later.
+3. Select **quick-start** for OpenStreetMap, **showcase** for River Walk or any of the [eleven Android apps](examples/README.md). Press **Run** on API 24 or later.
 
 The project uses Gradle 8 and AGP 8. It downloads TileMap 0.1.0 from Maven Central. All the offline maps are included. Copy the whole `examples/` directory if you want to keep it separately.
 

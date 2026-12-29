@@ -9,6 +9,7 @@ Open **this folder** in Android Studio with **File → Open**. Keep `examples/` 
 | Run configuration | What to try | Network at runtime |
 | --- | --- | --- |
 | [quick-start](quick-start/src/main/kotlin/example/MainActivity.kt) | Open a map with `OsmMap` and no key | OSM |
+| [tile-sources](tile-sources/README.md) | Switch OSM, satellite and terrain at the same position. Toggle place labels. [Video](../docs/media/tile-sources.mp4) | OSM, Esri, AWS |
 | [showcase](showcase/README.md) | Follow a route, load an archive, edit a line and try your location | Live tab only |
 | [markers](markers/src/main/kotlin/example/MapScreen.kt) | Select a pin or cluster and change the zoom | Offline |
 | [drag](drag/src/main/kotlin/example/MovePinMap.kt) | Move a marker and keep its new position | Offline |
@@ -27,4 +28,4 @@ Open [kmp/](kmp/) separately in Android Studio. Run **app** on Android. [StopsMa
 
 ## Command line
 
-From this directory, run `./gradlew :quick-start:assembleDebug` or `./gradlew assembleDebug` for all ten Android apps. On Windows use `.\gradlew.bat`. Run the KMP wrapper from `kmp/` for `:app:assembleDebug :shared:compileKotlinDesktop`.
+From this directory, run `./gradlew :quick-start:assembleDebug` or `./gradlew assembleDebug` for all eleven Android apps. On Windows use `.\gradlew.bat`. Run the KMP wrapper from `kmp/` for `:app:assembleDebug :shared:compileKotlinDesktop`.

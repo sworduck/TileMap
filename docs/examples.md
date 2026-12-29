@@ -2,6 +2,10 @@
 
 [Quick start](../README.md#android-quick-start) · [API reference](api.md) · [Русский справочник](../README.ru.md)
 
+## Compare tile providers
+
+Open [tile-sources](../examples/tile-sources/README.md) to switch between OSM, Esri World Imagery and shaded elevation without changing the camera. [Watch the demo](media/tile-sources.mp4).
+
 ## Run River Walk in Android Studio
 
 Open the [examples folder](../examples/) in Android Studio with Gradle JDK 21 and SDK 36. Select **showcase** and press **Run**. All six modules come from Maven Central. The first three tabs share a fictional town and work offline from the first launch. See the [list of apps](../examples/README.md) for smaller examples.

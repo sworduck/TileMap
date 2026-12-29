@@ -16,6 +16,7 @@ dependencyResolutionManagement {
 rootProject.name = "TileMapExamples"
 include(
     ":quick-start",
+    ":tile-sources",
     ":showcase",
     ":markers",
     ":drag",

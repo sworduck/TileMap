@@ -14,6 +14,8 @@
 
 [River Walk](examples/showcase/README.md) показывает маршрут, офлайн-карту и редактирование на вымышленном плане. Только вкладка Live обращается к OSM.
 
+[Слои карты](examples/tile-sources/README.md) переключают OSM, снимки Esri и рельеф с сохранением центра и масштаба. [Видео, 11 секунд](https://raw.githubusercontent.com/sworduck/TileMap/main/docs/media/tile-sources.mp4).
+
 Справочник API доступен без сборки. Распакуйте архив целиком и откройте `index.html` в браузере. Поиск и меню работают без интернета.
 
 ## Обычный Android-проект
@@ -527,7 +529,7 @@ fun CityMap() {
 
 1. Склонируйте репозиторий или скачайте его на GitHub через **Code → Download ZIP** и распакуйте.
 2. В Android Studio выберите **File → Open** и откройте [папку examples](examples/). Для Gradle выберите JDK 21 и установите Android SDK Platform 36.
-3. После синхронизации выберите **quick-start** для первой карты OSM, **showcase** для River Walk или любой из [десяти примеров](examples/README.md). Нажмите **Run** на устройстве или эмуляторе с API 24 и выше.
+3. После синхронизации выберите **quick-start** для первой карты OSM, **showcase** для River Walk или любой из [одиннадцати примеров](examples/README.md). Нажмите **Run** на устройстве или эмуляторе с API 24 и выше.
 
 Это обычный Android-проект на Gradle 8 и AGP 8. При первой синхронизации Gradle скачает TileMap 0.1.0 из Maven Central. Папку `examples/` можно скопировать целиком. Локальные карты уже внутри.
 
