@@ -1,7 +1,7 @@
 # TileMap · Simple
 
-Откройте каталог с settings.gradle.kts в Android Studio. Используйте JDK 21, SDK 36 и устройство с API 24 или новее.
-[SimpleScreen.kt](SimpleScreen.kt) передаёт результат приложению. Тайлы включены в проект. Правки хранятся в памяти.
+В Android Studio откройте [examples/](../) и запустите **simple-editor**. Используйте JDK 21, SDK 36 и устройство с API 24 или новее.
+[SimpleScreen.kt](../simple-editor/src/main/kotlin/example/SimpleScreen.kt) передаёт результат приложению. Тайлы включены в проект. Правки хранятся в памяти.
 
 [API и подключение](API.md)
 

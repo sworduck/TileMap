@@ -36,6 +36,8 @@ secrets.properties
 *.perfetto-trace
 *.gpx
 *.mbtiles
+# Only the synthetic River Walk map is public.
+!examples/archive/plan.mbtiles
 *.sqlite
 *.db
 google-services.json

@@ -51,31 +51,6 @@ fun TrackEditor(
 
 ## Запуск примеров
 
-[Готовые команды для Android и KMP](../examples/geometry-editor/README.md) используют Maven Central. Параметр `--repo` нужен только для проверки локальных сборок ниже.
+В Android Studio откройте [examples/](../examples/). Для готовой панели выберите **simple-editor**, для ручного управления и сохранения черновиков — **geometry-editor**. Нажмите **Run**. Оба варианта используют один и тот же артефакт из Maven Central.
 
-## Проверка из исходников
-
-Из корня TileMap в PowerShell с JDK 21 и Android SDK выполните следующие команды. В примерах используются Gradle 8.14.9, AGP 8.13.2, Kotlin 2.4.21, compileSdk 36 и minSdk 24. Версия Gradle, которой собирается сам репозиторий, относится к разработке библиотеки.
-
-```powershell
-$repo = "$pwd/android-only/repository"
-.\gradlew.bat "-Dmaven.repo.local=$repo" :tilemap:publishToMavenLocal :tilemap-editor:publishToMavenLocal
-.\gradlew.bat :tilemap-editor:check :tilemap-editor:checkLegacyAbi checkAndroidAbi :sample:desktopTest --tests "example.editor.*"
-$work = "build/editor-consumers"
-foreach ($kind in "android", "kmp") {
-    foreach ($variant in "simple", "advanced") {
-        $dir = "$work/$kind-$variant"
-        $options = @()
-        if ($kind -eq "android" -and $variant -eq "advanced") { $options += "--polygon" }
-        python -B examples/geometry-editor/prepare.py $kind $dir --repo $repo --variant $variant @options
-        if ($LASTEXITCODE) { throw $dir }
-        $tasks = @(":app:assembleDebug", ":app:assembleRelease", ":app:checkConsumer")
-        if ($kind -eq "kmp") { $tasks += ":shared:compileKotlinDesktop" }
-        & "$dir/gradlew.bat" -p $dir @tasks --dependency-verification strict
-        if ($LASTEXITCODE) { throw $dir }
-    }
-}
-python -B examples/geometry-editor/verify_variants.py $work
-```
-
-Для каждого запуска генератора нужен новый каталог. Ключ `--variant` выбирает экран приложения. Оба режима используют одинаковый AAR. Для отдельных прогонов [сценариев на эмуляторе](../examples/geometry-editor/verify_emulator.py) нужен установленный APK и чистые данные. Укажите `--serial emulator-5584` с фактическим номером эмулятора, `--kind android` или `--kind kmp` и режим `--simple`, `--polygon` или `--lifecycle`. Жесты проверены на API 26, 1080 × 2400, 420 dpi.
+[Сценарии для проверки редактора](../examples/geometry-editor/README.md) · [Проверки для участников](../CONTRIBUTING.md)

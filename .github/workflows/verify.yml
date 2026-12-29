@@ -41,7 +41,14 @@ jobs:
       - name: Build, check dependency boundaries and run tests
         if: matrix.suite == 'library'
         run: .\gradlew.bat stage10 --max-workers=2 --stacktrace
-      - name: Build examples from Maven Central without a local publication
+      - name: Build the Android Studio projects directly from the checkout
+        if: matrix.suite == 'central'
+        shell: pwsh
+        run: |
+          .\examples\gradlew.bat -p examples assembleDebug :showcase:assembleRelease :showcase:checkShowcase --dependency-verification strict
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          .\examples\kmp\gradlew.bat -p examples/kmp :app:assembleDebug :app:assembleRelease :shared:compileKotlinDesktop --dependency-verification strict
+      - name: Build consumer fixtures from Maven Central without a local publication
         if: matrix.suite == 'central'
         shell: pwsh
         run: |
@@ -78,7 +85,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B tools/check_docs.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -B examples/showcase/prepare.py build/river-walk --repo android-only/repository
+          python -B tools/ci/examples/showcase/prepare.py build/river-walk --repo android-only/repository
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\build\river-walk\gradlew.bat -p build/river-walk :app:assembleDebug :app:assembleRelease :app:checkShowcase --dependency-verification strict
       - name: Generate the public Kotlin API reference
@@ -108,7 +115,7 @@ jobs:
           foreach ($kind in "android", "kmp") {
             foreach ($variant in "simple", "advanced") {
               $consumer = "build/editor/$kind-$variant"
-              python examples/geometry-editor/prepare.py $kind $consumer --repo android-only/repository --variant $variant
+              python tools/ci/examples/geometry-editor/prepare.py $kind $consumer --repo android-only/repository --variant $variant
               if ($LASTEXITCODE) { exit $LASTEXITCODE }
               $tasks = @(":app:assembleDebug", ":app:assembleRelease", ":app:checkConsumer")
               if ($kind -eq "kmp") { $tasks += ":shared:compileKotlinDesktop" }
@@ -116,7 +123,7 @@ jobs:
               if ($LASTEXITCODE) { exit $LASTEXITCODE }
             }
           }
-          python examples/geometry-editor/verify_variants.py build/editor
+          python tools/ci/examples/geometry-editor/verify_variants.py build/editor
       - name: Check published Android MBTiles adapter with Gradle 8
         if: matrix.suite == 'examples'
         shell: pwsh
@@ -136,7 +143,7 @@ jobs:
         run: |
           foreach ($kind in "android", "kmp", "legacy") {
             $consumer = "build/location-$kind"
-            python -B examples/user-location/prepare.py $kind $consumer --repo android-only/repository
+            python -B tools/ci/examples/user-location/prepare.py $kind $consumer --repo android-only/repository
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
             $tasks = @(":app:assembleDebug", ":app:assembleRelease", ":app:checkConsumer")
             if ($kind -ne "android") { $tasks += ":shared:compileKotlinDesktop" }

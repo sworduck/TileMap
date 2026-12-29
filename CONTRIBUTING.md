@@ -18,14 +18,27 @@ Review Kotlin default arguments, named parameters and binary compatibility befor
 
 ## Documentation and examples
 
-Keep the English quick start and Russian guide in sync. Kotlin snippets marked with a filename in the English README are checked against the compiled examples in the Russian guide. Use the [showcase](examples/showcase/README.md) for a runnable six-module example. Run these checks after publishing locally. Choose a fresh directory for the app.
+Open [examples/](examples/) directly in Android Studio for Android or [examples/kmp/](examples/kmp/) for the shared screen. Both use the published library. Keep the English and Russian entry points in sync. The CI fixtures under `tools/ci/examples/` also test local publications and additional consumer configurations.
 
 ~~~powershell
+.\examples\gradlew.bat -p examples assembleDebug :showcase:checkShowcase
+.\examples\kmp\gradlew.bat -p examples/kmp :app:assembleDebug :shared:compileKotlinDesktop
 python -B tools/check_docs.py
-python -B tools/dokka/generate.py --repo android-only/repository
-python -B examples/showcase/prepare.py build/showcase-check --repo android-only/repository
-.\build\showcase-check\gradlew.bat -p build/showcase-check :app:assembleDebug :app:assembleRelease :app:checkShowcase --dependency-verification strict
+python -B tools/check_examples.py
 ~~~
+
+## Local Maven build for CI checks
+
+From the repository root in PowerShell, build and pin the local modules before running the local checks. Only the consumer fixtures need this repository. The Android Studio projects under `examples/` always use Maven Central.
+
+~~~powershell
+.\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
+python -B tools/pin_local.py
+python -B tools/check_examples.py --repo android-only/repository
+python -B tools/dokka/generate.py --repo android-only/repository
+~~~
+
+Use `-PtilemapLocal` to exercise the local library in `android-only`, `tesmcomposemap` or `desktop-only`. See the [CI workflow](.github/workflows/verify.yml) for the editor and release matrices.
 
 ## Pull requests
 

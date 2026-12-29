@@ -1,6 +1,6 @@
 # TileMap
 
-[Русская документация](README.ru.md) · [Android quick start](#android-quick-start) · [Examples](docs/examples.md) · [API reference](docs/api.md) · [Compare libraries](docs/comparison.md)
+[Русская документация](README.ru.md) · [Android quick start](#android-quick-start) · [Android Studio examples](examples/) · [Examples by task](docs/examples.md) · [API reference](docs/api.md) · [Compare libraries](docs/comparison.md)
 
 Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a floor plan or a local archive. Put your own composables on the map, group nearby markers and let people edit a route. The map renders in Compose without `AndroidView`.
 
@@ -99,33 +99,21 @@ fun PlacesMap(places: List<PlacePin>) {
 }
 ~~~
 
-For dense datasets see [clustering](README.ru.md#кластеры) and [zoom visibility](README.ru.md#видимость-по-масштабу). For a complete offline route, see [Routes.kt](examples/showcase/Routes.kt).
+For dense datasets see [clustering](README.ru.md#кластеры) and [zoom visibility](README.ru.md#видимость-по-масштабу). For a complete offline route, see [Routes.kt](examples/showcase/src/main/kotlin/example/Routes.kt).
 
 ## Run the examples
 
-Open [android-only](android-only/README.md) or [tesmcomposemap](tesmcomposemap/README.md) directly in Android Studio with JDK 21 and SDK 37. Gradle fetches TileMap 0.1.0 from Maven Central. No local publication, Python or KMP plugin is required for these two projects.
+1. Clone the repository or choose **Code → Download ZIP** on GitHub and extract it.
+2. In Android Studio choose **File → Open** and select [examples/](examples/). Set Gradle JDK 21, install Android SDK Platform 36 and sync online.
+3. Select **quick-start** for OpenStreetMap, **showcase** for River Walk or any of the [ten Android apps](examples/README.md). Press **Run** on API 24 or later.
 
-For **River Walk** with all six modules, use JDK 21, Android SDK 36 and Python 3.11+. Run this command from the checkout root, then open the new `build/river-walk` directory in Android Studio.
+The project uses Gradle 8 and AGP 8. It downloads TileMap 0.1.0 from Maven Central. All the offline maps are included. Copy the whole `examples/` directory if you want to keep it separately.
 
-~~~sh
-python -B examples/showcase/prepare.py build/river-walk
-~~~
-
-[More Android and KMP examples](docs/examples.md) · [Desktop JVM](desktop-only/README.md)
+[Separate KMP project](examples/kmp/) · [Examples by task](docs/examples.md) · [Desktop JVM](desktop-only/README.md)
 
 ## Build from source
 
-Use JDK 21, Python 3.11+ and [the SDK packages used in CI](.github/workflows/verify.yml), including Android platforms 36 and 37.0. The library checkout uses its own Gradle wrapper. The generated Android project uses Gradle 8.
-
-To test unpublished changes, run these commands in PowerShell at the checkout root.
-
-~~~powershell
-.\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
-python -B tools/pin_local.py
-python -B examples/showcase/prepare.py build/river-local --repo android-only/repository
-~~~
-
-Open `build/river-local` for a self-contained local build. For the checked-in Android and Desktop examples add `-PtilemapLocal` to the Gradle command after pinning the local artifacts. Without this flag they keep using Maven Central. For a portable Maven ZIP, run `python -B tools/maven_bundle.py` after the local publication. [Generate the HTML reference](docs/api.md) · [Run the checks](CONTRIBUTING.md)
+For library development, use JDK 21 and [the SDK packages used in CI](.github/workflows/verify.yml). See [Contributing](CONTRIBUTING.md) for the local Maven build, API checks and CI fixtures.
 
 ## AI agent skill
 
@@ -133,7 +121,7 @@ The [TileMap skill](skills/tilemap/SKILL.md) includes tested recipes for the six
 
 > $tilemap Add an OSM map with clustered, clickable places to my Android Compose app. Keep the existing Gradle setup and check the release build.
 
-For a manual lookup run `python skills/tilemap/scripts/api.py TileMapState.animateTo` from the checkout. The [installation guide](skills/tilemap/references/setup.md) covers candidate and development coordinates.
+The [installation guide](skills/tilemap/references/setup.md) covers candidate and development coordinates.
 
 ## Project
 

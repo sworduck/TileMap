@@ -37,7 +37,7 @@ implementation("io.github.sworduck:tilemap-location:0.1.0")
 
 Если достаточно приблизительной позиции, оставьте только `COARSE`. Если нужна точная, запросите оба разрешения вместе после нажатия кнопки. Учитывайте выбор приблизительного доступа и отказ. При изменении точности система может перезапустить процесс. [Рекомендации Android](https://developer.android.com/develop/sensors-and-location/location/permissions/runtime).
 
-В [MainActivity.kt](../examples/user-location/MainActivity.kt) есть явная кнопка, запрос доступа, повтор, переход в настройки и все состояния источника. В [LocationMap.kt](../examples/user-location/LocationMap.kt) собран общий экран. Он один раз переводит камеру к первой позиции, если пользователь ещё не двигал карту. Слежение включается отдельно.
+В [MainActivity.kt](../examples/user-location/src/main/kotlin/example/MainActivity.kt) есть явная кнопка, запрос доступа, повтор, переход в настройки и все состояния источника. В [LocationMap.kt](../examples/user-location/src/main/kotlin/example/LocationMap.kt) собран общий экран. Он один раз переводит камеру к первой позиции, если пользователь ещё не двигал карту. Слежение включается отдельно.
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -136,13 +136,4 @@ val reading = rememberAndroidLocation(
 
 ## Сборка примера из исходников
 
-Из корня TileMap создайте проект для Android или KMP. Gradle получит TileMap из Maven Central.
-
-```powershell
-python -B examples/user-location/prepare.py android build/location-android
-python -B examples/user-location/prepare.py kmp build/location-kmp
-```
-
-Откройте созданный каталог в Android Studio. Для локального стенда добавьте к команде `--fixture` и используйте новый каталог. В нём одна тестовая картинка повторяется на всех тайлах, разрешение INTERNET удалено. По умолчанию пример использует обычную карту OpenStreetMap.
-
-Границы проверок и измерения
+Откройте [examples/](../examples/) в Android Studio. Выберите Gradle JDK 21 и SDK 36. После синхронизации выберите **user-location** и нажмите **Run**. Для загрузки карты OSM нужна сеть. Запрос доступа к местоположению появится после нажатия кнопки.

@@ -14,10 +14,6 @@
 
 ### Код примера
 
-[PolygonScreen.kt](PolygonScreen.kt) содержит экран и русские сообщения. Для переноса редактора подключите `io.github.sworduck:tilemap-editor:0.1.0` и импортируйте `dev.tilemap.editor.*`. [PolygonEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/PolygonEditor.kt) рисует фигуру и ручки, [PolygonValidation.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/PolygonValidation.kt) проверяет форму в координатах карты, [GeometryEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/GeometryEditor.kt) хранит черновик и историю. [LineEditorState.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditorState.kt) управляет общими жестами для линий и колец.
+[PolygonScreen.kt](src/main/kotlin/example/PolygonScreen.kt) содержит экран и русские сообщения. Для переноса редактора подключите `io.github.sworduck:tilemap-editor:0.1.0` и импортируйте `dev.tilemap.editor.*`. [PolygonEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/PolygonEditor.kt) рисует фигуру и ручки, [PolygonValidation.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/PolygonValidation.kt) проверяет форму в координатах карты, [GeometryEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/GeometryEditor.kt) хранит черновик и историю. [LineEditorState.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditorState.kt) управляет общими жестами для линий и колец.
 
 Редактируются существующие кольца одного участка. Создание и удаление целых вырезов не входят в этот пример. [Общая сессия и восстановление](LIFECYCLE.md) сохраняют черновик, выбор кольца и историю.
-
-## Проверка в репозитории
-
-Инструкция и сценарии проверки

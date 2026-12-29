@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Open [examples/](examples/) directly in Android Studio to run ten Android demos. A separate [KMP project](examples/kmp/) shares a clustered map between targets. Both resolve TileMap 0.1.0 from Maven Central.
+
 ## 0.1.0
 
 The first release includes six modules. A retry after a rejected cached image refreshes just that tile. Android API 24–28 uses individual paths for roads by default to preserve edge rendering.

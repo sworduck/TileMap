@@ -1,6 +1,6 @@
 # River Walk
 
-Open the generated project in Android Studio with JDK 21 and Android SDK 36. Run the app on API 24 or newer. The project uses Jetpack Compose, Gradle 8 and AGP 8. It has no multiplatform plugin.
+In Android Studio open [examples/](../), select **showcase** and press **Run**. Use Gradle JDK 21, Android SDK 36 and a device on API 24 or newer. The project uses Jetpack Compose, Gradle 8 and AGP 8. It has no multiplatform plugin.
 
 - **Route** uses 85 bundled XYZ tiles of a fictional town. Tap any numbered stop, tap a highlighted segment or use Next stop. The blue dot is a simulated position.
 - **Offline** reads the same tiles from an MBTiles database. Try this tab in airplane mode.
@@ -9,12 +9,6 @@ Open the generated project in Android Studio with JDK 21 and Android SDK 36. Run
 
 The first three screens are local. Gradle still needs network access for any uncached build dependencies. The optional Live tab is for light, interactive use subject to the [tile policy](https://operations.osmfoundation.org/policies/tiles/).
 
-## From the TileMap source checkout
+## Source
 
-Run this command from the checkout root with Python 3.11+. Gradle resolves TileMap 0.1.0 from Maven Central. Use a new directory for each generated project.
-
-~~~sh
-python -B examples/showcase/prepare.py build/river-walk
-~~~
-
-Open `build/river-walk`. The three Kotlin files live together in the app's `example` package. Use `:app:checkShowcase` to verify that all six Android artifacts resolve.
+[MainActivity.kt](src/main/kotlin/example/MainActivity.kt) handles navigation. [Routes.kt](src/main/kotlin/example/Routes.kt) contains the route and stops. [Screens.kt](src/main/kotlin/example/Screens.kt) shows the offline archive, editing and live location. The [build script](build.gradle.kts) resolves all six modules through Maven Central.

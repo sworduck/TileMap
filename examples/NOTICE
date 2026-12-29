@@ -1,0 +1,14 @@
+TileMap original code is distributed under the MIT License in LICENSE.
+The following embedded components retain their Apache 2.0 terms.
+See LICENSES/Apache-2.0.txt and the attribution in the source files.
+
+Includes MapComposeMP 1.1.7 by Pierre Laurence and contributors.
+https://github.com/p-lr/MapComposeMP
+Apache License, Version 2.0. Modified for TileMap: private package, visibility,
+compiler opt-ins, overlay default, gesture handling and visible tile prioritization.
+
+Portions of TileCertificatePolicy.kt are adapted from OkHttp 5.5.1,
+CertificateBlocklist.kt. Copyright (c) 2026 OkHttp Authors.
+https://github.com/square/okhttp/tree/parent-5.5.1
+Apache License, Version 2.0. TileMap uses the original blocked key digests
+in the public CertificatePinner format and integrates them into its transport.

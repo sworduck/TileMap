@@ -8,8 +8,10 @@ from readme_examples import examples
 
 root = Path(__file__).resolve().parents[1]
 pages = """README.md README.ru.md ROADMAP.md SECURITY.md CHANGELOG.md CONTRIBUTING.md
-tools/release/README.md docs/api.md docs/comparison.md docs/examples.md examples/showcase/README.md
+tools/release/README.md docs/api.md docs/comparison.md docs/examples.md docs/user-location.md tilemap-editor/README.md
 skills/tilemap/SKILL.md""".split()
+pages.extend(p.relative_to(root).as_posix() for p in sorted((root / "examples").rglob("*.md"))
+             if "build" not in p.relative_to(root).parts)
 pages.extend(p.relative_to(root).as_posix() for p in sorted((root / "skills/tilemap/references").glob("*.md")))
 
 

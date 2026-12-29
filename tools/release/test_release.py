@@ -32,7 +32,7 @@ filter { includeGroup("dev.tilemap") }
 
     def test_candidate_paths_in_example_tools(self):
         root = Path(__file__).resolve().parents[2]
-        for relative in ("tools/android_bundle.py", "examples/geometry-editor/verify_variants.py"):
+        for relative in ("tools/android_bundle.py", "tools/ci/examples/geometry-editor/verify_variants.py"):
             with self.subTest(relative=relative):
                 tool = (root / relative).read_text(encoding="utf8")
                 if (root / "gradle/tilemap-release.properties").exists():

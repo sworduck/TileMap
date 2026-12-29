@@ -1,6 +1,6 @@
 # TileMap
 
-[English](README.md) · [Подготовка кандидата](tools/release/README.md) · [Все шесть модулей в одном Android-приложении](examples/showcase/README.md) · [Справочник API](docs/api.md) · [Сравнение библиотек](docs/comparison.md) · [Примеры по задачам](docs/examples.md)
+[English](README.md) · [Примеры для Android Studio](examples/) · [Все шесть модулей в одном Android-приложении](examples/showcase/README.md) · [Справочник API](docs/api.md) · [Сравнение библиотек](docs/comparison.md) · [Примеры по задачам](docs/examples.md)
 
 Растровые карты для Jetpack Compose и Compose Desktop. Карта, маркеры и линии рисуются в Compose без `AndroidView`. Можно начать с `OsmMap()`, подключить другой XYZ-сервер или передать собственный загрузчик тайлов.
 
@@ -120,7 +120,7 @@ fun PositionMap(enabled: Boolean) {
 }
 ```
 
-[Подключение, кнопка центрирования, слежение и собственный вид точки](docs/user-location.md) · [Готовый экран с запросом доступа](examples/user-location/MainActivity.kt)
+[Подключение, кнопка центрирования, слежение и собственный вид точки](docs/user-location.md) · [Готовый экран с запросом доступа](examples/user-location/src/main/kotlin/example/MainActivity.kt)
 
 ## Кликабельный список маркеров
 
@@ -519,32 +519,20 @@ fun CityMap() {
 
 > $tilemap Добавь в мой Android-проект на Compose карту OSM с кластеризацией. При нажатии показывай название выбранного места. Сохрани текущие настройки Gradle и проверь Release.
 
-Для ручного поиска из корня проекта выполните `python skills/tilemap/scripts/api.py rememberMarkerClusters`. [Инструкция подключения](skills/tilemap/references/setup.md) различает сборку из исходников и релизный кандидат.
+[Инструкция подключения](skills/tilemap/references/setup.md) различает сборку из исходников и релизный кандидат.
 
 ## Запуск примеров
 
-Откройте папку [android-only](android-only/README.md) или [tesmcomposemap](tesmcomposemap/README.md) в Android Studio. Нужны JDK 21 и Android SDK 37. Gradle загрузит TileMap 0.1.0 из Maven Central. Оба проекта работают без KMP и Python.
+1. Склонируйте репозиторий или скачайте его на GitHub через **Code → Download ZIP** и распакуйте.
+2. В Android Studio выберите **File → Open** и откройте [папку examples](examples/). Для Gradle выберите JDK 21 и установите Android SDK Platform 36.
+3. После синхронизации выберите **quick-start** для первой карты OSM, **showcase** для River Walk или любой из [десяти примеров](examples/README.md). Нажмите **Run** на устройстве или эмуляторе с API 24 и выше.
 
-Для River Walk со всеми шестью модулями нужны JDK 21, Android SDK 36 и Python 3.11+. Из корня репозитория создайте проект и откройте папку `build/river-walk` в Android Studio.
+Это обычный Android-проект на Gradle 8 и AGP 8. При первой синхронизации Gradle скачает TileMap 0.1.0 из Maven Central. Папку `examples/` можно скопировать целиком. Локальные карты уже внутри.
 
-~~~sh
-python -B examples/showcase/prepare.py build/river-walk
-~~~
-
-[Остальные примеры для Android и KMP](docs/examples.md) · [Desktop JVM](desktop-only/README.md)
+[Отдельный проект KMP](examples/kmp/) · [Примеры по задачам](docs/examples.md) · [Desktop JVM](desktop-only/README.md)
 
 ## Сборка
 
-Для работы с исходниками нужны JDK 21 и Android SDK 37. В корне репозитория на Windows выполните команды ниже. Они соберут локальную публикацию в `android-only/repository` и архив `build/distributions/TileMap-local-maven.zip` с исходниками примеров.
-
-~~~powershell
-.\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
-python -B tools/pin_local.py
-python tools/maven_bundle.py
-~~~
-
-Для проверки локальной версии передайте генератору `--repo android-only/repository`. В проектах `android-only`, `tesmcomposemap` и `desktop-only` добавьте к команде Gradle `-PtilemapLocal`. Без флага они используют Maven Central.
-
-`.\gradlew.bat stage10` проверяет библиотеки, сигнатуры и тесты на хосте. [Проверка примеров README во внешних проектах](consumer-tests/README.md) · [Ограничения](docs/compatibility.md).
+Для разработки самой библиотеки нужны JDK 21 и [компоненты SDK из CI](.github/workflows/verify.yml). Локальная публикация, проверка API и тестовые проекты описаны в [руководстве для участников](CONTRIBUTING.md). [Ограничения](docs/compatibility.md).
 
 [MIT](LICENSE) · [Сторонний код под Apache-2.0](NOTICE) · [Для участников](CONTRIBUTING.md) · [Встроенный MapComposeMP](ENGINE.md) · [Компоненты](android-only/notices/README.md) · [Зависимости](docs/dependencies.csv)

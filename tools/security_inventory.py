@@ -7,7 +7,8 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILDS = ("gradle", "android-only/gradle", "desktop-only/gradle", "tesmcomposemap/gradle", "consumer-tests")
+BUILDS = ("gradle", "android-only/gradle", "desktop-only/gradle", "tesmcomposemap/gradle",
+          "consumer-tests", "examples/gradle", "examples/kmp/gradle")
 
 
 def packages(path):

@@ -1,15 +1,8 @@
-# TileMap · Редактор линии
+# TileMap · Редактор линии и полигона
 
-[Подключение и API](API.md) · [Сборка и проверка](../../tilemap-editor/README.md) · Аудит прототипа
+[Подключение и API](API.md) · [Простой вариант](SIMPLE.md) · [Участок с отверстиями](POLYGON.md)
 
-Из корня TileMap выполните одну из команд. Первая создаёт обычный проект Android с простым редактором, вторая — KMP с редактированием полигона. Для каждой команды нужен новый каталог.
-
-~~~sh
-python -B examples/geometry-editor/prepare.py android build/editor --variant simple
-python -B examples/geometry-editor/prepare.py kmp build/polygon --polygon
-~~~
-
-В Android Studio откройте созданный каталог с `settings.gradle.kts`. Выберите Gradle JDK 21. В примере используются Android SDK 36, minSdk 24, Gradle 8.14.9, AGP 8.13.2 и Kotlin 2.4.21. На первой сборке Gradle может загрузить зависимости. Gradle получает библиотеку из Maven Central. Схема города уже включена. Запущенному приложению не нужны ключ, GPS и сеть.
+Откройте [examples/](../) в Android Studio, выберите **simple-editor** для готовых элементов управления или **geometry-editor** для своей панели и сохранения черновика. Нажмите **Run**. Оба приложения используют `tilemap-editor` из Maven Central. Нужны Gradle JDK 21, SDK 36 и устройство с API 24 или новее. После сборки примеры работают без сети.
 
 ### Попробовать
 
@@ -21,15 +14,9 @@ python -B examples/geometry-editor/prepare.py kmp build/polygon --polygon
 
 ### Что скопировать в своё приложение
 
-- [MapScreen.kt](MapScreen.kt) показывает карту, пример панели управления, подсказки и локализацию.
+- [MapScreen.kt](src/main/kotlin/example/MapScreen.kt) показывает карту, пример панели управления, подсказки и локализацию.
 - [LineEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditor.kt) добавляет расширение `lineEditor`, ручки и рисование предпросмотра.
 - [LineEditorState.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditorState.kt) координирует перемещение, вставку и прицел.
 - [EditGeometry.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/EditGeometry.kt), [VertexChange.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/VertexChange.kt), [GeometryEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/GeometryEditor.kt) и [RememberEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/RememberEditor.kt) описывают модель правок, историю и проверку версий.
 
 Для интеграции подключите `io.github.sworduck:tilemap-editor:0.1.0` и импортируйте `dev.tilemap.editor.*`. В исходниках примера нет дополнительного SDK карт или зависимости на Android View. Смотрите [восстановление черновика и переключение между картами](LIFECYCLE.md).
-
-## Проверка в репозитории
-
-[Редактор участка с отверстиями](POLYGON.md)
-
-Руководство по редактированию линии · Модель редактора

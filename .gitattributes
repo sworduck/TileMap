@@ -5,3 +5,4 @@ gradlew text eol=lf
 *.jar binary
 *.aar binary
 *.api text eol=lf
+*.mbtiles binary
