@@ -65,7 +65,7 @@ def materialize(destination):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("destination", type=Path)
-    p.add_argument("--version", default="0.1.0")
+    p.add_argument("--version", default="0.1.1")
     p.add_argument("--group", default="dev.tilemap")
     p.add_argument("--github", help="Owner/repository, only after confirming the publishing namespace")
     p.add_argument("--developer", help="Public developer name. Defaults to the GitHub owner.")

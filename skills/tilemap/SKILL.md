@@ -10,7 +10,7 @@ Identify the consuming module, targets, Compose setup and existing TileMap versi
 
 ## Choose the dependency
 
-Match the resolved version. All six modules of **0.1.0** are available from Maven Central under `io.github.sworduck`. Kotlin imports use `dev.tilemap`. Development builds use different coordinates. Read [setup](references/setup.md) for repository selection, Android and R8. For existing KMP or JVM projects also read [targets](references/targets.md).
+Match the resolved version. All six modules of **0.1.1** are available from Maven Central under `io.github.sworduck`. Kotlin imports use `dev.tilemap`. Development builds use different coordinates. Read [setup](references/setup.md) for repository selection, Android and R8. For existing KMP or JVM projects also read [targets](references/targets.md).
 
 | Need | Artifact | Guide |
 | --- | --- | --- |

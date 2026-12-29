@@ -37,7 +37,7 @@ android {
 }
 
 dependencies {
-    implementation("io.github.sworduck:tilemap:0.1.0")
+    implementation("io.github.sworduck:tilemap:0.1.1")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.foundation:foundation:1.11.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")

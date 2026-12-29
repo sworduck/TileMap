@@ -43,7 +43,7 @@ OsmMap(state = state) {
 
 ## 9.2. Собственные дороги
 
-В приложении добавьте `implementation("io.github.sworduck:tilemap-roads:0.1.0")`. В обычном Android плагин KMP не требуется. В KMP зависимость можно добавить в `commonMain`. Существующие вызовы без фильтра работают по-прежнему.
+В приложении добавьте `implementation("io.github.sworduck:tilemap-roads:0.1.1")`. В обычном Android плагин KMP не требуется. В KMP зависимость можно добавить в `commonMain`. Существующие вызовы без фильтра работают по-прежнему.
 
 ~~~kotlin
 val layer = rememberRoads(

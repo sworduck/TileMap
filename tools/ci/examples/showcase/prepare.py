@@ -39,7 +39,7 @@ script = (here / "build.gradle.kts").read_text(encoding="utf8")
 script = "".join(line for line in script.splitlines(keepends=True) if ".assets.srcDir(" not in line)
 if repo:
     group, version = tools["coordinates"](repo)
-    script = script.replace("io.github.sworduck", group).replace(":0.1.0\"", f":{version}\"")
+    script = script.replace("io.github.sworduck", group).replace(":0.1.1\"", f":{version}\"")
 (app / "build.gradle.kts").write_text(script, encoding="utf8")
 settings = dest / "settings.gradle.kts"
 settings.write_text(settings.read_text(encoding="utf8").replace('"MapAndroid"', '"RiverWalk"'), encoding="utf8")

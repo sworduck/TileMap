@@ -19,7 +19,7 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
-            api("io.github.sworduck:tilemap-ktor:0.1.0")
+            api("io.github.sworduck:tilemap-ktor:0.1.1")
             implementation("org.jetbrains.compose.foundation:foundation:1.11.1")
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
         }

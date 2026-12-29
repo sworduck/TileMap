@@ -63,7 +63,7 @@ def generate(base, repo=None):
         cases.append(("roads-" + kind, "consumer-tests", [kind, "--agp8", "--roads", "--local"]))
         cases.append(("network-" + kind, "consumer-tests", [kind, "--agp8"]))
     cases.append(("legacy", "tools/ci/examples/user-location", ["legacy"]))
-    group, version = ("dev.tilemap", "0.1.0-SNAPSHOT") if repo else ("io.github.sworduck", "0.1.0")
+    group, version = ("dev.tilemap", "0.1.0-SNAPSHOT") if repo else ("io.github.sworduck", "0.1.1")
     for name, path, args in cases:
         dest = base / name
         command = [sys.executable, "-B", root / path / "prepare.py", *args, dest]

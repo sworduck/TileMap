@@ -1,17 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Match Compose touch targets for small markers while preserving exact hits, paint order and mouse precision.
 - Keep default editor handles legible at larger font scales. Allow selecting overlapping vertices in River Walk.
 - Show network failures in quick-start and provide a searchable road list for keyboard users.
-
 - Switch between raster providers and an independent place label overlay in [tile-sources](examples/tile-sources/README.md).
-
 - Retry only visible failures in the place picker and Android demos. Dismissing a tile warning keeps the retry action available.
-- [Download the 0.1.0 API reference](docs/api.md) for offline navigation and search across all six modules.
-
-- Open [examples/](examples/) directly in Android Studio to run eleven Android demos. A separate [KMP project](examples/kmp/) shares a clustered map between targets. Both resolve TileMap 0.1.0 from Maven Central.
+- [Download the 0.1.1 API reference](docs/api.md) for offline navigation and search across all six modules.
+- Open [examples/](examples/) directly in Android Studio to run eleven Android demos. A separate [KMP project](examples/kmp/) shares a clustered map between targets. Both resolve TileMap 0.1.1 from Maven Central.
 
 ## 0.1.0
 

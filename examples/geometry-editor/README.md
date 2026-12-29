@@ -19,4 +19,4 @@
 - [LineEditorState.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditorState.kt) координирует перемещение, вставку и прицел.
 - [EditGeometry.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/EditGeometry.kt), [VertexChange.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/VertexChange.kt), [GeometryEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/GeometryEditor.kt) и [RememberEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/RememberEditor.kt) описывают модель правок, историю и проверку версий.
 
-Для интеграции подключите `io.github.sworduck:tilemap-editor:0.1.0` и импортируйте `dev.tilemap.editor.*`. В исходниках примера нет дополнительного SDK карт или зависимости на Android View. Смотрите [восстановление черновика и переключение между картами](LIFECYCLE.md).
+Для интеграции подключите `io.github.sworduck:tilemap-editor:0.1.1` и импортируйте `dev.tilemap.editor.*`. В исходниках примера нет дополнительного SDK карт или зависимости на Android View. Смотрите [восстановление черновика и переключение между картами](LIFECYCLE.md).

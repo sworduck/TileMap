@@ -7,7 +7,7 @@
 В `dependencyResolutionManagement.repositories` должны быть `google()` и `mavenCentral()`. В обычном приложении Android с Compose добавьте одну строку в `dependencies` модуля приложения. В KMP ту же строку можно добавить в `commonMain.dependencies`. Поддерживаются Android от API 24 и Desktop JVM. Для проверенных проектов использованы compileSdk 36 и JDK 21.
 
 ~~~kotlin
-implementation("io.github.sworduck:tilemap-roads:0.1.0")
+implementation("io.github.sworduck:tilemap-roads:0.1.1")
 ~~~
 
 Зависимость от ядра приходит транзитивно. Для `OsmMap` и URL-источников отдельно подключите `tilemap-ktor` той же версии. Модули независимы. Обычные пользователи `tilemap` и `tilemap-ktor` не получают индекс и код коллекций дорог.

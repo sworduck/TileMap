@@ -23,7 +23,7 @@ def resolve_repo(args):
 
 def coordinates(maven):
     # Release preparation rewrites the local coordinates for its own checkout.
-    return ("dev.tilemap", "0.1.0-SNAPSHOT") if maven else ("io.github.sworduck", "0.1.0")
+    return ("dev.tilemap", "0.1.0-SNAPSHOT") if maven else ("io.github.sworduck", "0.1.1")
 
 
 def dependency(maven, name):

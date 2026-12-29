@@ -8,7 +8,7 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.sworduck:tilemap-editor:0.1.0")
+    implementation("io.github.sworduck:tilemap-editor:0.1.1")
 }
 ```
 

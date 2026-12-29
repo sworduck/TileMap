@@ -4,7 +4,9 @@
 
 ## Read the reference
 
-**[Download the TileMap 0.1.0 API reference (ZIP, 2.7 MiB)](https://github.com/sworduck/TileMap/releases/download/v0.1.0/TileMap-0.1.0-api.zip)** · [GitHub release](https://github.com/sworduck/TileMap/releases/tag/v0.1.0)
+**[Download the TileMap 0.1.1 API reference (ZIP, 2.7 MiB)](https://github.com/sworduck/TileMap/releases/download/v0.1.1/TileMap-0.1.1-api.zip)** · [GitHub release](https://github.com/sworduck/TileMap/releases/tag/v0.1.1)
+
+[Previous reference for 0.1.0](https://github.com/sworduck/TileMap/releases/download/v0.1.0/TileMap-0.1.0-api.zip)
 
 Extract the entire archive and open `index.html` in a browser. Keep the JavaScript, styles and relative directories together. Search and the side menu work offline. The archive covers all six modules and requires no build tools. Search by function name, such as `OsmMap` or `rememberRoads`. To inspect a callback, open its function and find the parameter, for example `onViewportIdle` on `TileMap`.
 
@@ -35,5 +37,5 @@ The generator reads the shared Kotlin sources and the two Android adapters, and 
 For a release, use the `TileMap-Dokka` Actions artifact from the exact tag commit. The [offline packager](../tools/dokka/pack_offline.py) checks the version, embeds the menu, icons and search data, and writes a new ZIP under `build/distributions/`.
 
 ~~~sh
-python -B tools/dokka/pack_offline.py TileMap-Dokka.zip --version 0.1.0
+python -B tools/dokka/pack_offline.py TileMap-Dokka.zip --version 0.1.1
 ~~~

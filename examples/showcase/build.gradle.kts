@@ -36,11 +36,11 @@ android {
 }
 
 dependencies {
-    implementation("io.github.sworduck:tilemap-location:0.1.0")
-    implementation("io.github.sworduck:tilemap-mbtiles:0.1.0")
-    implementation("io.github.sworduck:tilemap-editor:0.1.0")
-    implementation("io.github.sworduck:tilemap-ktor:0.1.0")
-    implementation("io.github.sworduck:tilemap-roads:0.1.0")
+    implementation("io.github.sworduck:tilemap-location:0.1.1")
+    implementation("io.github.sworduck:tilemap-mbtiles:0.1.1")
+    implementation("io.github.sworduck:tilemap-editor:0.1.1")
+    implementation("io.github.sworduck:tilemap-ktor:0.1.1")
+    implementation("io.github.sworduck:tilemap-roads:0.1.1")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.foundation:foundation:1.11.4")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")

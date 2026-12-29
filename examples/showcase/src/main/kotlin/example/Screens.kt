@@ -109,7 +109,7 @@ internal fun EditScreen(draft: GeometryEditor<GeoPoint, Unit>) {
     }
 }
 
-// The published 0.1.0 handle slot supplies the 48 dp touch target and accessibility label.
+// The editor supplies the 48 dp touch target and accessibility label for custom handles.
 @Composable
 private fun WalkHandle(midpoint: Boolean, number: Int, tint: Color) {
     if (midpoint) {
