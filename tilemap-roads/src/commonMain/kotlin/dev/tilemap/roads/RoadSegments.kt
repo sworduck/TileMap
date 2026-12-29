@@ -9,9 +9,10 @@ import dev.tilemap.spi.LineStroke
 
 /**
  * Controls Android Canvas.drawLines for adjacent two-point roads of the same style.
- * Hardware-accelerated Android maps batch up to 256 segments by default. Other targets and
+ * Hardware-accelerated Android maps on API 29+ batch up to 256 segments by default. Other targets and
  * unsupported strokes keep their existing rendering. Matching colors include alpha.
- * Translucent segments use the original paths below Android API 29. Selection, order and hits are unchanged.
+ * Below API 29, enabling batching explicitly may change opaque edge pixels on legacy GPUs.
+ * Translucent segments always use paths there. Selection, order and hits are unchanged.
  * This option is independent of [RoadGrouping], [RoadPanCache] and [withColorCache].
  *
  * @param P Map coordinate type.
@@ -58,7 +59,8 @@ internal class SegmentGroups(
 
 @Composable
 internal fun rememberSegmentGroups(
-    motion: RoadMotion?, tint: TintStore?, limit: Int = 256, polylines: PolylinePolicy? = DefaultPolylines
+    motion: RoadMotion?, tint: TintStore?, limit: Int = if (hasExactSegmentBatching) 256 else 0,
+    polylines: PolylinePolicy? = DefaultPolylines
 ) = remember(motion, tint, limit, polylines) { SegmentGroups(motion, tint, limit, polylines) }
 
 internal val LineStroke.roadOwner: LineRenderGroup?
@@ -72,7 +74,7 @@ internal fun interface SegmentWriter {
 }
 
 internal expect val segmentWriter: SegmentWriter?
-internal expect val supportsTranslucentSegments: Boolean
+internal expect val hasExactSegmentBatching: Boolean
 
 internal class SegmentBatch(val end: Int, val points: FloatArray) {
     // Grouped motion paths can start in the middle of a packet and end beyond it.
@@ -89,7 +91,7 @@ internal class SegmentBatch(val end: Int, val points: FloatArray) {
 internal fun segmentBatches(
     lines: List<LineStroke>, plane: LocalPlane,
     prior: List<LineStroke>?, cached: Array<SegmentBatch?>?,
-    allowTranslucent: Boolean = supportsTranslucentSegments
+    allowTranslucent: Boolean = hasExactSegmentBatching
 ): Array<SegmentBatch?>? {
     var result: Array<SegmentBatch?>? = null
     var start = 0

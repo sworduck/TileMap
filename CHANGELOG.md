@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
-The local `0.1.0-SNAPSHOT` is a development build. There is no published release yet.
+The first release includes six modules. A retry after a rejected cached image refreshes just that tile. Android API 24–28 uses individual paths for roads by default to preserve edge rendering.
 
 ### Maps and interaction
 

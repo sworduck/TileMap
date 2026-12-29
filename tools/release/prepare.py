@@ -15,7 +15,8 @@ snapshot = "0.1.0-SNAPSHOT"
 def coordinates(text, path, group, version):
     # Only Maven identifiers change. Kotlin imports, Android namespaces, metadata
     # paths inside AARs, ID strings and KDoc links remain independent of groupId.
-    if path.parts[:2] == ("tools", "release"):
+    if path.parts[:2] in {("tools", "release"), ("skills", "tilemap")}:
+        # The versioned skill describes both development and release coordinates.
         return text
     if path == Path("build.gradle.kts"):
         return text.replace("dev.tilemap:", group + ":")
@@ -42,7 +43,7 @@ def materialize(destination):
     # A public checkout or extracted source ZIP. Copy only source directories and
     # source files. Never copy a user's Maven cache, .git history or credentials.
     folders = {".github", "LICENSES", "gradle", *modules, "android-only", "desktop-only", "tesmcomposemap",
-               "consumer-tests", "examples", "sample", "androidApp", "benchmark", "test-support", "docs", "tools"}
+               "consumer-tests", "examples", "sample", "androidApp", "benchmark", "test-support", "docs", "tools", "skills"}
     skip = {".git", ".gradle", ".kotlin", ".idea", "build", "out", "repository", "local.properties",
             "__pycache__", "captures", "secrets.properties", "keystore.properties", "signing.properties"}
     files = {".gitignore", ".gitattributes", "LICENSE", "NOTICE", "gradlew", "gradlew.bat",
@@ -55,6 +56,7 @@ def materialize(destination):
         if item.is_dir() and item.name in folders:
             def ignore(folder, names):
                 return [n for n in names if n in skip or n.startswith(".env") or
+                        (Path(folder) == root / "skills" and n != "tilemap") or
                         Path(n).suffix in {".key", ".asc", ".jks", ".keystore", ".pem", ".p12", ".log", ".apk", ".aab"}
                         or (Path(folder) / n).is_symlink()]
             shutil.copytree(item, destination / item.name, ignore=ignore)

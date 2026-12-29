@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.nativePaint
 
 // Legacy HWUI can blend overlapping translucent segments differently from individual paths.
-internal actual val supportsTranslucentSegments: Boolean = Build.VERSION.SDK_INT >= 29
+internal actual val hasExactSegmentBatching: Boolean = Build.VERSION.SDK_INT >= 29
 
 internal actual val segmentWriter: SegmentWriter? = SegmentWriter { canvas, points, paint ->
     val target = canvas.nativeCanvas

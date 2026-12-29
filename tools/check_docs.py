@@ -8,7 +8,9 @@ from readme_examples import examples
 
 root = Path(__file__).resolve().parents[1]
 pages = """README.md README.ru.md ROADMAP.md SECURITY.md CHANGELOG.md CONTRIBUTING.md
-tools/release/README.md docs/api.md docs/comparison.md docs/examples.md examples/showcase/README.md""".split()
+tools/release/README.md docs/api.md docs/comparison.md docs/examples.md examples/showcase/README.md
+skills/tilemap/SKILL.md""".split()
+pages.extend(p.relative_to(root).as_posix() for p in sorted((root / "skills/tilemap/references").glob("*.md")))
 
 
 def text(path):
@@ -41,6 +43,9 @@ def main():
         for value in re.findall(r"\]\(([^)\s]+)\)", content) + re.findall(r'<img src="([^"]+)"', content):
             check_link(page, value)
             links += 1
+    for readme in pages[:2]:
+        if "(skills/tilemap/SKILL.md)" not in text(root / readme):
+            raise ValueError(f"Missing skill entry point in {readme}")
     media = root / "docs/media"
     for name, magic in (("river.gif", b"GIF89a"), ("offline.png", b"\x89PNG\r\n\x1a\n"),
                         ("editor.png", b"\x89PNG\r\n\x1a\n")):

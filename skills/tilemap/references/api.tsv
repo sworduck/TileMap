@@ -1,0 +1,535 @@
+module	package	owner	kind	name	signature
+tilemap	dev.tilemap		class	ClusterChoice	class ClusterChoice < P : Any , T : Any > <non-public constructor>
+tilemap	dev.tilemap		class	ClusterInteraction	class ClusterInteraction < P : Any , T : Any > ( val onTap : ( ( MarkerCluster < P , T > ) -> Unit ) ? = null , val dataKey : Any ? = null , val chooser : ( @ Composable ( ClusterChoice < P , T > ) -> Unit ) ? = null )
+tilemap	dev.tilemap		class	ClusterOptions	data class ClusterOptions ( val radius : Dp = 48 . dp , val minSize : Int = 2 , val disableAtZoom : Int ? = null , val enabled : Boolean = true )
+tilemap	dev.tilemap		class	GeoPoint	data class GeoPoint ( val latitude : Double , val longitude : Double )
+tilemap	dev.tilemap		class	LineCanvasCachePolicy	data class LineCanvasCachePolicy ( val maxPaths : Int = 512 , val maxVertices : Int = 65_536 )
+tilemap	dev.tilemap		class	LocationPickerState	@ Stable class LocationPickerState < P : Any > <non-public constructor>
+tilemap	dev.tilemap		class	MapAction	class MapAction < T : Any > ( val label : String , val onClick : ( T ) -> Unit )
+tilemap	dev.tilemap		class	MapBounds	data class MapBounds < P : Any > ( val topLeft : P , val bottomRight : P )
+tilemap	dev.tilemap		class	MapFollowState	@ Stable class MapFollowState ( initiallyEnabled : Boolean = true )
+tilemap	dev.tilemap		class	MapItemAction	class MapItemAction < T : Any > ( val label : ( T ) -> String , val onClick : ( T ) -> Unit )
+tilemap	dev.tilemap		class	MapStrings	open class MapStrings
+tilemap	dev.tilemap		class	MapViewport	data class MapViewport < P : Any > ( val center : P , val zoom : Double , val bounds : MapBounds < P > )
+tilemap	dev.tilemap		class	MarkerCluster	class MarkerCluster < P : Any , T : Any > <non-public constructor>
+tilemap	dev.tilemap		class	MarkerClusters	class MarkerClusters < P : Any , T : Any > <non-public constructor>
+tilemap	dev.tilemap		class	MarkerDragStart	enum class MarkerDragStart
+tilemap	dev.tilemap		class	MarkerVirtualization	@ Immutable data class MarkerVirtualization ( val overscan : Dp = 64 . dp , val minCount : Int = 128 , val enabled : Boolean = true )
+tilemap	dev.tilemap		class	PixelPoint	data class PixelPoint ( val x : Double , val y : Double )
+tilemap	dev.tilemap		class	PixelSpace	class PixelSpace ( override val id : String , widthPx : Int , heightPx : Int , levels : Int , tileSize : Int = 256 ) : MapSpace < PixelPoint >
+tilemap	dev.tilemap		class	PolygonVertexPreview	class PolygonVertexPreview < P : Any > ( val index : Int , val position : P , val ring : Int = 0 , val insert : Boolean = false , val fillColor : Color ? = null )
+tilemap	dev.tilemap		class	ShapeHitArea	enum class ShapeHitArea
+tilemap	dev.tilemap		class	ShapeStyle	class ShapeStyle ( val fillColor : Color ? = null , val strokeColor : Color ? = null , val strokeWidth : Dp ? = null , val zIndex : Float = 0f , val hitArea : ShapeHitArea = ShapeHitArea . FillAndStroke , val hitTolerance : Dp = 0 . dp )
+tilemap	dev.tilemap		class	TileCacheKey	data class TileCacheKey ( val sourceId : String , val revision : String , val spaceId : String , val grid : TileGrid , val tile : TileId )
+tilemap	dev.tilemap		class	TileCachePolicy	enum class TileCachePolicy
+tilemap	dev.tilemap		class	TileError	data class TileError ( val sourceId : String , val tile : TileId , val kind : TileErrorKind , val httpStatus : Int ? = null , val retryable : Boolean = false )
+tilemap	dev.tilemap		class	TileErrorKind	enum class TileErrorKind
+tilemap	dev.tilemap		class	TileGrid	data class TileGrid ( val widthPx : Int , val heightPx : Int , val tileSize : Int , val zoomRange : IntRange )
+tilemap	dev.tilemap		class	TileId	data class TileId ( val z : Int , val x : Int , val y : Int )
+tilemap	dev.tilemap		class	TileLoadException	open class TileLoadException ( val failure : TileLoadResult . Failure ) : Exception ( )
+tilemap	dev.tilemap		class	TileLoadPhase	enum class TileLoadPhase
+tilemap	dev.tilemap		class	TileLoadState	@ Immutable data class TileLoadState ( val visible : Int = 0 , val loaded : Int = 0 , val missing : Int = 0 , val failed : Int = 0 , val fallback : Int = 0 )
+tilemap	dev.tilemap		class	TileLoading	data class TileLoading ( val parallelism : Int = 4 , val order : TileLoadOrder = TileLoadOrder . CenterFirst )
+tilemap	dev.tilemap		class	TileMapBehavior	data class TileMapBehavior ( val panEnabled : Boolean = true , val zoomEnabled : Boolean = true , val wheelZoomEnabled : Boolean = true , val idleMillis : Long = 300 , val zoomStep : Double = 1.0 , val minDisplayZoom : Double ? = null , val tapMode : TileTapMode = TileTapMode . Confirmed , val showTapFeedback : Boolean = true )
+tilemap	dev.tilemap		class	TileMapSettings	data class TileMapSettings ( val loading : TileLoading = TileLoading ( ) , val contentPadding : PaddingValues = PaddingValues ( 0 . dp ) , val placeholders : TilePlaceholders ? = null , val gestureMode : TileGestureMode = TileGestureMode . Standard )
+tilemap	dev.tilemap		class	TileMapState	class TileMapState < P : Any > <non-public constructor>
+tilemap	dev.tilemap		class	TileMapStyle	data class TileMapStyle ( val background : Color = Color . Transparent , val markerColor : Color = Color ( 0xFF2763E8 ) , val lineColor : Color = Color ( 0xFF2763E8 ) , val lineWidth : Dp = 4 . dp , val fadeInMillis : Int = 250 , val filterTiles : Boolean = true )
+tilemap	dev.tilemap		class	TileMemoryCache	class TileMemoryCache ( private val maxBytes : Int = 8 * 1024 * 1024 , private val ttl : Duration = 10 . minutes ) : TileCache
+tilemap	dev.tilemap		class	TileOverlayState	@ Stable class TileOverlayState <non-public constructor>
+tilemap	dev.tilemap		class	TilePlaceholders	data class TilePlaceholders ( val loading : Painter ? = null , val missing : Painter ? = loading , val error : Painter ? = missing )
+tilemap	dev.tilemap		class	TileSource	class TileSource < P : Any > ( val id : String , val space : MapSpace < P > , val revision : String = "1" , val load : suspend ( TileId ) -> ByteArray ? )
+tilemap	dev.tilemap		class	TileTap	data class TileTap < P : Any > ( val position : P , val lineId : String ? )
+tilemap	dev.tilemap		class	TileTapMode	enum class TileTapMode
+tilemap	dev.tilemap		class	UnitPoint	data class UnitPoint ( val x : Double , val y : Double )
+tilemap	dev.tilemap		class	UserLocation	@ Immutable data class UserLocation ( val position : GeoPoint , val accuracyMeters : Double ? = null , val bearingDegrees : Double ? = null , val timeMillis : Long ? = null )
+tilemap	dev.tilemap		class	UserLocationStyle	@ Immutable data class UserLocationStyle ( val color : Color = Color ( 0xFF1565E0 ) , val outlineColor : Color = Color . White , val showBearing : Boolean = true , val showAccuracy : Boolean = true , val accuracyFillColor : Color = color . copy ( alpha = color . alpha * 0.15f ) , val accuracyStrokeColor : Color = color . copy ( alpha = color . alpha * 0.55f ) , val accuracyStrokeWidth : Dp = 1 . dp , val accuracyZIndex : Float = 0f )
+tilemap	dev.tilemap		class	WebMercatorSpace	class WebMercatorSpace ( zoomRange : IntRange = 0 .. 18 , tileSize : Int = 256 ) : MapSpace < GeoPoint >
+tilemap	dev.tilemap		class	ZoomRange	@ Immutable data class ZoomRange ( val minZoom : Double = Double . NEGATIVE_INFINITY , val maxZoom : Double = Double . POSITIVE_INFINITY )
+tilemap	dev.tilemap		fun	DefaultClusterChooser	@ Composable fun < P : Any , T : Any > DefaultClusterChooser ( choice : ClusterChoice < P , T > )
+tilemap	dev.tilemap		fun	DefaultClusterMarker	@ Composable fun DefaultClusterMarker ( count : Int , modifier : Modifier = Modifier )
+tilemap	dev.tilemap		fun	DefaultMapMarker	@ Composable fun DefaultMapMarker ( color : Color = TileMapDefaults . style . markerColor )
+tilemap	dev.tilemap		fun	DefaultMapMarker	@ Composable fun DefaultMapMarker ( modifier : Modifier , color : Color = TileMapDefaults . style . markerColor )
+tilemap	dev.tilemap		fun	MapAttribution	@ Composable fun MapAttribution ( text : String , modifier : Modifier = Modifier , onClick : ( ( ) -> Unit ) ? = null )
+tilemap	dev.tilemap		fun	MapCenterButton	@ Composable fun < P : Any > MapCenterButton ( state : TileMapState < P > , point : P , modifier : Modifier , zoom : Double ? = null , label : String = LocalMapStrings . current . recenter )
+tilemap	dev.tilemap		fun	MapCenterButton	@ Composable fun < P : Any > MapCenterButton ( state : TileMapState < P > , point : P , zoom : Double ? = null , label : String = LocalMapStrings . current . recenter )
+tilemap	dev.tilemap		fun	MapFollowButton	@ Composable fun MapFollowButton ( follow : MapFollowState , modifier : Modifier = Modifier , label : String = LocalMapStrings . current . resumeFollowing )
+tilemap	dev.tilemap		fun	MapFollowEffect	@ Composable fun < P : Any > MapFollowEffect ( state : TileMapState < P > , position : P ? , follow : MapFollowState , zoom : Double ? = null , animated : Boolean = true , pauseOnGesture : Boolean = true )
+tilemap	dev.tilemap		fun	MapLoadIndicator	@ Composable fun MapLoadIndicator ( load : TileLoadState , modifier : Modifier = Modifier )
+tilemap	dev.tilemap		fun	MapReticle	@ Composable fun MapReticle ( modifier : Modifier = Modifier , color : Color = Color ( 0xFF124591 ) , outlineColor : Color = Color . White )
+tilemap	dev.tilemap		fun	MapScaleBar	@ Composable fun MapScaleBar ( state : TileMapState < GeoPoint > , modifier : Modifier = Modifier , maxWidth : Dp = 100 . dp , label : ( Double ) -> String = LocalMapStrings . current :: distance )
+tilemap	dev.tilemap		fun	MapZoomButtons	@ Composable fun MapZoomButtons ( state : TileMapState < * > , modifier : Modifier = Modifier , zoomInLabel : String = LocalMapStrings . current . zoomIn , zoomOutLabel : String = LocalMapStrings . current . zoomOut )
+tilemap	dev.tilemap		fun	ThemedMapMarker	@ Composable fun ThemedMapMarker ( )
+tilemap	dev.tilemap		fun	TileErrorBanner	@ Composable fun TileErrorBanner ( state : TileMapState < * > , modifier : Modifier = Modifier , retryLabel : String = LocalMapStrings . current . retry , message : ( TileError ) -> String = LocalMapStrings . current :: tileError , onRetry : ( ) -> Unit = { state . tryRetryFailedTiles { it . canRetryFromBanner ( ) } } )
+tilemap	dev.tilemap		fun	TileErrorBanner	@ Composable fun TileErrorBanner ( state : TileOverlayState , modifier : Modifier = Modifier , retryLabel : String = LocalMapStrings . current . retry , message : ( TileError ) -> String = LocalMapStrings . current :: tileError , onRetry : ( ) -> Unit = { state . tryRetryFailedTiles { it . canRetryFromBanner ( ) } } )
+tilemap	dev.tilemap		fun	TileMap	@ Composable fun < P : Any > TileMap ( tileSource : TileSource < P > , loading : TileLoading , modifier : Modifier = Modifier , state : TileMapState < P > ? = null , contentPadding : PaddingValues = TileMapDefaults . settings . contentPadding , style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , onMapClick : ( ( P ) -> Unit ) ? = null , onViewportIdle : ( ( MapViewport < P > ) -> Unit ) ? = null , onTileError : ( ( TileError ) -> Unit ) ? = null , content : MapScope < P > . ( ) -> Unit = {  } )
+tilemap	dev.tilemap		fun	TileMap	@ Composable fun < P : Any > TileMap ( tileSource : TileSource < P > , modifier : Modifier = Modifier , state : TileMapState < P > ? = null , contentPadding : PaddingValues = TileMapDefaults . settings . contentPadding , style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , onMapClick : ( ( P ) -> Unit ) ? = null , onViewportIdle : ( ( MapViewport < P > ) -> Unit ) ? = null , onTileError : ( ( TileError ) -> Unit ) ? = null , content : MapScope < P > . ( ) -> Unit = {  } )
+tilemap	dev.tilemap		fun	TileMap	@ Composable fun < P : Any > TileMap ( tileSource : TileSource < P > , modifier : Modifier = Modifier , state : TileMapState < P > ? = null , contentPadding : PaddingValues = TileMapDefaults . settings . contentPadding , style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , onMapClick : ( ( P ) -> Unit ) ? = null , onViewportIdle : ( ( MapViewport < P > ) -> Unit ) ? = null , onTileError : ( ( TileError ) -> Unit ) ? = null , loading : TileLoading = TileMapDefaults . settings . loading , placeholders : TilePlaceholders ? = TileMapDefaults . settings . placeholders , gestureMode : TileGestureMode = TileMapDefaults . gestureMode , onMapLongClick : ( ( P ) -> Unit ) ? = null , onGestureStart : ( ( ) -> Unit ) ? = null , content : MapScope < P > . ( ) -> Unit = {  } )
+tilemap	dev.tilemap		fun	TileMapControls	@ Composable fun < P : Any > TileMapControls ( state : TileMapState < P > , modifier : Modifier = Modifier , zoom : @ Composable ( ) -> Unit = { MapZoomButtons ( state ) } , center : @ Composable ( ) -> Unit = {  } , attribution : @ Composable ( ) -> Unit = {  } , scale : @ Composable ( ) -> Unit = {  } , status : @ Composable ( ) -> Unit = { MapLoadIndicator ( state . loadState ) } )
+tilemap	dev.tilemap		fun	TileMapTheme	@ Composable fun TileMapTheme ( settings : TileMapSettings , style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , strings : MapStrings = LocalMapStrings . current , marker : ( @ Composable ( ) -> Unit ) ? = null , content : @ Composable ( ) -> Unit )
+tilemap	dev.tilemap		fun	TileMapTheme	@ Composable fun TileMapTheme ( style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , marker : ( @ Composable ( ) -> Unit ) ? = null , content : @ Composable ( ) -> Unit )
+tilemap	dev.tilemap		fun	cached	fun < P : Any > TileSource < P > . cached ( cache : TileCache , policy : TileCachePolicy = TileCachePolicy . ReadWrite ) : TileSource < P >
+tilemap	dev.tilemap		fun	circle	fun MapScope < GeoPoint > . circle ( id : String , center : GeoPoint , radiusMeters : Double , action : MapAction < GeoPoint > , appearance : ShapeStyle = defaultShapeStyle )
+tilemap	dev.tilemap		fun	circle	fun MapScope < GeoPoint > . circle ( id : String , center : GeoPoint , radiusMeters : Double , fillColor : Color = style . lineColor . copy ( alpha = style . lineColor . alpha * 0.2f ) , strokeColor : Color = style . lineColor , strokeWidth : Dp = style . lineWidth , zIndex : Float = 0f , hitArea : ShapeHitArea = ShapeHitArea . FillAndStroke , hitTolerance : Dp = 0 . dp , contentDescription : String ? = null , onClick : ( ( GeoPoint ) -> Unit ) ? = null )
+tilemap	dev.tilemap		fun	circle	fun MapScope < PixelPoint > . circle ( id : String , center : PixelPoint , radiusPx : Double , action : MapAction < PixelPoint > , appearance : ShapeStyle = defaultShapeStyle )
+tilemap	dev.tilemap		fun	circle	fun MapScope < PixelPoint > . circle ( id : String , center : PixelPoint , radiusPx : Double , fillColor : Color = style . lineColor . copy ( alpha = style . lineColor . alpha * 0.2f ) , strokeColor : Color = style . lineColor , strokeWidth : Dp = style . lineWidth , zIndex : Float = 0f , hitArea : ShapeHitArea = ShapeHitArea . FillAndStroke , hitTolerance : Dp = 0 . dp , contentDescription : String ? = null , onClick : ( ( PixelPoint ) -> Unit ) ? = null )
+tilemap	dev.tilemap		fun	clusteredMarkers	fun < P : Any , T : Any > MapScope < P > . clusteredMarkers ( clusters : MarkerClusters < P , T > , prefix : String = "clusters" , anchor : Offset = Offset ( .5f , 1f ) , zIndex : Float = 0f , clusterDescription : ( MarkerCluster < P , T > ) -> String = { sceneStrings . cluster ( it . items . size ) } , clusterContent : @ Composable ( MarkerCluster < P , T > ) -> Unit = { DefaultClusterMarker ( it . items . size ) } , itemContent : @ Composable ( T ) -> Unit = { ThemedMapMarker ( ) } )
+tilemap	dev.tilemap		fun	draggableMarker	fun < P : Any > MapScope < P > . draggableMarker ( id : String , position : P , contentDescription : String , onDragEnd : ( P ) -> Unit , anchor : Offset = Offset ( 0.5f , 1f ) , zIndex : Float = 0f , dragEnabled : Boolean = true , dragStart : MarkerDragStart = MarkerDragStart . LongPress , constrainPosition : ( ( P ) -> P ? ) ? = null , onDragStart : ( ( P ) -> Unit ) ? = null , onDrag : ( ( P ) -> Unit ) ? = null , onDragCancel : ( ( ) -> Unit ) ? = null , onClick : ( ( ) -> Unit ) ? = null , content : @ Composable ( ) -> Unit = { ThemedMapMarker ( ) } )
+tilemap	dev.tilemap		fun	drawOverlay	fun MapScope < * > . drawOverlay ( id : String , draw : DrawScope . ( ) -> Unit )
+tilemap	dev.tilemap		fun	intercept	fun < P : Any > TileSource < P > . intercept ( block : suspend ( tile : TileId , next : suspend ( TileId ) -> ByteArray ? ) -> ByteArray ? ) : TileSource < P >
+tilemap	dev.tilemap		fun	locationPicker	fun < P : Any > MapScope < P > . locationPicker ( confirmLabel : String = sceneStrings . confirm , target : Offset = Offset ( .5f , .5f ) , anchor : Offset = Offset ( .5f , .5f ) , enabled : Boolean = true , requireSettled : Boolean = true , isAllowed : ( P ) -> Boolean = { true } , onPositionIdle : ( ( P ? ) -> Unit ) ? = null , onCancel : ( ( ) -> Unit ) ? = null , cancelLabel : String = sceneStrings . cancel , reticle : @ Composable ( LocationPickerState < P > ) -> Unit = { MapReticle ( color = if ( it . isValid ) Color ( 0xFF124591 ) else Color . Gray ) } , controls : @ Composable BoxScope . ( LocationPickerState < P > ) -> Unit = { PickerButtons ( it , confirmLabel , onCancel , cancelLabel ) } , onConfirm : ( P ) -> Unit )
+tilemap	dev.tilemap		fun	marker	fun < P : Any > MapScope < P > . marker ( id : String , position : P , action : MapAction < P > , anchor : Offset = Offset ( 0.5f , 1f ) , zIndex : Float = 0f , content : @ Composable ( ) -> Unit = { ThemedMapMarker ( ) } )
+tilemap	dev.tilemap		fun	markers	fun < P : Any , T : Any > MapScope < P > . markers ( items : List < T > , key : ( T ) -> String , position : ( T ) -> P , action : MapItemAction < T > , anchor : Offset = Offset ( 0.5f , 1f ) , zIndex : ( T ) -> Float = { 0f } , content : @ Composable ( T ) -> Unit = { ThemedMapMarker ( ) } )
+tilemap	dev.tilemap		fun	onTileDecodeFailure	suspend fun onTileDecodeFailure ( bytes : ByteArray , discard : suspend ( ) -> Unit )
+tilemap	dev.tilemap		fun	polygon	fun < P : Any > MapScope < P > . polygon ( id : String , points : List < P > , action : MapAction < P > , holes : List < List < P > > = emptyList ( ) , appearance : ShapeStyle = defaultShapeStyle )
+tilemap	dev.tilemap		fun	polygon	fun < P : Any > MapScope < P > . polygon ( id : String , points : List < P > , holes : List < List < P > > = emptyList ( ) , fillColor : Color = style . lineColor . copy ( alpha = style . lineColor . alpha * 0.2f ) , strokeColor : Color = style . lineColor , strokeWidth : Dp = style . lineWidth , zIndex : Float = 0f , hitArea : ShapeHitArea = ShapeHitArea . FillAndStroke , hitTolerance : Dp = 0 . dp , contentDescription : String ? = null , onClick : ( ( P ) -> Unit ) ? = null )
+tilemap	dev.tilemap		fun	polygonWithPreview	fun < P : Any > MapScope < P > . polygonWithPreview ( id : String , points : List < P > , holes : List < List < P > > = emptyList ( ) , fillColor : Color = style . lineColor . copy ( alpha = style . lineColor . alpha * 0.2f ) , strokeColor : Color = style . lineColor , strokeWidth : Dp = style . lineWidth , zIndex : Float = 0f , preview : ( ) -> PolygonVertexPreview < P > ? )
+tilemap	dev.tilemap		fun	polyline	fun < P : Any > MapScope < P > . polyline ( id : String , points : List < P > , color : Color = style . lineColor , width : Dp = style . lineWidth , zIndex : Float = 0f , hitTolerance : Dp = 12 . dp , onClick : ( P ) -> Unit )
+tilemap	dev.tilemap		fun	polylineWithGap	fun < P : Any > MapScope < P > . polylineWithGap ( id : String , points : List < P > , hiddenSegments : IntRange , color : Color = style . lineColor , width : Dp = style . lineWidth , zIndex : Float = 0f )
+tilemap	dev.tilemap		fun	rememberMapActivation	@ Composable fun rememberMapActivation ( label : String = LocalMapStrings . current . activateMap ) : TileGestureMode . TapToActivate
+tilemap	dev.tilemap		fun	rememberMapFollowState	@ Composable fun rememberMapFollowState ( initiallyEnabled : Boolean = true ) : MapFollowState
+tilemap	dev.tilemap		fun	rememberMarkerClusters	@ Composable fun < P : Any , T : Any > rememberMarkerClusters ( state : TileMapState < P > , items : List < T > , key : ( T ) -> String , position : ( T ) -> P , interaction : ClusterInteraction < P , T > , options : ClusterOptions = ClusterOptions ( ) , contentDescription : ( T ) -> String = { key ( it ) } , onItemClick : ( ( T ) -> Unit ) ? = null , onClusterClick : ( ( MarkerCluster < P , T > ) -> Unit ) ? = null ) : MarkerClusters < P , T >
+tilemap	dev.tilemap		fun	rememberMarkerClusters	@ Composable fun < P : Any , T : Any > rememberMarkerClusters ( state : TileMapState < P > , items : List < T > , key : ( T ) -> String , position : ( T ) -> P , options : ClusterOptions = ClusterOptions ( ) , contentDescription : ( T ) -> String = { key ( it ) } , onItemClick : ( ( T ) -> Unit ) ? = null , onClusterClick : ( ( MarkerCluster < P , T > ) -> Unit ) ? = null ) : MarkerClusters < P , T >
+tilemap	dev.tilemap		fun	rememberTileMapState	@ Composable fun < P : Any > rememberTileMapState ( center : P , zoom : Double ) : TileMapState < P >
+tilemap	dev.tilemap		fun	rememberTileMapState	@ Composable fun < P : Any > rememberTileMapState ( center : P , zoom : Double , saveCamera : Boolean ) : TileMapState < P >
+tilemap	dev.tilemap		fun	rememberTileMapState	@ Composable fun < P : Any > rememberTileMapState ( tileSource : TileSource < P > ) : TileMapState < P >
+tilemap	dev.tilemap		fun	rememberTileMapState	@ Composable fun < P : Any > rememberTileMapState ( tileSource : TileSource < P > , saveCamera : Boolean ) : TileMapState < P >
+tilemap	dev.tilemap		fun	rememberTileMapState	@ Composable fun rememberTileMapState ( ) : TileMapState < GeoPoint >
+tilemap	dev.tilemap		fun	rememberTileMapState	@ Composable fun rememberTileMapState ( saveCamera : Boolean ) : TileMapState < GeoPoint >
+tilemap	dev.tilemap		fun	rememberTileMemoryCache	@ Composable fun rememberTileMemoryCache ( maxBytes : Int = 8 * 1024 * 1024 , ttl : Duration = 10 . minutes ) : TileMemoryCache
+tilemap	dev.tilemap		fun	rememberTileOverlayState	@ Composable fun rememberTileOverlayState ( ) : TileOverlayState
+tilemap	dev.tilemap		fun	rememberZoomVisibility	@ Composable fun rememberZoomVisibility ( state : TileMapState < * > , minZoom : Double = Double . NEGATIVE_INFINITY , maxZoom : Double = Double . POSITIVE_INFINITY ) : State < Boolean >
+tilemap	dev.tilemap		fun	routeBounds	fun < P : Any > MapSpace < P > . routeBounds ( points : List < P > ) : MapBounds < P > ?
+tilemap	dev.tilemap		fun	shareLoads	fun < P : Any > TileSource < P > . shareLoads ( scope : CoroutineScope ) : TileSource < P >
+tilemap	dev.tilemap		fun	tileOverlay	fun < P : Any > MapScope < P > . tileOverlay ( id : String , source : TileSource < P > , opacity : Float = 1f , visible : Boolean = true , zIndex : Float = 0f , state : TileOverlayState ? = null , placeholders : TilePlaceholders ? = null , onTileError : ( ( TileError ) -> Unit ) ? = null )
+tilemap	dev.tilemap		fun	tileSourceFromResult	fun < P : Any > tileSourceFromResult ( id : String , space : MapSpace < P > , revision : String = "1" , load : suspend ( TileId ) -> TileLoadResult ) : TileSource < P >
+tilemap	dev.tilemap		fun	useLineCanvas	fun MapScope < * > . useLineCanvas ( )
+tilemap	dev.tilemap		fun	useLineCanvas	fun MapScope < * > . useLineCanvas ( cache : LineCanvasCachePolicy )
+tilemap	dev.tilemap		fun	userLocation	fun MapScope < GeoPoint > . userLocation ( location : UserLocation ? , id : String = "tilemap/user-location" , style : UserLocationStyle = defaultLocationStyle , zIndex : Float = 1000f , anchor : Offset = Offset ( 0.5f , 0.5f ) , contentDescription : String ? = sceneStrings . myLocation , onClick : ( ( UserLocation ) -> Unit ) ? = null , content : ( @ Composable ( UserLocation ) -> Unit ) ? = null )
+tilemap	dev.tilemap		fun	visibleAtZoom	fun < P : Any > MapScope < P > . visibleAtZoom ( minZoom : Double = Double . NEGATIVE_INFINITY , maxZoom : Double = Double . POSITIVE_INFINITY , content : MapScope < P > . ( ) -> Unit )
+tilemap	dev.tilemap		fun	withImageLimits	fun < P : Any > TileSource < P > . withImageLimits ( maxBytes : Int = 4 * 1024 * 1024 , maxSide : Int = 4096 , maxPixels : Long = 4_194_304L ) : TileSource < P >
+tilemap	dev.tilemap		fun	xyzTileSource	fun xyzTileSource ( id : String , zoomRange : IntRange = 0 .. 18 , tileSize : Int = 256 , revision : String = "1" , load : suspend ( TileId ) -> ByteArray ? ) : TileSource < GeoPoint >
+tilemap	dev.tilemap		interface	MapScope	interface MapScope < P : Any >
+tilemap	dev.tilemap		interface	MapSpace	interface MapSpace < P : Any >
+tilemap	dev.tilemap		interface	TileCache	interface TileCache
+tilemap	dev.tilemap		interface	TileGestureMode	sealed interface TileGestureMode
+tilemap	dev.tilemap		interface	TileLoadOrder	sealed interface TileLoadOrder
+tilemap	dev.tilemap		interface	TileLoadResult	sealed interface TileLoadResult
+tilemap	dev.tilemap		object	TileMapDefaults	object TileMapDefaults
+tilemap	dev.tilemap		val	LocalMapStrings	val LocalMapStrings
+tilemap	dev.tilemap		val	LocalMarkerVirtualization	val LocalMarkerVirtualization
+tilemap	dev.tilemap	LocationPickerState	fun	confirm	fun confirm ( ) : Boolean
+tilemap	dev.tilemap	LocationPickerState	val	canConfirm	val canConfirm : Boolean
+tilemap	dev.tilemap	LocationPickerState	val	isSettled	val isSettled : Boolean
+tilemap	dev.tilemap	LocationPickerState	val	isValid	val isValid : Boolean
+tilemap	dev.tilemap	LocationPickerState	val	position	val position : P ?
+tilemap	dev.tilemap	MapFollowState	fun	pause	fun pause ( )
+tilemap	dev.tilemap	MapFollowState	fun	resume	fun resume ( )
+tilemap	dev.tilemap	MapFollowState	var	enabled	var enabled private set
+tilemap	dev.tilemap	MapScope	fun	marker	fun marker ( id : String , position : P , anchor : Offset = Offset ( 0.5f , 1f ) , zIndex : Float = 0f , contentDescription : String ? = null , onClick : ( ( ) -> Unit ) ? = null , content : @ Composable ( ) -> Unit = { ThemedMapMarker ( ) } )
+tilemap	dev.tilemap	MapScope	fun	markers	fun < T : Any > markers ( items : List < T > , key : ( T ) -> String , position : ( T ) -> P , anchor : Offset = Offset ( 0.5f , 1f ) , zIndex : ( T ) -> Float = { 0f } , contentDescription : ( T ) -> String ? = { null } , onClick : ( ( T ) -> Unit ) ? = null , content : @ Composable ( T ) -> Unit = { ThemedMapMarker ( ) } )
+tilemap	dev.tilemap	MapScope	fun	polyline	fun polyline ( id : String , points : List < P > , color : Color = style . lineColor , width : Dp = style . lineWidth , zIndex : Float = 0f )
+tilemap	dev.tilemap	MapScope	val	style	val style : TileMapStyle
+tilemap	dev.tilemap	MapSpace	fun	project	fun project ( point : P ) : UnitPoint
+tilemap	dev.tilemap	MapSpace	fun	unproject	fun unproject ( point : UnitPoint ) : P
+tilemap	dev.tilemap	MapSpace	val	grid	val grid : TileGrid
+tilemap	dev.tilemap	MapSpace	val	id	val id : String
+tilemap	dev.tilemap	MapStrings	fun	circle	open fun circle ( number : Int ) : String
+tilemap	dev.tilemap	MapStrings	fun	cluster	open fun cluster ( count : Int ) : String
+tilemap	dev.tilemap	MapStrings	fun	distance	open fun distance ( meters : Double ) : String
+tilemap	dev.tilemap	MapStrings	fun	marker	open fun marker ( number : Int ) : String
+tilemap	dev.tilemap	MapStrings	fun	polygon	open fun polygon ( number : Int ) : String
+tilemap	dev.tilemap	MapStrings	fun	tileError	open fun tileError ( error : TileError ) : String
+tilemap	dev.tilemap	MapStrings	val	activateMap	open val activateMap : String
+tilemap	dev.tilemap	MapStrings	val	cancel	open val cancel : String
+tilemap	dev.tilemap	MapStrings	val	confirm	open val confirm : String
+tilemap	dev.tilemap	MapStrings	val	myLocation	open val myLocation : String
+tilemap	dev.tilemap	MapStrings	val	recenter	open val recenter : String
+tilemap	dev.tilemap	MapStrings	val	resumeFollowing	open val resumeFollowing : String
+tilemap	dev.tilemap	MapStrings	val	retry	open val retry : String
+tilemap	dev.tilemap	MapStrings	val	zoomIn	open val zoomIn : String
+tilemap	dev.tilemap	MapStrings	val	zoomOut	open val zoomOut : String
+tilemap	dev.tilemap	MarkerDragStart	entry[000]	LongPress	LongPress ,
+tilemap	dev.tilemap	MarkerDragStart	entry[001]	AfterSlop	AfterSlop
+tilemap	dev.tilemap	PixelSpace	fun	project	override fun project ( point : PixelPoint ) : UnitPoint
+tilemap	dev.tilemap	PixelSpace	fun	unproject	override fun unproject ( point : UnitPoint )
+tilemap	dev.tilemap	PixelSpace	val	grid	override val grid
+tilemap	dev.tilemap	ShapeHitArea	entry[000]	FillAndStroke	FillAndStroke ,
+tilemap	dev.tilemap	ShapeHitArea	entry[001]	Stroke	Stroke
+tilemap	dev.tilemap	TileCache	fun	get	suspend fun get ( key : TileCacheKey ) : ByteArray ?
+tilemap	dev.tilemap	TileCache	fun	put	suspend fun put ( key : TileCacheKey , bytes : ByteArray )
+tilemap	dev.tilemap	TileCachePolicy	entry[000]	ReadWrite	ReadWrite ,
+tilemap	dev.tilemap	TileCachePolicy	entry[001]	CacheOnly	CacheOnly ,
+tilemap	dev.tilemap	TileCachePolicy	entry[002]	Refresh	Refresh ,
+tilemap	dev.tilemap	TileCachePolicy	entry[003]	Disabled	Disabled
+tilemap	dev.tilemap	TileErrorKind	entry[000]	TIMEOUT	TIMEOUT ,
+tilemap	dev.tilemap	TileErrorKind	entry[001]	NETWORK	NETWORK ,
+tilemap	dev.tilemap	TileErrorKind	entry[002]	HTTP_STATUS	HTTP_STATUS ,
+tilemap	dev.tilemap	TileErrorKind	entry[003]	RESPONSE_TOO_LARGE	RESPONSE_TOO_LARGE ,
+tilemap	dev.tilemap	TileErrorKind	entry[004]	INVALID_IMAGE	INVALID_IMAGE ,
+tilemap	dev.tilemap	TileErrorKind	entry[005]	PROVIDER	PROVIDER
+tilemap	dev.tilemap	TileGestureMode	class	TapToActivate	@ Stable class TapToActivate ( initiallyActive : Boolean = false , val label : String = "Activate map" ) : TileGestureMode
+tilemap	dev.tilemap	TileGestureMode	object	Standard	data object Standard : TileGestureMode
+tilemap	dev.tilemap	TileGestureMode	object	TwoFinger	data object TwoFinger : TileGestureMode
+tilemap	dev.tilemap	TileGestureMode.TapToActivate	var	active	var active
+tilemap	dev.tilemap	TileLoadOrder	class	From	data class From ( val xFraction : Float , val yFraction : Float ) : TileLoadOrder
+tilemap	dev.tilemap	TileLoadOrder	object	CenterFirst	data object CenterFirst : TileLoadOrder
+tilemap	dev.tilemap	TileLoadOrder	object	RowMajor	data object RowMajor : TileLoadOrder
+tilemap	dev.tilemap	TileLoadPhase	entry[000]	Preparing	Preparing ,
+tilemap	dev.tilemap	TileLoadPhase	entry[001]	Loading	Loading ,
+tilemap	dev.tilemap	TileLoadPhase	entry[002]	Partial	Partial ,
+tilemap	dev.tilemap	TileLoadPhase	entry[003]	Complete	Complete ,
+tilemap	dev.tilemap	TileLoadPhase	entry[004]	Incomplete	Incomplete
+tilemap	dev.tilemap	TileLoadResult	class	Failure	class Failure ( val kind : TileErrorKind , val httpStatus : Int ? = null , val retryable : Boolean = false ) : TileLoadResult
+tilemap	dev.tilemap	TileLoadResult	class	Image	class Image ( val bytes : ByteArray ) : TileLoadResult
+tilemap	dev.tilemap	TileLoadResult	object	Missing	object Missing : TileLoadResult
+tilemap	dev.tilemap	TileLoadState	val	hasImage	val hasImage : Boolean
+tilemap	dev.tilemap	TileLoadState	val	pending	val pending : Int
+tilemap	dev.tilemap	TileLoadState	val	phase	val phase : TileLoadPhase
+tilemap	dev.tilemap	TileLoadState	val	progress	val progress : Float
+tilemap	dev.tilemap	TileMapDefaults	val	behavior	@ get : Composable val behavior : TileMapBehavior
+tilemap	dev.tilemap	TileMapDefaults	val	gestureMode	@ get : Composable val gestureMode : TileGestureMode
+tilemap	dev.tilemap	TileMapDefaults	val	settings	@ get : Composable val settings : TileMapSettings
+tilemap	dev.tilemap	TileMapDefaults	val	style	@ get : Composable val style : TileMapStyle
+tilemap	dev.tilemap	TileMapState	fun	animateTo	suspend fun animateTo ( center : P , zoom : Double = this . zoom ) : Unit
+tilemap	dev.tilemap	TileMapState	fun	dismissTileError	fun dismissTileError ( )
+tilemap	dev.tilemap	TileMapState	fun	fitBounds	suspend fun fitBounds ( bounds : MapBounds < P > , padding : Dp = 0 . dp ) : Unit
+tilemap	dev.tilemap	TileMapState	fun	moveTo	suspend fun moveTo ( center : P , zoom : Double = this . zoom ) : Unit
+tilemap	dev.tilemap	TileMapState	fun	pointToScreen	fun pointToScreen ( point : P ) : Offset ?
+tilemap	dev.tilemap	TileMapState	fun	projectedCanvasBounds	fun projectedCanvasBounds ( margin : Dp = 0 . dp ) : MapBounds < UnitPoint > ?
+tilemap	dev.tilemap	TileMapState	fun	reloadTiles	fun reloadTiles ( )
+tilemap	dev.tilemap	TileMapState	fun	retryFailedTiles	fun retryFailedTiles ( predicate : ( TileError ) -> Boolean = { true } )
+tilemap	dev.tilemap	TileMapState	fun	screenToPoint	fun screenToPoint ( offset : Offset ) : P ?
+tilemap	dev.tilemap	TileMapState	fun	stop	suspend fun stop ( ) : Unit
+tilemap	dev.tilemap	TileMapState	fun	tryReloadTiles	fun tryReloadTiles ( ) : Boolean
+tilemap	dev.tilemap	TileMapState	fun	tryRetryFailedTiles	fun tryRetryFailedTiles ( predicate : ( TileError ) -> Boolean = { true } ) : Boolean
+tilemap	dev.tilemap	TileMapState	fun	zoomIn	suspend fun zoomIn ( ) : Unit
+tilemap	dev.tilemap	TileMapState	fun	zoomOut	suspend fun zoomOut ( ) : Unit
+tilemap	dev.tilemap	TileMapState	val	center	val center : P
+tilemap	dev.tilemap	TileMapState	val	currentSpace	val currentSpace : MapSpace < P > ?
+tilemap	dev.tilemap	TileMapState	val	isReady	val isReady : Boolean
+tilemap	dev.tilemap	TileMapState	val	loadState	val loadState : TileLoadState
+tilemap	dev.tilemap	TileMapState	val	viewport	val viewport : MapViewport < P > ?
+tilemap	dev.tilemap	TileMapState	val	visibleBounds	val visibleBounds : MapBounds < P > ?
+tilemap	dev.tilemap	TileMapState	val	zoom	val zoom : Double
+tilemap	dev.tilemap	TileMapState	var	isViewportSettled	var isViewportSettled private set
+tilemap	dev.tilemap	TileMapState	var	pendingShapeId	var pendingShapeId : String ? private set
+tilemap	dev.tilemap	TileMapState	var	pendingTap	var pendingTap : TileTap < P > ? private set
+tilemap	dev.tilemap	TileMapState	var	tileError	var tileError : TileError ? private set
+tilemap	dev.tilemap	TileMemoryCache	fun	clear	suspend fun clear ( )
+tilemap	dev.tilemap	TileMemoryCache	fun	get	override suspend fun get ( key : TileCacheKey ) : ByteArray ?
+tilemap	dev.tilemap	TileMemoryCache	fun	put	override suspend fun put ( key : TileCacheKey , bytes : ByteArray )
+tilemap	dev.tilemap	TileOverlayState	fun	dismissTileError	fun dismissTileError ( )
+tilemap	dev.tilemap	TileOverlayState	fun	reloadTiles	fun reloadTiles ( )
+tilemap	dev.tilemap	TileOverlayState	fun	retryFailedTiles	fun retryFailedTiles ( predicate : ( TileError ) -> Boolean = { true } )
+tilemap	dev.tilemap	TileOverlayState	fun	tryReloadTiles	fun tryReloadTiles ( ) : Boolean
+tilemap	dev.tilemap	TileOverlayState	fun	tryRetryFailedTiles	fun tryRetryFailedTiles ( predicate : ( TileError ) -> Boolean = { true } ) : Boolean
+tilemap	dev.tilemap	TileOverlayState	val	isAttached	val isAttached : Boolean
+tilemap	dev.tilemap	TileOverlayState	val	loadState	val loadState : TileLoadState
+tilemap	dev.tilemap	TileOverlayState	val	tileError	val tileError : TileError ?
+tilemap	dev.tilemap	TileTapMode	entry[000]	Confirmed	Confirmed ,
+tilemap	dev.tilemap	TileTapMode	entry[001]	ImmediateOnLines	ImmediateOnLines ,
+tilemap	dev.tilemap	TileTapMode	entry[002]	Immediate	Immediate
+tilemap	dev.tilemap	WebMercatorSpace	fun	project	override fun project ( point : GeoPoint ) : UnitPoint
+tilemap	dev.tilemap	WebMercatorSpace	fun	unproject	override fun unproject ( point : UnitPoint )
+tilemap	dev.tilemap	WebMercatorSpace	val	grid	override val grid : TileGrid
+tilemap	dev.tilemap	WebMercatorSpace	val	id	override val id
+tilemap	dev.tilemap	ZoomRange	fun	contains	operator fun contains ( zoom : Double ) : Boolean
+tilemap	dev.tilemap.internal.session		class	TileFailure	@ TileProviderInternal class TileFailure ( val kind : TileErrorKind , val status : Int ? = null , val retryable : Boolean = false ) : Exception ( )
+tilemap	dev.tilemap.internal.session		class	TileProviderInternal	@ RequiresOptIn ( message = "Reserved for TileMap provider modules" ) @ Retention ( AnnotationRetention . BINARY ) annotation class TileProviderInternal
+tilemap	dev.tilemap.spi		class	ExperimentalLineRendering	@ RequiresOptIn ( "This extension point for TileMap renderer modules may change." ) @ Retention ( AnnotationRetention . BINARY ) annotation class ExperimentalLineRendering
+tilemap	dev.tilemap.spi		class	LineStroke	@ ConsistentCopyVisibility data class LineStroke <non-public constructor>
+tilemap	dev.tilemap.spi		fun	projectedLines	@ ExperimentalLineRendering fun < P : Any , T : Any > MapScope < P > . projectedLines ( items : List < T > , index : LineHitIndex , renderGroup : LineRenderGroup ? , width : Dp , hitTolerance : Dp , key : ( T ) -> String , points : ( T ) -> List < UnitPoint > , color : ( T ) -> Color , zIndex : ( T ) -> Float , onClick : ( ( T , P ) -> Unit ) ? )
+tilemap	dev.tilemap.spi		fun	setProjectedLine	@ ExperimentalLineRendering fun Path . setProjectedLine ( points : List < UnitPoint > , grid : TileGrid , x : Double , y : Double , scale : Double , edge : Double )
+tilemap	dev.tilemap.spi		fun	useLineRenderer	@ ExperimentalLineRendering fun MapScope < * > . useLineRenderer ( factory : ( ) -> LineBatchRenderer )
+tilemap	dev.tilemap.spi		fun	visitLinePoints	@ ExperimentalLineRendering fun < P : Any > MapSpace < P > . visitLinePoints ( points : List < P > , visit : ( UnitPoint ) -> Unit )
+tilemap	dev.tilemap.spi		fun	withLineHitIndex	@ ExperimentalLineRendering fun < P : Any > MapScope < P > . withLineHitIndex ( index : LineHitIndex , content : MapScope < P > . ( ) -> Unit )
+tilemap	dev.tilemap.spi		fun	withLineHitIndex	@ ExperimentalLineRendering fun < P : Any > MapScope < P > . withLineHitIndex ( index : LineHitIndex , renderGroup : LineRenderGroup ? , content : MapScope < P > . ( ) -> Unit )
+tilemap	dev.tilemap.spi		interface	LineBatchRenderer	fun interface LineBatchRenderer
+tilemap	dev.tilemap.spi		interface	LineCandidates	fun interface LineCandidates
+tilemap	dev.tilemap.spi		interface	LineHitIndex	fun interface LineHitIndex
+tilemap	dev.tilemap.spi		interface	LineRenderGroup	interface LineRenderGroup
+tilemap	dev.tilemap.spi	LineBatchRenderer	fun	draw	fun DrawScope . draw ( lines : List < LineStroke > , grid : TileGrid , scale : Double , scrollX : Double , scrollY : Double )
+tilemap	dev.tilemap.spi	LineCandidates	fun	visit	fun visit ( line : Int , firstSegment : Int , endSegment : Int )
+tilemap	dev.tilemap.spi	LineHitIndex	fun	query	fun query ( window : MapBounds < UnitPoint > , candidates : LineCandidates ) : Boolean
+tilemap-editor	dev.tilemap.editor		alias	LineEditorState	typealias LineEditorState < P , A > = PathEditorState < P , A >
+tilemap-editor	dev.tilemap.editor		class	DraftVersion	class DraftVersion <non-public constructor>
+tilemap-editor	dev.tilemap.editor		class	EditCheck	class EditCheck < P : Any , A > <non-public constructor>
+tilemap-editor	dev.tilemap.editor		class	EditGeometry	class EditGeometry < P : Any , A > <non-public constructor>
+tilemap-editor	dev.tilemap.editor		class	EditResult	enum class EditResult
+tilemap-editor	dev.tilemap.editor		class	EditSave	class EditSave < P : Any , A > <non-public constructor>
+tilemap-editor	dev.tilemap.editor		class	EditorCheckpoint	class EditorCheckpoint < P : Any , A > ( val objectId : String , val spaceId : String , val baseRevision : Long , val baseline : EditGeometry < P , A > , val geometry : EditGeometry < P , A > = baseline , val selection : EditSelection ? = null , undo : Collection < VertexChange < P , A > > = emptyList ( ) , redo : Collection < VertexChange < P , A > > = emptyList ( ) , reservedIds : Collection < String > = geometry . paths . flatMap { path -> path . vertices . map { it . id } } , val nextId : Long = 0 , val readOnly : Boolean = false )
+tilemap-editor	dev.tilemap.editor		class	EditorHandleSettings	data class EditorHandleSettings ( val maxVertexHandles : Int = 64 , val showMidpoints : Boolean = true , val minEdgeLength : Dp = 96 . dp , val minHandleSpacing : Dp = 48 . dp )
+tilemap-editor	dev.tilemap.editor		class	EditorLineRendering	enum class EditorLineRendering
+tilemap-editor	dev.tilemap.editor		class	EditorPreviewMode	enum class EditorPreviewMode
+tilemap-editor	dev.tilemap.editor		class	EditorSession	class EditorSession < P : Any , A > ( val editor : GeometryEditor < P , A > , private val objectId : String , private val spaceId : String , private val scope : CoroutineScope , private val write : suspend ( snapshot : EditorCheckpoint < P , A > , commit : Boolean ) -> WriteResult )
+tilemap-editor	dev.tilemap.editor		class	EditorStrings	open class EditorStrings
+tilemap-editor	dev.tilemap.editor		class	GeometryEditor	class GeometryEditor < P : Any , A > <non-public constructor>
+tilemap-editor	dev.tilemap.editor		class	LineHandle	class LineHandle < P : Any , A > <non-public constructor>
+tilemap-editor	dev.tilemap.editor		class	LinePlacement	class LinePlacement < P : Any > <non-public constructor>
+tilemap-editor	dev.tilemap.editor		class	PathEditorState	class PathEditorState < P : Any , A > <non-public constructor>
+tilemap-editor	dev.tilemap.editor		class	PolygonFillPreview	enum class PolygonFillPreview
+tilemap-editor	dev.tilemap.editor		class	PolygonIssue	data class PolygonIssue ( val kind : Kind , val ring : Int , val vertex : Int ? = null , val otherRing : Int ? = null , val otherVertex : Int ? = null )
+tilemap-editor	dev.tilemap.editor		class	Vertex	data class Vertex < P : Any , A > ( val id : String , val point : P , val attributes : A )
+tilemap-editor	dev.tilemap.editor		class	VertexChange	class VertexChange < P : Any , A > ( val path : Int , val index : Int , val before : Vertex < P , A > ? , val after : Vertex < P , A > ? , val previousSelection : EditSelection ? )
+tilemap-editor	dev.tilemap.editor		class	VertexPath	class VertexPath < P : Any , A > <non-public constructor>
+tilemap-editor	dev.tilemap.editor		fun	EditorButton	@ Composable fun RowScope . EditorButton ( text : String , enabled : Boolean = true , primary : Boolean = false , accessibleName : String ? = null , chosen : Boolean ? = null , run : ( ) -> Unit )
+tilemap-editor	dev.tilemap.editor		fun	EditorToolbar	@ Composable fun < P : Any , A > EditorToolbar ( state : PathEditorState < P , A > , modifier : Modifier = Modifier , onCancel : ( ( ) -> Unit ) ? = null , onDone : ( ) -> Unit )
+tilemap-editor	dev.tilemap.editor		fun	LineEditorMap	@ Composable fun < P : Any > LineEditorMap ( source : TileSource < P > , initialPoints : List < P > = emptyList ( ) , modifier : Modifier = Modifier , sessionKey : Any = source . id , camera : TileMapState < P > ? = null , onCancel : ( ( ) -> Unit ) ? = null , layer : MapScope < P > . ( PathEditorState < P , Unit > ) -> Unit = { lineEditor ( it ) } , onDone : ( List < P > ) -> Unit )
+tilemap-editor	dev.tilemap.editor		fun	PolygonEditorMap	@ Composable fun < P : Any > PolygonEditorMap ( source : TileSource < P > , outer : List < P > = emptyList ( ) , holes : List < List < P > > = emptyList ( ) , modifier : Modifier = Modifier , sessionKey : Any = source . id , camera : TileMapState < P > ? = null , onCancel : ( ( ) -> Unit ) ? = null , layer : MapScope < P > . ( PathEditorState < P , Unit > ) -> Unit = { polygonEditor ( it ) } , onDone : ( outer : List < P > , holes : List < List < P > > ) -> Unit )
+tilemap-editor	dev.tilemap.editor		fun	Vertex	fun < P : Any > Vertex ( id : String , point : P ) : Vertex < P , Unit >
+tilemap-editor	dev.tilemap.editor		fun	insertBetween	fun < P : Any > GeometryEditor < P , Unit > . insertBetween ( leftId : String , rightId : String , point : P , expected : DraftVersion = version ) : EditResult
+tilemap-editor	dev.tilemap.editor		fun	lineEditor	fun < P : Any , A > MapScope < P > . lineEditor ( state : LineEditorState < P , A > , id : String = "line-editor" , color : Color = Color ( 0xFF164696 ) , width : Dp = 4 . dp , previewColor : Color = Color ( 0xFFC34115 ) , dragStart : MarkerDragStart = MarkerDragStart . AfterSlop , showMidpoints : Boolean = state . handleSettings . value . showMidpoints , maxVertexHandles : Int = state . handleSettings . value . maxVertexHandles , minEdgeLength : Dp = state . handleSettings . value . minEdgeLength , minHandleSpacing : Dp = state . handleSettings . value . minHandleSpacing , previewMode : EditorPreviewMode = EditorPreviewMode . Overlay , lineRendering : EditorLineRendering = EditorLineRendering . SharedCanvas , label : ( LineHandle < P , A > ) -> String = { if ( it . isMidpoint ) state . strings . value . insertAfter ( it . index + 1 ) else state . strings . value . vertex ( it . index + 1 ) } , handle : @ Composable ( LineHandle < P , A > , Boolean ) -> Unit = { info , active -> DefaultLineHandle ( info . index , info . isMidpoint , if ( active ) previewColor else color ) } , picker : MapScope < P > . ( LinePlacement < P > ) -> Unit = { action -> val strings = state . strings . value locationPicker ( enabled = action . enabled , isAllowed = action . isAllowed , confirmLabel = strings . confirmTarget , cancelLabel = strings . cancel , onCancel = action . cancel , onConfirm = action . confirm ) } )
+tilemap-editor	dev.tilemap.editor		fun	polygonEditor	fun < P : Any , A > MapScope < P > . polygonEditor ( state : PathEditorState < P , A > , id : String = "polygon-editor" , fillColor : Color = Color ( 0x401C6AE0 ) , strokeColor : Color = Color ( 0xFF486580 ) , activeColor : Color = Color ( 0xFF164696 ) , width : Dp = 3 . dp , previewColor : Color = Color ( 0xFF006F56 ) , errorColor : Color = Color ( 0xFFBC1835 ) , dragStart : MarkerDragStart = MarkerDragStart . AfterSlop , showMidpoints : Boolean = state . handleSettings . value . showMidpoints , maxVertexHandles : Int = state . handleSettings . value . maxVertexHandles , minEdgeLength : Dp = state . handleSettings . value . minEdgeLength , minHandleSpacing : Dp = state . handleSettings . value . minHandleSpacing , previewMode : EditorPreviewMode = EditorPreviewMode . Overlay , fillPreview : PolygonFillPreview = PolygonFillPreview . Accepted , previewFillColor : Color = fillColor , lineRendering : EditorLineRendering = EditorLineRendering . SharedCanvas , label : ( LineHandle < P , A > ) -> String = { if ( it . isMidpoint ) state . strings . value . insertAfter ( it . index + 1 ) else state . strings . value . vertex ( it . index + 1 ) } , handle : @ Composable ( LineHandle < P , A > , Boolean ) -> Unit = { info , active -> DefaultLineHandle ( info . index , info . isMidpoint , if ( active ) previewColor else activeColor ) } , picker : MapScope < P > . ( LinePlacement < P > ) -> Unit = { action -> val strings = state . strings . value locationPicker ( enabled = action . enabled , isAllowed = action . isAllowed , confirmLabel = strings . confirmTarget , cancelLabel = strings . cancel , onCancel = action . cancel , onConfirm = action . confirm ) } )
+tilemap-editor	dev.tilemap.editor		fun	rememberGeometryEditor	@ Composable fun < P : Any , A > rememberGeometryEditor ( key : Any , baseRevision : Long = 0 , historyLimit : Int = 64 , deferValidation : Boolean = false , validate : ( EditGeometry < P , A > ) -> String ? = { null } , polygonSpace : MapSpace < P > ? = null , initial : ( ) -> EditGeometry < P , A > ) : GeometryEditor < P , A >
+tilemap-editor	dev.tilemap.editor		fun	rememberLineEditing	@ Composable fun < P : Any , A > rememberLineEditing ( editor : GeometryEditor < P , A > , camera : TileMapState < P > , createVertex : ( Vertex < P , A > , Vertex < P , A > , P ) -> Vertex < P , A > , onResult : ( EditResult ) -> Unit = {  } ) : LineEditorState < P , A >
+tilemap-editor	dev.tilemap.editor		fun	rememberLineEditing	@ Composable fun < P : Any > rememberLineEditing ( editor : GeometryEditor < P , Unit > , camera : TileMapState < P > , onResult : ( EditResult ) -> Unit = {  } ) : LineEditorState < P , Unit >
+tilemap-editor	dev.tilemap.editor		fun	rememberLineEditor	@ Composable fun < P : Any > rememberLineEditor ( key : Any , initialPoints : List < P > , baseRevision : Long = 0 , historyLimit : Int = 64 , deferValidation : Boolean = false , validate : ( EditGeometry < P , Unit > ) -> String ? = { null } ) : GeometryEditor < P , Unit >
+tilemap-editor	dev.tilemap.editor		fun	rememberLineEditor	@ Composable fun < P : Any > rememberLineEditor ( key : Any , initialPoints : List < P > , space : MapSpace < P > , baseRevision : Long = 0 , historyLimit : Int = 64 , deferValidation : Boolean = false , validate : ( EditGeometry < P , Unit > ) -> String ? = { null } ) : GeometryEditor < P , Unit >
+tilemap-editor	dev.tilemap.editor		fun	rememberLineEditorState	@ Composable fun < P : Any > rememberLineEditorState ( key : Any , source : TileSource < P > , camera : TileMapState < P > , initialPoints : List < P > , baseRevision : Long = 0 , historyLimit : Int = 64 , validate : ( EditGeometry < P , Unit > ) -> String ? = { null } , onResult : ( EditResult ) -> Unit = {  } ) : PathEditorState < P , Unit >
+tilemap-editor	dev.tilemap.editor		fun	rememberPolygonEditing	@ Composable fun < P : Any , A > rememberPolygonEditing ( editor : GeometryEditor < P , A > , camera : TileMapState < P > , createVertex : ( Vertex < P , A > , Vertex < P , A > , P ) -> Vertex < P , A > , onResult : ( EditResult ) -> Unit = {  } ) : PathEditorState < P , A >
+tilemap-editor	dev.tilemap.editor		fun	rememberPolygonEditing	@ Composable fun < P : Any > rememberPolygonEditing ( editor : GeometryEditor < P , Unit > , camera : TileMapState < P > , onResult : ( EditResult ) -> Unit = {  } ) : PathEditorState < P , Unit >
+tilemap-editor	dev.tilemap.editor		fun	rememberPolygonEditor	@ Composable fun < P : Any > rememberPolygonEditor ( key : Any , outer : List < P > , holes : List < List < P > > = emptyList ( ) , baseRevision : Long = 0 , historyLimit : Int = 64 , deferValidation : Boolean = false , space : MapSpace < P > ? = null , validate : ( EditGeometry < P , Unit > ) -> String ? = { null } ) : GeometryEditor < P , Unit >
+tilemap-editor	dev.tilemap.editor		fun	rememberPolygonEditorState	@ Composable fun < P : Any > rememberPolygonEditorState ( key : Any , source : TileSource < P > , camera : TileMapState < P > , outer : List < P > , holes : List < List < P > > = emptyList ( ) , baseRevision : Long = 0 , historyLimit : Int = 64 , validate : ( EditGeometry < P , Unit > ) -> String ? = { null } , onResult : ( EditResult ) -> Unit = {  } ) : PathEditorState < P , Unit >
+tilemap-editor	dev.tilemap.editor		fun	validatePolygon	fun < P : Any > validatePolygon ( space : MapSpace < P > , outer : List < P > , holes : List < List < P > > = emptyList ( ) ) : PolygonIssue ?
+tilemap-editor	dev.tilemap.editor		interface	EditSelection	sealed interface EditSelection
+tilemap-editor	dev.tilemap.editor		interface	WriteResult	sealed interface WriteResult
+tilemap-editor	dev.tilemap.editor		val	LocalEditorHandleSettings	val LocalEditorHandleSettings
+tilemap-editor	dev.tilemap.editor		val	LocalEditorStrings	val LocalEditorStrings
+tilemap-editor	dev.tilemap.editor	EditGeometry	object	Companion	companion object
+tilemap-editor	dev.tilemap.editor	EditGeometry	val	holes	val holes : List < VertexPath < P , A > >
+tilemap-editor	dev.tilemap.editor	EditGeometry	val	main	val main
+tilemap-editor	dev.tilemap.editor	EditGeometry	val	paths	val paths : List < VertexPath < P , A > >
+tilemap-editor	dev.tilemap.editor	EditGeometry.Companion	fun	line	fun < P : Any , A > line ( path : VertexPath < P , A > ) : EditGeometry < P , A >
+tilemap-editor	dev.tilemap.editor	EditGeometry.Companion	fun	line	fun < P : Any > line ( points : List < P > ) : EditGeometry < P , Unit >
+tilemap-editor	dev.tilemap.editor	EditGeometry.Companion	fun	polygon	fun < P : Any , A > polygon ( outer : VertexPath < P , A > , holes : List < VertexPath < P , A > > = emptyList ( ) ) : EditGeometry < P , A >
+tilemap-editor	dev.tilemap.editor	EditGeometry.Companion	fun	polygon	fun < P : Any > polygon ( outer : List < P > , holes : List < List < P > > = emptyList ( ) ) : EditGeometry < P , Unit >
+tilemap-editor	dev.tilemap.editor	EditResult	entry[000]	Applied	Applied ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[001]	Checking	Checking ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[002]	UnknownTarget	UnknownTarget ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[003]	DuplicateId	DuplicateId ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[004]	TooFewVertices	TooFewVertices ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[005]	DuplicatePoint	DuplicatePoint ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[006]	Rejected	Rejected ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[007]	Busy	Busy ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[008]	Conflict	Conflict ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[009]	Stale	Stale ,
+tilemap-editor	dev.tilemap.editor	EditResult	entry[010]	NoChange	NoChange
+tilemap-editor	dev.tilemap.editor	EditSelection	class	Edge	data class Edge ( val leftId : String , val rightId : String ) : EditSelection
+tilemap-editor	dev.tilemap.editor	EditSelection	class	Path	data class Path ( val id : String ) : EditSelection
+tilemap-editor	dev.tilemap.editor	EditSelection	class	Vertex	data class Vertex ( val id : String ) : EditSelection
+tilemap-editor	dev.tilemap.editor	EditorCheckpoint	fun	committed	fun committed ( newRevision : Long ) : EditorCheckpoint < P , A >
+tilemap-editor	dev.tilemap.editor	EditorCheckpoint	fun	restore	fun restore ( expectedId : String , space : MapSpace < P > , currentRevision : Long , historyLimit : Int = 64 , deferValidation : Boolean = false , validate : ( EditGeometry < P , A > ) -> String ? = { null } ) : GeometryEditor < P , A >
+tilemap-editor	dev.tilemap.editor	EditorCheckpoint	val	redo	val redo : List < VertexChange < P , A > >
+tilemap-editor	dev.tilemap.editor	EditorCheckpoint	val	reservedIds	val reservedIds : List < String >
+tilemap-editor	dev.tilemap.editor	EditorCheckpoint	val	undo	val undo : List < VertexChange < P , A > >
+tilemap-editor	dev.tilemap.editor	EditorLineRendering	entry[000]	SharedCanvas	SharedCanvas ,
+tilemap-editor	dev.tilemap.editor	EditorLineRendering	entry[001]	MapDefault	MapDefault
+tilemap-editor	dev.tilemap.editor	EditorPreviewMode	entry[000]	Overlay	Overlay ,
+tilemap-editor	dev.tilemap.editor	EditorPreviewMode	entry[001]	Polyline	Polyline
+tilemap-editor	dev.tilemap.editor	EditorSession	fun	back	fun back ( editing : PathEditorState < P , A > ) : Boolean
+tilemap-editor	dev.tilemap.editor	EditorSession	fun	discardAndClose	fun discardAndClose ( ) : Boolean
+tilemap-editor	dev.tilemap.editor	EditorSession	fun	keepEditing	fun keepEditing ( )
+tilemap-editor	dev.tilemap.editor	EditorSession	fun	retryBackup	fun retryBackup ( )
+tilemap-editor	dev.tilemap.editor	EditorSession	fun	save	fun save ( ) : Boolean
+tilemap-editor	dev.tilemap.editor	EditorSession	fun	stopWatching	fun stopWatching ( )
+tilemap-editor	dev.tilemap.editor	EditorSession	fun	watchDraft	fun watchDraft ( ) : Job
+tilemap-editor	dev.tilemap.editor	EditorSession	val	backupPending	val backupPending
+tilemap-editor	dev.tilemap.editor	EditorSession	val	saveError	val saveError
+tilemap-editor	dev.tilemap.editor	EditorSession	var	backupError	var backupError private set
+tilemap-editor	dev.tilemap.editor	EditorSession	var	confirmingExit	var confirmingExit private set
+tilemap-editor	dev.tilemap.editor	EditorStrings	fun	drawing	open fun drawing ( count : Int , minimum : Int ) : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	fun	editing	open fun editing ( count : Int ) : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	fun	hole	open fun hole ( number : Int ) : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	fun	insertAfter	open fun insertAfter ( number : Int ) : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	fun	keepPoints	open fun keepPoints ( minimum : Int ) : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	fun	polygonIssue	open fun polygonIssue ( kind : PolygonIssue . Kind ) : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	fun	vertex	open fun vertex ( number : Int ) : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	adjacentPoints	open val adjacentPoints : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	cancel	open val cancel : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	cancelTarget	open val cancelTarget : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	confirmTarget	open val confirmTarget : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	delete	open val delete : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	differentPoint	open val differentPoint : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	done	open val done : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	insert	open val insert : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	lineTooShort	open val lineTooShort : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	next	open val next : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	outline	open val outline : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	outsideMap	open val outsideMap : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	picking	open val picking : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	previous	open val previous : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	redo	open val redo : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	rejected	open val rejected : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	repeatedPoint	open val repeatedPoint : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	review	open val review : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	selected	open val selected : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	splitRoute	open val splitRoute : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	target	open val target : String
+tilemap-editor	dev.tilemap.editor	EditorStrings	val	undo	open val undo : String
+tilemap-editor	dev.tilemap.editor	GeometryEditor	constructor	<init>	constructor ( initial : EditGeometry < P , A > , baseRevision : Long = 0 , historyLimit : Int = 64 , deferValidation : Boolean = false , polygonSpace : MapSpace < P > ? = null , validate : ( EditGeometry < P , A > ) -> String ? = { null } )
+tilemap-editor	dev.tilemap.editor	GeometryEditor	constructor	<init>	constructor ( initial : EditGeometry < P , A > , lineSpace : MapSpace < P > , baseRevision : Long = 0 , historyLimit : Int = 64 , deferValidation : Boolean = false , validate : ( EditGeometry < P , A > ) -> String ? = { null } )
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	beginSave	fun beginSave ( ) : EditSave < P , A > ?
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	cancelCheck	fun cancelCheck ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	checkpoint	fun checkpoint ( objectId : String , spaceId : String ) : EditorCheckpoint < P , A >
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	discard	fun discard ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	insertBetween	fun insertBetween ( leftId : String , rightId : String , vertex : Vertex < P , A > , expected : DraftVersion = version ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	move	fun move ( id : String , point : P , expected : DraftVersion = version ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	newVertexId	fun newVertexId ( ) : String
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	redo	fun redo ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	remove	fun remove ( id : String , expected : DraftVersion = version ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	removeSelected	fun removeSelected ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	resolve	fun resolve ( check : EditCheck < P , A > , error : String ? = null ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	saveConflict	fun saveConflict ( save : EditSave < P , A > , actualRevision : Long ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	saveFailed	fun saveFailed ( save : EditSave < P , A > , error : String ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	saved	fun saved ( save : EditSave < P , A > , newRevision : Long ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	select	fun select ( target : EditSelection ? ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	setReadOnly	fun setReadOnly ( value : Boolean ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	sourceChanged	fun sourceChanged ( revision : Long ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	fun	undo	fun undo ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	GeometryEditor	val	canEdit	val canEdit
+tilemap-editor	dev.tilemap.editor	GeometryEditor	val	canRedo	val canRedo
+tilemap-editor	dev.tilemap.editor	GeometryEditor	val	canRemove	val canRemove
+tilemap-editor	dev.tilemap.editor	GeometryEditor	val	canSave	val canSave
+tilemap-editor	dev.tilemap.editor	GeometryEditor	val	canUndo	val canUndo
+tilemap-editor	dev.tilemap.editor	GeometryEditor	val	redoCount	val redoCount
+tilemap-editor	dev.tilemap.editor	GeometryEditor	val	undoCount	val undoCount
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	baseRevision	var baseRevision private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	conflictingRevision	var conflictingRevision private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	errorMessage	var errorMessage private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	geometry	var geometry private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	isDirty	var isDirty private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	isReadOnly	var isReadOnly private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	pendingCheck	var pendingCheck private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	pendingSave	var pendingSave private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	polygonIssue	var polygonIssue private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	selection	var selection private set
+tilemap-editor	dev.tilemap.editor	GeometryEditor	var	version	var version private set
+tilemap-editor	dev.tilemap.editor	LineHandle	val	isMidpoint	val isMidpoint
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	cancel	fun cancel ( ) : Boolean
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	discard	fun discard ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	insertNextToSelected	fun insertNextToSelected ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	pickSelected	fun pickSelected ( ) : Boolean
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	redo	fun redo ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	removeSelected	fun removeSelected ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	selectAdjacent	fun selectAdjacent ( forward : Boolean ) : EditResult
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	selectPath	fun selectPath ( id : String ) : EditResult
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	shiftTarget	suspend fun shiftTarget ( delta : androidx . compose . ui . geometry . Offset ) : Boolean
+tilemap-editor	dev.tilemap.editor	PathEditorState	fun	undo	fun undo ( ) : EditResult
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	canAct	val canAct
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	canRedo	val canRedo
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	canRemove	val canRemove
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	canSave	val canSave
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	canUndo	val canUndo
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	inProgress	val inProgress
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	isDragging	val isDragging
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	isPicking	val isPicking
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	path	val path
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	pathIndex	val pathIndex
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	previewIssue	val previewIssue
+tilemap-editor	dev.tilemap.editor	PathEditorState	val	selectedId	val selectedId
+tilemap-editor	dev.tilemap.editor	PolygonFillPreview	entry[000]	Accepted	Accepted ,
+tilemap-editor	dev.tilemap.editor	PolygonFillPreview	entry[001]	Dynamic	Dynamic
+tilemap-editor	dev.tilemap.editor	PolygonIssue	class	Kind	enum class Kind ( val message : String )
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[000]	TooShort	TooShort  ( "A ring needs at least three vertices" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[001]	OutOfBounds	OutOfBounds  ( "Point outside the map" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[002]	Antimeridian	Antimeridian  ( "Split rings crossing the antimeridian before editing" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[003]	Duplicate	Duplicate  ( "Two vertices coincide in the map projection" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[004]	Degenerate	Degenerate  ( "Ring has no area" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[005]	Backtrack	Backtrack  ( "Adjacent edges overlap" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[006]	SelfContact	SelfContact  ( "Ring touches or crosses itself" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[007]	RingContact	RingContact  ( "Two ring boundaries touch or cross" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[008]	Outside	Outside  ( "A hole lies outside the outer ring" ) ,
+tilemap-editor	dev.tilemap.editor	PolygonIssue.Kind	entry[009]	Nested	Nested  ( "One hole contains another" )
+tilemap-editor	dev.tilemap.editor	VertexChange	val	selection	val selection
+tilemap-editor	dev.tilemap.editor	VertexPath	constructor	<init>	constructor ( id : String , vertices : List < Vertex < P , A > > )
+tilemap-editor	dev.tilemap.editor	VertexPath	val	points	val points : List < P >
+tilemap-editor	dev.tilemap.editor	VertexPath	val	vertices	val vertices : List < Vertex < P , A > >
+tilemap-editor	dev.tilemap.editor	WriteResult	class	Conflict	data class Conflict ( val actualRevision : Long ) : WriteResult
+tilemap-editor	dev.tilemap.editor	WriteResult	class	Failed	data class Failed ( val message : String ) : WriteResult
+tilemap-editor	dev.tilemap.editor	WriteResult	class	Stored	data class Stored ( val revision : Long ) : WriteResult
+tilemap-ktor	dev.tilemap		class	TileDiskCache	data class TileDiskCache ( val directory : String , val namespace : String , val maxBytes : Long = 64L * 1024 * 1024 )
+tilemap-ktor	dev.tilemap		class	TileHttpOptions	data class TileHttpOptions ( val timeoutMillis : Long = 8_000 , val maxResponseBytes : Int = 4 * 1024 * 1024 , val maxConcurrentRequests : Int = 4 , val maxRetries : Int = 1 )
+tilemap-ktor	dev.tilemap		fun	OsmAttribution	@ Composable fun OsmAttribution ( modifier : Modifier = Modifier , text : String = "© OpenStreetMap contributors" , onClick : ( ( ) -> Unit ) ? = null )
+tilemap-ktor	dev.tilemap		fun	OsmMap	@ Composable fun OsmMap ( modifier : Modifier = Modifier , center : GeoPoint ? = null , zoom : Double ? = null , state : TileMapState < GeoPoint > ? = null , tileSource : TileSource < GeoPoint > ? = null , contentPadding : PaddingValues = TileMapDefaults . settings . contentPadding , style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , loading : TileLoading = TileMapDefaults . settings . loading , placeholders : TilePlaceholders ? = TileMapDefaults . settings . placeholders , gestureMode : TileGestureMode = TileMapDefaults . gestureMode , onMapClick : ( ( GeoPoint ) -> Unit ) ? = null , onMapLongClick : ( ( GeoPoint ) -> Unit ) ? = null , onGestureStart : ( ( ) -> Unit ) ? = null , onViewportIdle : ( ( MapViewport < GeoPoint > ) -> Unit ) ? = null , onTileError : ( ( TileError ) -> Unit ) ? = null , url : String = OSM_TEMPLATE , userAgent : String ? = null , diskCache : TileDiskCache ? = null , zoomRange : IntRange = OSM_LEVELS , tileSize : Int = 256 , revision : String = "1" , http : TileHttpOptions = TileHttpOptions ( maxConcurrentRequests = loading . parallelism ) , attribution : @ Composable BoxScope . ( ) -> Unit = { OsmAttribution ( Modifier . align ( Alignment . BottomEnd ) . safeDrawingPadding ( ) ) } , content : MapScope < GeoPoint > . ( ) -> Unit = {  } )
+tilemap-ktor	dev.tilemap		fun	TileMap	@ Composable fun TileMap ( url : String , loading : TileLoading , modifier : Modifier = Modifier , state : TileMapState < GeoPoint > ? = null , contentPadding : PaddingValues = TileMapDefaults . settings . contentPadding , style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , onMapClick : ( ( GeoPoint ) -> Unit ) ? = null , onViewportIdle : ( ( MapViewport < GeoPoint > ) -> Unit ) ? = null , onTileError : ( ( TileError ) -> Unit ) ? = null , content : MapScope < GeoPoint > . ( ) -> Unit = {  } )
+tilemap-ktor	dev.tilemap		fun	TileMap	@ Composable fun TileMap ( url : String , modifier : Modifier = Modifier , state : TileMapState < GeoPoint > ? = null , contentPadding : PaddingValues = TileMapDefaults . settings . contentPadding , style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , onMapClick : ( ( GeoPoint ) -> Unit ) ? = null , onViewportIdle : ( ( MapViewport < GeoPoint > ) -> Unit ) ? = null , onTileError : ( ( TileError ) -> Unit ) ? = null , content : MapScope < GeoPoint > . ( ) -> Unit = {  } )
+tilemap-ktor	dev.tilemap		fun	TileMap	@ Composable fun TileMap ( url : String , modifier : Modifier = Modifier , state : TileMapState < GeoPoint > ? = null , contentPadding : PaddingValues = TileMapDefaults . settings . contentPadding , style : TileMapStyle = TileMapDefaults . style , behavior : TileMapBehavior = TileMapDefaults . behavior , onMapClick : ( ( GeoPoint ) -> Unit ) ? = null , onViewportIdle : ( ( MapViewport < GeoPoint > ) -> Unit ) ? = null , onTileError : ( ( TileError ) -> Unit ) ? = null , loading : TileLoading = TileMapDefaults . settings . loading , diskCache : TileDiskCache ? = null , placeholders : TilePlaceholders ? = TileMapDefaults . settings . placeholders , gestureMode : TileGestureMode = TileMapDefaults . gestureMode , onMapLongClick : ( ( GeoPoint ) -> Unit ) ? = null , onGestureStart : ( ( ) -> Unit ) ? = null , content : MapScope < GeoPoint > . ( ) -> Unit = {  } )
+tilemap-ktor	dev.tilemap		fun	isValidTileUrlTemplate	fun isValidTileUrlTemplate ( template : String ) : Boolean
+tilemap-ktor	dev.tilemap		fun	rememberOsmTileSource	@ Composable fun rememberOsmTileSource ( template : String = OSM_TEMPLATE , userAgent : String ? = null , diskCache : TileDiskCache ? = null , zoomRange : IntRange = OSM_LEVELS , tileSize : Int = 256 , revision : String = "1" , http : TileHttpOptions = TileHttpOptions ( ) ) : TileSource < GeoPoint >
+tilemap-ktor	dev.tilemap		fun	rememberUrlTileSource	@ Composable fun rememberUrlTileSource ( template : String , diskCache : TileDiskCache , zoomRange : IntRange = 0 .. 18 , tileSize : Int = 256 , revision : String = "1" , http : TileHttpOptions = TileHttpOptions ( ) , userAgent : String ? = null ) : TileSource < GeoPoint >
+tilemap-ktor	dev.tilemap		fun	rememberUrlTileSource	@ OptIn ( kotlin . uuid . ExperimentalUuidApi :: class ) @ Composable fun rememberUrlTileSource ( template : String , zoomRange : IntRange = 0 .. 18 , tileSize : Int = 256 , revision : String = "1" , http : TileHttpOptions = TileHttpOptions ( ) , headers : suspend ( TileId ) -> Map < String , String > = { emptyMap ( ) } ) : TileSource < GeoPoint >
+tilemap-ktor	dev.tilemap	TileDiskCache	fun	clear	suspend fun clear ( revision : String = "1" )
+tilemap-location	dev.tilemap.location		class	AndroidLocationOptions	@ Immutable data class AndroidLocationOptions ( val intervalMillis : Long = 2_000 , val minDistanceMeters : Float = 0f , val maxAgeMillis : Long = 30_000 , val useLastKnown : Boolean = true , val minBearingSpeedMetersPerSecond : Float = 1f , val maxBearingErrorDegrees : Float = 45f , val provider : AndroidLocationProvider = AndroidLocationProvider . Automatic )
+tilemap-location	dev.tilemap.location		class	AndroidLocationProvider	enum class AndroidLocationProvider
+tilemap-location	dev.tilemap.location		class	AndroidLocationState	@ Immutable class AndroidLocationState <non-public constructor>
+tilemap-location	dev.tilemap.location		class	LocationAccess	enum class LocationAccess
+tilemap-location	dev.tilemap.location		class	LocationStatus	enum class LocationStatus
+tilemap-location	dev.tilemap.location		fun	rememberAndroidLocation	@ Composable fun rememberAndroidLocation ( enabled : Boolean = true , options : AndroidLocationOptions = AndroidLocationOptions ( ) ) : AndroidLocationState
+tilemap-location	dev.tilemap.location	AndroidLocationProvider	entry[000]	Automatic	Automatic ,
+tilemap-location	dev.tilemap.location	AndroidLocationProvider	entry[001]	Gps	Gps ,
+tilemap-location	dev.tilemap.location	AndroidLocationProvider	entry[002]	Network	Network ,
+tilemap-location	dev.tilemap.location	AndroidLocationProvider	entry[003]	Fused	Fused
+tilemap-location	dev.tilemap.location	LocationAccess	entry[000]	None	None ,
+tilemap-location	dev.tilemap.location	LocationAccess	entry[001]	Approximate	Approximate ,
+tilemap-location	dev.tilemap.location	LocationAccess	entry[002]	Precise	Precise
+tilemap-location	dev.tilemap.location	LocationStatus	entry[000]	Inactive	Inactive ,
+tilemap-location	dev.tilemap.location	LocationStatus	entry[001]	PermissionRequired	PermissionRequired ,
+tilemap-location	dev.tilemap.location	LocationStatus	entry[002]	Disabled	Disabled ,
+tilemap-location	dev.tilemap.location	LocationStatus	entry[003]	Waiting	Waiting ,
+tilemap-location	dev.tilemap.location	LocationStatus	entry[004]	Available	Available ,
+tilemap-location	dev.tilemap.location	LocationStatus	entry[005]	Stale	Stale ,
+tilemap-location	dev.tilemap.location	LocationStatus	entry[006]	Unavailable	Unavailable
+tilemap-mbtiles	dev.tilemap		class	MbTilesArchive	class MbTilesArchive <non-public constructor>
+tilemap-mbtiles	dev.tilemap		class	MbTilesError	enum class MbTilesError
+tilemap-mbtiles	dev.tilemap		class	MbTilesException	class MbTilesException <non-public constructor> : TileLoadException ( TileLoadResult . Failure ( if ( reason == MbTilesError . TileTooLarge ) TileErrorKind . RESPONSE_TOO_LARGE else TileErrorKind . PROVIDER , retryable = reason == MbTilesError . ReadFailed ) )
+tilemap-mbtiles	dev.tilemap		class	MbTilesFormat	enum class MbTilesFormat
+tilemap-mbtiles	dev.tilemap		class	MbTilesInfo	class MbTilesInfo <non-public constructor>
+tilemap-mbtiles	dev.tilemap		class	MbTilesOptions	data class MbTilesOptions ( val rows : MbTilesRows = MbTilesRows . Tms , val zoomRange : IntRange ? = null , val tileSize : Int ? = null , val id : String ? = null , val revision : String = "1" , val maxTileBytes : Int = 1024 * 1024 )
+tilemap-mbtiles	dev.tilemap		class	MbTilesRows	enum class MbTilesRows
+tilemap-mbtiles	dev.tilemap		class	MbTilesSearch	@ Immutable data class MbTilesSearch ( val maxAdditionalTiles : Int ? = 256 , val maxAdditionalBytes : Long ? = 8L * 1024 * 1024 )
+tilemap-mbtiles	dev.tilemap		fun	rememberMbTiles	@ Composable fun rememberMbTiles ( file : File , options : MbTilesOptions = MbTilesOptions ( ) ) : MbTilesState
+tilemap-mbtiles	dev.tilemap		fun	rememberMbTiles	@ Composable fun rememberMbTiles ( file : File , search : MbTilesSearch , options : MbTilesOptions = MbTilesOptions ( ) ) : MbTilesState
+tilemap-mbtiles	dev.tilemap		fun	withMbTiles	suspend fun < R > withMbTiles ( file : File , options : MbTilesOptions = MbTilesOptions ( ) , block : suspend ( MbTilesArchive ) -> R ) : R
+tilemap-mbtiles	dev.tilemap		fun	withMbTiles	suspend fun < R > withMbTiles ( file : File , search : MbTilesSearch , options : MbTilesOptions = MbTilesOptions ( ) , block : suspend ( MbTilesArchive ) -> R ) : R
+tilemap-mbtiles	dev.tilemap		interface	MbTilesState	sealed interface MbTilesState
+tilemap-mbtiles	dev.tilemap	MbTilesError	entry[000]	FileUnavailable	FileUnavailable ,
+tilemap-mbtiles	dev.tilemap	MbTilesError	entry[001]	InvalidArchive	InvalidArchive ,
+tilemap-mbtiles	dev.tilemap	MbTilesError	entry[002]	Empty	Empty ,
+tilemap-mbtiles	dev.tilemap	MbTilesError	entry[003]	UnsupportedFormat	UnsupportedFormat ,
+tilemap-mbtiles	dev.tilemap	MbTilesError	entry[004]	InvalidGrid	InvalidGrid ,
+tilemap-mbtiles	dev.tilemap	MbTilesError	entry[005]	TileTooLarge	TileTooLarge ,
+tilemap-mbtiles	dev.tilemap	MbTilesError	entry[006]	ReadFailed	ReadFailed ,
+tilemap-mbtiles	dev.tilemap	MbTilesError	entry[007]	Closed	Closed
+tilemap-mbtiles	dev.tilemap	MbTilesException	val	message	override val message : String
+tilemap-mbtiles	dev.tilemap	MbTilesFormat	entry[000]	Png	Png ,
+tilemap-mbtiles	dev.tilemap	MbTilesFormat	entry[001]	Jpeg	Jpeg ,
+tilemap-mbtiles	dev.tilemap	MbTilesFormat	entry[002]	WebP	WebP
+tilemap-mbtiles	dev.tilemap	MbTilesRows	entry[000]	Tms	Tms ,
+tilemap-mbtiles	dev.tilemap	MbTilesRows	entry[001]	Xyz	Xyz
+tilemap-mbtiles	dev.tilemap	MbTilesSearch	object	Companion	companion object
+tilemap-mbtiles	dev.tilemap	MbTilesSearch.Companion	val	Default	val Default
+tilemap-mbtiles	dev.tilemap	MbTilesSearch.Companion	val	Exhaustive	val Exhaustive
+tilemap-mbtiles	dev.tilemap	MbTilesSearch.Companion	val	Quick	val Quick
+tilemap-mbtiles	dev.tilemap	MbTilesState	class	Failed	class Failed <non-public constructor> : MbTilesState
+tilemap-mbtiles	dev.tilemap	MbTilesState	class	Ready	class Ready <non-public constructor> : MbTilesState
+tilemap-mbtiles	dev.tilemap	MbTilesState	object	Loading	data object Loading : MbTilesState
+tilemap-roads	dev.tilemap.roads		class	RoadGrouping	@ Immutable data class RoadGrouping ( val minRoads : Int = 5_000 , val maxGroupSize : Int = 32 , val settleMillis : Long = 120 )
+tilemap-roads	dev.tilemap.roads		class	RoadItems	class RoadItems < T : Any > <non-public constructor> : AbstractList < T > ( ) , RandomAccess
+tilemap-roads	dev.tilemap.roads		class	RoadLayer	@ Stable class RoadLayer < P : Any , T : Any > <non-public constructor>
+tilemap-roads	dev.tilemap.roads		class	RoadPanCache	@ Immutable data class RoadPanCache ( val minRoads : Int = 5_000 , val padding : Dp = 48 . dp , val maxBytes : Long = 16L * 1024 * 1024 )
+tilemap-roads	dev.tilemap.roads		class	RoadSimplification	@ Immutable data class RoadSimplification ( val tolerancePx : Double = 0.25 , val minSegments : Int = 256 , val onlyWhileMoving : Boolean = true )
+tilemap-roads	dev.tilemap.roads		fun	rememberRoads	@ Composable fun < P : Any , T : Any > rememberRoads ( state : TileMapState < P > , items : List < T > , key : ( T ) -> String , points : ( T ) -> List < P > , width : Dp = 4 . dp , hitTolerance : Dp = 12 . dp , overscan : Dp = 32 . dp ) : RoadLayer < P , T >
+tilemap-roads	dev.tilemap.roads		fun	rememberRoads	@ Composable fun < P : Any , T : Any > rememberRoads ( state : TileMapState < P > , items : List < T > , key : ( T ) -> String , points : ( T ) -> List < P > , width : Dp = 4 . dp , hitTolerance : Dp = 12 . dp , overscan : Dp = 32 . dp , grouping : RoadGrouping ? ) : RoadLayer < P , T >
+tilemap-roads	dev.tilemap.roads		fun	rememberRoads	@ Composable fun < P : Any , T : Any > rememberRoads ( state : TileMapState < P > , items : List < T > , key : ( T ) -> String , points : ( T ) -> List < P > , width : Dp = 4 . dp , hitTolerance : Dp = 12 . dp , overscan : Dp = 32 . dp , grouping : RoadGrouping ? = null , panCache : RoadPanCache ? ) : RoadLayer < P , T >
+tilemap-roads	dev.tilemap.roads		fun	rememberRoads	@ Composable fun < P : Any , T : Any > rememberRoads ( state : TileMapState < P > , items : List < T > , key : ( T ) -> String , points : ( T ) -> List < P > , width : Dp = 4 . dp , hitTolerance : Dp = 12 . dp , overscan : Dp = 32 . dp , grouping : RoadGrouping ? = null , panCache : RoadPanCache ? = null , simplification : RoadSimplification ? ) : RoadLayer < P , T >
+tilemap-roads	dev.tilemap.roads		fun	rememberRoads	@ Composable fun < P : Any , T : Any > rememberRoads ( state : TileMapState < P > , items : List < T > , key : ( T ) -> String , points : ( T ) -> List < P > , width : Dp = 4 . dp , hitTolerance : Dp = 12 . dp , overscan : Dp = 32 . dp , grouping : RoadGrouping ? = null , panCache : RoadPanCache ? = null , simplification : RoadSimplification ? = null , visibleAt : ( T ) -> ZoomRange ) : RoadLayer < P , T >
+tilemap-roads	dev.tilemap.roads		fun	roads	@ OptIn ( ExperimentalLineRendering :: class ) fun < P : Any , T : Any > MapScope < P > . roads ( layer : RoadLayer < P , T > , color : ( T ) -> Color = { style . lineColor } , zIndex : ( T ) -> Float = { 0f } , onClick : ( ( T , P ) -> Unit ) ? = null )
+tilemap-roads	dev.tilemap.roads		fun	withColorCache	@ Composable fun < P : Any , T : Any > RoadLayer < P , T > . withColorCache ( minRoads : Int = 5000 , maxBytes : Long = 16L * 1024 * 1024 ) : RoadLayer < P , T >
+tilemap-roads	dev.tilemap.roads		fun	withPolylineBatching	@ Composable fun < P : Any , T : Any > RoadLayer < P , T > . withPolylineBatching ( enabled : Boolean = true , minRoads : Int = 512 , maxRoadsPerBlock : Int = 256 ) : RoadLayer < P , T >
+tilemap-roads	dev.tilemap.roads		fun	withSegmentBatching	@ Composable fun < P : Any , T : Any > RoadLayer < P , T > . withSegmentBatching ( enabled : Boolean = true , maxSegments : Int = 256 ) : RoadLayer < P , T >
+tilemap-roads	dev.tilemap.roads	RoadItems	constructor	<init>	constructor ( items : List < T > )
+tilemap-roads	dev.tilemap.roads	RoadItems	fun	equals	override fun equals ( other : Any ? ) : Boolean
+tilemap-roads	dev.tilemap.roads	RoadItems	fun	get	override fun get ( index : Int ) : T
+tilemap-roads	dev.tilemap.roads	RoadItems	fun	hashCode	override fun hashCode ( ) : Int
+tilemap-roads	dev.tilemap.roads	RoadItems	fun	updated	fun updated ( index : Int , item : T ) : RoadItems < T >
+tilemap-roads	dev.tilemap.roads	RoadLayer	val	selectedCount	val selectedCount : Int

@@ -18,24 +18,15 @@
 
 Для приложения с Compose подходят `minSdk 24` и `compileSdk 36`. Для всех шести модулей проверены [Gradle 8.14.9 и AGP 8.13.2](docs/compatibility.md). Плагин Multiplatform приложению не нужен.
 
-**1. Подключите репозиторий.** Версия `0.1.0-SNAPSHOT` доступна локально. Скопируйте папку `repository` из [Maven-архива TileMap](docs/local-install.md) или готового Android-примера рядом с корневым `settings.gradle.kts`. Для исходников без архива есть [отдельная инструкция](#сборка).
-
-Добавьте этот блок внутрь существующего `dependencyResolutionManagement.repositories` в `settings.gradle.kts`. Сохраните `google()` и `mavenCentral()`.
-
-~~~kotlin
-exclusiveContent {
-    forRepository { maven { url = uri("repository") } }
-    filter { includeGroup("dev.tilemap") }
-}
-~~~
+**1. Проверьте репозитории.** Для версии `0.1.0` из Maven Central достаточно `google()` и `mavenCentral()` в `dependencyResolutionManagement.repositories` корневого `settings.gradle.kts`. Для сборки из исходников доступна [локальная установка](docs/local-install.md).
 
 **2. Добавьте зависимость** в `dependencies` файла `app/build.gradle.kts` и выполните Gradle Sync.
 
 ~~~kotlin
-implementation("dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT")
+implementation("io.github.sworduck:tilemap-ktor:0.1.0")
 ~~~
 
-`tilemap-ktor` включает ядро и разрешение `INTERNET` в Android-манифесте. Для [локальных тайлов](#локальные-тайлы) или своего HTTP-клиента достаточно `dev.tilemap:tilemap:0.1.0-SNAPSHOT`. Этот вариант не добавляет Ktor и OkHttp.
+`tilemap-ktor` включает ядро и разрешение `INTERNET` в Android-манифесте. Для [локальных тайлов](#локальные-тайлы) или своего HTTP-клиента достаточно `io.github.sworduck:tilemap:0.1.0`. Этот вариант не добавляет Ktor и OkHttp.
 
 **Для KMP** поместите ту же зависимость в `kotlin.sourceSets.commonMain.dependencies` общего модуля вместо `app`. Убедитесь, что приложение подключает общий модуль. Общий код карты можно разместить в `commonMain`. Получение координат из Android остаётся в Android-части. [Какие платформы и варианты проверены](#android-в-kmp).
 
@@ -100,7 +91,7 @@ fun <P : Any> LayerStatus(base: TileSource<P>, extra: TileSource<P>?) {
 
 В ядре есть `userLocation(fix)`. Передайте `UserLocation` от своего источника или `null`, чтобы убрать точку. Круг точности и стрелка направления появляются, когда есть соответствующие данные. Камера сама не перемещается.
 
-На Android можно подключить `implementation("dev.tilemap:tilemap-location:0.1.0-SNAPSHOT")` и получать координаты через системный источник. Приложение само объявляет и запрашивает разрешение по действию пользователя.
+На Android можно подключить `implementation("io.github.sworduck:tilemap-location:0.1.0")` и получать координаты через системный источник. Приложение само объявляет и запрашивает разрешение по действию пользователя.
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -161,7 +152,7 @@ fun PlacesMap(places: List<PlacePin>) {
 
 ## Перенос маркера
 
-Удерживайте значок, затем перетащите его. Если сразу сдвинуть палец, поедет карта. Пример использует только `dev.tilemap:tilemap`, его можно поместить в обычное Android-приложение или `commonMain`. Для `OsmMap` содержимое блока карты такое же.
+Удерживайте значок, затем перетащите его. Если сразу сдвинуть палец, поедет карта. Пример использует только `io.github.sworduck:tilemap:0.1.0`, его можно поместить в обычное Android-приложение или `commonMain`. Для `OsmMap` содержимое блока карты такое же.
 
 ~~~kotlin
 // MovePinMap.kt
@@ -485,7 +476,7 @@ fun CityMap() {
 
 ## MBTiles на Android
 
-Для офлайн-карты из файла подключите `implementation("dev.tilemap:tilemap-mbtiles:0.1.0-SNAPSHOT")`. Вызов `rememberMbTiles(file)` открывает архив в фоне и освобождает его при уходе с экрана. Полученный источник подходит для подложки и `tileOverlay`. Поддерживаются PNG, JPEG и WebP. В KMP передайте источник из Android в общий экран. [Пример с обработкой ошибок и настройки](docs/mbtiles.md).
+Для офлайн-карты из файла подключите `implementation("io.github.sworduck:tilemap-mbtiles:0.1.0")`. Вызов `rememberMbTiles(file)` открывает архив в фоне и освобождает его при уходе с экрана. Полученный источник подходит для подложки и `tileOverlay`. Поддерживаются PNG, JPEG и WebP. В KMP передайте источник из Android в общий экран. [Пример с обработкой ошибок и настройки](docs/mbtiles.md).
 
 ## Android в KMP
 
@@ -506,6 +497,14 @@ fun CityMap() {
 - [Виртуализация](docs/virtualization.md) · [Группировка дорог, кэш сдвига и упрощение линий](docs/roads.md)
 - [Координаты, хранение и переход с addMarker и addPath](docs/integration.md) · [Примеры по функциям](GUIDE.md) · [Desktop из Maven](desktop-only/README.md)
 - [Совместимость и ограничения](docs/compatibility.md) · [Проверка импорта в Studio](consumer-tests/studio/README.md)
+
+## Skill для ИИ-агентов
+
+[Skill TileMap](skills/tilemap/SKILL.md) помогает выбрать модули, подключить карту и найти сигнатуры Kotlin без сети. Скопируйте [каталог tilemap](skills/tilemap) целиком в папку навыков агента. Для Codex подойдёт `$CODEX_HOME/skills/tilemap` или `~/.codex/skills/tilemap`. Откройте новую сессию и попробуйте такой запрос.
+
+> $tilemap Добавь в мой Android-проект на Compose карту OSM с кластеризацией. При нажатии показывай название выбранного места. Сохрани текущие настройки Gradle и проверь Release.
+
+Для ручного поиска из корня проекта выполните `python skills/tilemap/scripts/api.py rememberMarkerClusters`. [Инструкция подключения](skills/tilemap/references/setup.md) различает сборку из исходников и релизный кандидат.
 
 ## Сборка
 

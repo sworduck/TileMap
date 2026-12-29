@@ -51,6 +51,8 @@ jobs:
         if: matrix.suite == 'applications'
         shell: pwsh
         run: |
+          python -B tools/skill/verify.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B tools/release/test_release.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B tools/check_docs.py

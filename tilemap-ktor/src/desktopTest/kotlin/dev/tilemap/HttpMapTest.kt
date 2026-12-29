@@ -55,6 +55,41 @@ private val middle = GeoPoint(0.0, 0.0)
 private val origin = TileId(0, 0, 0)
 
 class HttpMapTest {
+    @Test fun retryAfterDecoderRejectionBypassesJustTheFailedDiskEntry() = onMain {
+        val dir = java.nio.file.Files.createTempDirectory("tilemap-repair-ui").toFile()
+        val cache = TileDiskCache(dir.path, "repair")
+        try {
+            Server { attempt ->
+                responseHeaders.add("Content-Type", "image/png")
+                responseHeaders.add("Cache-Control", "max-age=3600")
+                // Valid PNG dimensions and IHDR, no image data. Only the decoder rejects it.
+                reply(bytes = if (attempt == 1) png.copyOf(33) else png)
+            }.use { server ->
+                lateinit var camera: TileMapState<GeoPoint>
+                val factory = { server.cached(cache, "1") }
+                server.screen({
+                    camera = rememberTileMapState(middle, 0.0)
+                    val tiles = urlSource(server.url, 0..0, 256, "1", TileHttpOptions(maxRetries = 0),
+                        factory) { emptyMap() }
+                    TileMap(tiles, state = camera, style = still)
+                }) {
+                    until { camera.tileError?.kind == TileErrorKind.INVALID_IMAGE }
+                    assertEquals(1, server.requests.size)
+                    camera.retryFailedTiles { it.tile == origin }
+                    until { camera.loadState.loaded == 1 && camera.tileError == null }
+                    assertEquals(2, server.requests.size)
+                    camera.reloadTiles()
+                    frames(12)
+                    until { camera.loadState.loaded == 1 && camera.tileError == null }
+                    assertEquals(2, server.requests.size)
+                }
+            }
+        } finally {
+            delay(200)
+            dir.deleteRecursively()
+        }
+    }
+
     @Test fun slowOverlayAndIndependentHttpRecovery() = onMain {
         val baseCalls = java.util.concurrent.atomic.AtomicInteger()
         val base = xyzTileSource("base", 0..0) { baseCalls.incrementAndGet(); png }

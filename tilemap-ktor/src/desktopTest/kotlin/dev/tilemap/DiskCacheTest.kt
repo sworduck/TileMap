@@ -1,3 +1,5 @@
+@file:OptIn(dev.tilemap.internal.session.TileProviderInternal::class)
+
 package dev.tilemap
 
 import dev.tilemap.internal.http.RemoteTiles
@@ -6,6 +8,45 @@ import java.nio.file.Files
 import kotlin.test.*
 
 class DiskCacheTest {
+    @Test fun explicitRetryRepairsOnlyTheCorruptTile() = runBlocking {
+        val dir = Files.createTempDirectory("tilemap-repair").toFile()
+        val cache = TileDiskCache(dir.path, "repair")
+        val bypassLeaked = java.util.concurrent.atomic.AtomicBoolean()
+        try {
+            Server { attempt ->
+                if (requestHeaders.getFirst("Cache-Control") == "no-cache") bypassLeaked.set(true)
+                responseHeaders.add("Content-Type", "image/png")
+                responseHeaders.add("Cache-Control", "max-age=3600")
+                reply(bytes = if (attempt == 1) "invalid".encodeToByteArray() else png)
+            }.use { server ->
+                val source = RemoteTiles(server.url, TileHttpOptions(maxRetries = 0), { emptyMap() }) {
+                    server.cached(cache, "1")
+                }
+                source.attach()
+                try {
+                    val broken = TileId(2, 0, 0)
+                    val neighbour = TileId(2, 1, 0)
+                    val error = assertFailsWith<dev.tilemap.internal.session.TileFailure> {
+                        source.load(broken, 256)
+                    }
+                    assertEquals(TileErrorKind.INVALID_IMAGE, error.kind)
+                    assertEquals(1, server.requests.size)
+                    assertContentEquals(png, source.load(neighbour, 256))
+                    assertContentEquals(png, source.load(broken, 256))
+                    repeat(2) {
+                        assertContentEquals(png, source.load(broken, 256))
+                        assertContentEquals(png, source.load(neighbour, 256))
+                    }
+                    assertEquals(3, server.requests.size)
+                    assertFalse(bypassLeaked.get())
+                } finally { source.close() }
+            }
+        } finally {
+            delay(200)
+            dir.deleteRecursively()
+        }
+    }
+
     @Test fun reopenShareClearReviseAndNoStore() = runBlocking {
         val dir = Files.createTempDirectory("tilemap-test").toFile()
         val cache = TileDiskCache(dir.path,"osm",1024*1024L)

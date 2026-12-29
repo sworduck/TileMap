@@ -14,27 +14,17 @@ Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a fl
 
 ## Android quick start
 
-**Status** · `0.1.0-SNAPSHOT` is a local preview. The coordinates below require a local Maven repository. This version has not been published to Maven Central.
-
 Use a regular Android app with Compose. **No Kotlin Multiplatform plugin is required.** The tested Android configuration uses `minSdk 24`, `compileSdk 36`, Gradle 8.14.9 and AGP 8.13.2. See the [Kotlin and R8 settings](docs/compatibility.md) for that combination.
 
-1. Copy `repository/` from the generated River Walk project or the TileMap Maven bundle next to your app's root `settings.gradle.kts`. Starting from a checkout? [Build the repository locally](#build-from-source).
-2. Add the block below inside `dependencyResolutionManagement.repositories` in `settings.gradle.kts`. Keep `google()` and `mavenCentral()` for the other dependencies.
+1. For version `0.1.0` from Maven Central, use `google()` and `mavenCentral()` in `dependencyResolutionManagement.repositories` in your root `settings.gradle.kts`. To use a local build, see [Build from source](#build-from-source).
+
+2. Add this line to `dependencies` in `app/build.gradle.kts` and sync Gradle. It brings in the core module and the Android internet permission.
 
 ~~~kotlin
-exclusiveContent {
-    forRepository { maven { url = uri("repository") } }
-    filter { includeGroup("dev.tilemap") }
-}
+implementation("io.github.sworduck:tilemap-ktor:0.1.0")
 ~~~
 
-3. Add this line to `dependencies` in `app/build.gradle.kts` and sync Gradle. It brings in the core module and the Android internet permission.
-
-~~~kotlin
-implementation("dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT")
-~~~
-
-4. Paste the following code after your Kotlin package declaration. Call `MoscowMap()` or `WorldMap()` from `setContent`.
+3. Paste the following code after your Kotlin package declaration. Call `MoscowMap()` or `WorldMap()` from `setContent`.
 
 ~~~kotlin
 // QuickStart.kt
@@ -53,7 +43,7 @@ The standard OpenStreetMap endpoint needs no API key. On Android, `OsmMap` suppl
 
 ## Choose the modules
 
-Use `dev.tilemap:<artifact>:0.1.0-SNAPSHOT` for each row you need. Each add-on brings in `tilemap`. For a local source or your own transport, start with the core alone.
+Use `io.github.sworduck:<artifact>:0.1.0` for each row you need. Each add-on brings in `tilemap`. For a local source or your own transport, start with the core alone.
 
 | Artifact | Use it for | Android | Desktop JVM |
 | --- | --- | :---: | :---: |
@@ -122,6 +112,14 @@ python -B examples/showcase/prepare.py build/river-walk --repo android-only/repo
 ~~~
 
 Open `build/river-walk` as a standalone Android Studio project, or copy `android-only/repository` into an existing project. For a portable Maven ZIP, run `python -B tools/maven_bundle.py` after the local publication. [Generate the HTML reference](docs/api.md) · [Run the checks](CONTRIBUTING.md)
+
+## AI agent skill
+
+The [TileMap skill](skills/tilemap/SKILL.md) includes tested recipes for the six modules and an offline Kotlin signature index. Copy the entire [tilemap folder](skills/tilemap) to your agent's skills directory. For Codex, use `$CODEX_HOME/skills/tilemap` or `~/.codex/skills/tilemap` and start a new session. The skill does not change your application's dependencies on installation.
+
+> $tilemap Add an OSM map with clustered, clickable places to my Android Compose app. Keep the existing Gradle setup and check the release build.
+
+For a manual lookup run `python skills/tilemap/scripts/api.py TileMapState.animateTo` from the checkout. The [installation guide](skills/tilemap/references/setup.md) covers candidate and development coordinates.
 
 ## Project
 

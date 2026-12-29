@@ -1,0 +1,4 @@
+interface:
+  display_name: "TileMap for Compose"
+  short_description: "Build TileMap screens in Android Compose and KMP"
+  default_prompt: "Use $tilemap to add a map with clickable clustered markers to my existing Compose app and check the build."

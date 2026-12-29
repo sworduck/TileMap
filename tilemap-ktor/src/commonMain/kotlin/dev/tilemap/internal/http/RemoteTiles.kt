@@ -5,6 +5,7 @@ package dev.tilemap.internal.http
 import dev.tilemap.*
 import dev.tilemap.internal.session.TileFailure
 import io.ktor.client.HttpClient
+import io.ktor.util.AttributeKey
 import io.ktor.client.request.prepareGet
 import io.ktor.client.statement.*
 import io.ktor.http.*
@@ -15,6 +16,16 @@ import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import kotlin.random.Random
 import kotlin.time.TimeSource
+
+// Only disk-backed clients install this hook. A failed decode must not trigger a new
+// request by itself. The next caller may explicitly retry the rejected URL.
+internal val diskRecoveryKey = AttributeKey<DiskRecovery>("TileMap.DiskRecovery")
+
+internal interface DiskRecovery {
+    fun rejected(url: String)
+    fun accepted(url: String)
+    fun bypass(url: String): Boolean
+}
 
 private typealias HeadersForTile = suspend (TileId) -> Map<String, String>
 private data class Settings(val options: TileHttpOptions, val headers: HeadersForTile)
@@ -167,9 +178,13 @@ internal class RemoteTiles(
         // Other in-flight loads keep their client until the source is disposed.
         val close = closeConnections.value
         val client = if (close) nonPersistent else pooled
-        return client.prepareGet(template.expand(tile)) {
+        val url = template.expand(tile)
+        val recovery = client.attributes.getOrNull(diskRecoveryKey)
+        val bypass = recovery?.bypass(url) == true
+        return client.prepareGet(url) {
             for ((name, value) in values) headers.append(name, value)
             if (close) headers[HttpHeaders.Connection] = "close"
+            if (bypass) headers[HttpHeaders.CacheControl] = "no-cache"
         }.execute { response ->
             currentCoroutineContext().ensureActive()
             if (!close && response.version == HttpProtocolVersion.HTTP_1_0 && !response.canPersistHttp10()) {
@@ -177,7 +192,19 @@ internal class RemoteTiles(
             }
             val code = response.status.value
             when (code) {
-                200 -> Reply(response.tileBytes(policy.maxResponseBytes, side))
+                200 -> {
+                    val bytes = try {
+                        response.tileBytes(policy.maxResponseBytes, side)
+                    } catch (failure: TileFailure) {
+                        if (failure.kind == TileErrorKind.INVALID_IMAGE) recovery?.rejected(url)
+                        throw failure
+                    }
+                    if (recovery != null) {
+                        if (bypass) recovery.accepted(url)
+                        onTileDecodeFailure(bytes) { recovery.rejected(url) }
+                    }
+                    Reply(bytes)
+                }
                 204, 404 -> Reply(null)
                 else -> {
                     val wait = if (code == 429 || code in 502..504) {

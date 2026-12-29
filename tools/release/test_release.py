@@ -19,6 +19,11 @@ filter { includeGroup("dev.tilemap") }
         self.assertIn('includeGroup("io.github.example")', result)
         self.assertEqual(14, len(names))
 
+    def test_versioned_skill_keeps_development_coordinates(self):
+        document = "dev.tilemap:tilemap:0.1.0-SNAPSHOT and io.github.sworduck:tilemap:0.1.0"
+        path = Path("skills/tilemap/references/setup.md")
+        self.assertEqual(document, coordinates(document, path, "io.github.sworduck", "0.1.0"))
+
     def test_source_paths(self):
         text = 'maven = repo / "dev/tilemap"\nsource = module / "kotlin/dev/tilemap"'
         result = coordinates(text, Path("consumer-tests/prepare.py"), "io.github.example", "1.2.3")

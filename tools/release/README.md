@@ -27,6 +27,18 @@ python -B consumer-tests/contracts/verify_consumers.py build/consumers --repo an
 .\gradlew.bat -p desktop-only smoke --dependency-verification strict
 ~~~
 
+## Verify the agent skill
+
+Run `python -B tools/skill/verify.py` to compare the portable index with the API snapshot and test lookups. When updating it, review the API changes, refresh `skills/tilemap/references/api.tsv` from `tools/api/source-api.tsv`, and update the candidate coordinates and examples together.
+
+To build the skill examples with a trusted candidate, run this from the development checkout. Point `--repo` at the unpacked bundle directory containing the Maven group hierarchy. Use a new output path. Add `--offline` for a primed Gradle cache.
+
+~~~powershell
+python -B tools/skill/verify.py --candidate ../TileMap-RC --repo ../unpacked --output ../skill-consumers
+~~~
+
+The check builds Android Debug and minified Release consumers with and without a shared KMP module, then compiles shared code for Desktop. It does not run the app or request map tiles.
+
 ## Publisher handoff
 
 Before real signing, verify the project URL and owner, final tag, POMs, source archives, license notices and [Central requirements](https://central.sonatype.org/publish/requirements/). Confirm the signing key and [distribute its public part](https://central.sonatype.org/publish/requirements/gpg/) using the publisher account. Keep secret key material outside the checkout. Only use a trusted release workspace. The examples use the public fingerprint of the exact signing key or subkey. Let the configured GPG agent handle the passphrase.
