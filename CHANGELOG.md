@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Retry only visible failures in the place picker and Android demos. Dismissing a tile warning keeps the retry action available.
+- [Download the 0.1.0 API reference](docs/api.md) for offline navigation and search across all six modules.
+
 - Open [examples/](examples/) directly in Android Studio to run ten Android demos. A separate [KMP project](examples/kmp/) shares a clustered map between targets. Both resolve TileMap 0.1.0 from Maven Central.
 
 ## 0.1.0

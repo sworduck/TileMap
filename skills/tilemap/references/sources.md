@@ -54,9 +54,9 @@ fun Districts(
         TileMap(base, state = camera) {
             tileOverlay("districts", layer, opacity = 0.7f, state = status)
         }
-        TileErrorBanner(status, onRetry = { status.tryRetryFailedTiles { it.retryable } })
+        TileErrorBanner(status)
     }
 }
 ~~~
 
-Assumes a compatible XYZ base and stable reader. `camera.loadState` tracks the base. Use `onTileError` to observe failures, which can be coalesced, and `camera.tryRetryFailedTiles { it.retryable }` for an explicit base retry. Avoid retry loops inside callbacks or recompositions. Adjust `TileLoading` and `TileHttpOptions` only within provider limits. A settled viewport need not have finished downloading.
+Assumes a compatible XYZ base and stable reader. `camera.loadState` tracks the base. Use `onTileError` to observe failures, which can be coalesced, and `camera.tryRetryFailedTiles { it.retryable }` for an explicit base retry. For a separate retry button, check `camera.isReady && camera.loadState.failed > 0` or `status.isAttached && status.loadState.failed > 0`. The last `tileError` can be dismissed while failures remain. An unfiltered `tryRetryFailedTiles()` includes invalid images. Reserve `tryReloadTiles()` for a full refresh. Avoid retry loops inside callbacks or recompositions. Adjust `TileLoading` and `TileHttpOptions` only within provider limits. A settled viewport need not have finished downloading.

@@ -44,7 +44,7 @@ fun Screen(source: TileSource<GeoPoint>?, toggle: () -> Unit) {
         EditorToolbar(editor) { feedback = "Accepted" }
         Row {
             EditorButton("Switch", run = toggle)
-            EditorButton("Retry", camera.isReady) { camera.tryRetryFailedTiles { it.retryable } }
+            EditorButton("Retry", camera.isReady && camera.loadState.failed > 0) { camera.tryRetryFailedTiles() }
             EditorButton("Reload", status.isAttached) { status.tryReloadTiles() }
         }
     }

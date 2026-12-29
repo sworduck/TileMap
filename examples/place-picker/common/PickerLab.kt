@@ -59,8 +59,15 @@ internal fun LabPanel(lab: Lab, camera: TileMapState<*>, layer: TileOverlayState
         }
     }
     Strip {
-        Action("Основа") { lab.base.set(fault); if (camera.isReady) camera.reloadTiles() }
-        if (zones) Action("Слой") { lab.zones.set(fault); layer.reloadTiles() }
+        // Changing the simulated response affects every tile, including successful ones.
+        Action("Основа") {
+            lab.base.set(fault)
+            camera.tryReloadTiles()
+        }
+        if (zones) Action("Слой") {
+            lab.zones.set(fault)
+            layer.tryReloadTiles()
+        }
         if (fault != Fault.Invalid && fault != Fault.Missing) {
             Action("Список") { lab.list.set(fault) }
             if (details) Action("Карточка") { lab.details.set(fault) }
@@ -73,15 +80,18 @@ internal fun LabPanel(lab: Lab, camera: TileMapState<*>, layer: TileOverlayState
 @Composable
 internal fun RetryRows(lab: Lab, camera: TileMapState<*>, layer: TileOverlayState,
                        zones: Boolean, listFailed: Boolean, detailsFailed: Boolean) {
-    if (camera.tileError != null || (zones && layer.tileError != null) || listFailed || detailsFailed) {
+    // The latest notification can be dismissed or belong to a tile outside the viewport.
+    val retryBase = camera.isReady && camera.loadState.failed > 0
+    val retryZones = zones && layer.isAttached && layer.loadState.failed > 0
+    if (retryBase || retryZones || listFailed || detailsFailed) {
         Strip {
-            if (camera.tileError != null) Action("Повторить карту") {
+            if (retryBase) Action("Повторить карту") {
                 lab.base.set(Fault.Normal)
-                if (camera.isReady) camera.reloadTiles()
+                camera.tryRetryFailedTiles()
             }
-            if (zones && layer.tileError != null) Action("Повторить зоны") {
+            if (retryZones) Action("Повторить зоны") {
                 lab.zones.set(Fault.Normal)
-                layer.reloadTiles()
+                layer.tryRetryFailedTiles()
             }
             if (listFailed) Action("Повторить список") { lab.list.set(Fault.Normal) }
             if (detailsFailed) Action("Повторить детали") { lab.details.set(Fault.Normal) }

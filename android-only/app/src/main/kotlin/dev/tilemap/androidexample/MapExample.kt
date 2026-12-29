@@ -62,7 +62,7 @@ internal fun MapExample(read: (String) -> ByteArray, explore: () -> Unit, inspec
         presses++
         selection = it.point
     }
-    var failed by remember { mutableStateOf(false) }
+    val failed = state.loadState.failed > 0
     val offline = remember { AtomicBoolean(false) }
     val prefix = if (palette == "A") "" else "B/"
     val source = xyzTileSource(id = palette, zoomRange = 0..2) { tile ->
@@ -105,8 +105,7 @@ internal fun MapExample(read: (String) -> ByteArray, explore: () -> Unit, inspec
                 behavior = TileMapBehavior(panEnabled = gestures, zoomEnabled = gestures),
                 style = TileMapStyle(background = Color(0xFFE6ECE9)),
                 onMapClick = { chosen = null; selection = it },
-                onViewportIdle = { area = it.bounds },
-                onTileError = { failed = true }
+                onViewportIdle = { area = it.bounds }
             ) {
                 if (group == 1) {
                     marker(gate.key, gate.point, contentDescription = gate.title, onClick = { choose(gate) })
@@ -170,8 +169,7 @@ internal fun MapExample(read: (String) -> ByteArray, explore: () -> Unit, inspec
             }
             Button(if (failed) "Повторить" else "Обновить", selected = true, enabled = state.isReady) {
                 offline.set(false)
-                failed = false
-                state.reloadTiles()
+                if (failed) state.tryRetryFailedTiles() else state.tryReloadTiles()
             }
         }
     }

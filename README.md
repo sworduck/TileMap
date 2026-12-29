@@ -1,6 +1,6 @@
 # TileMap
 
-[Русская документация](README.ru.md) · [Android quick start](#android-quick-start) · [Android Studio examples](examples/) · [Examples by task](docs/examples.md) · [API reference](docs/api.md) · [Compare libraries](docs/comparison.md)
+[Русская документация](README.ru.md) · [Android quick start](#android-quick-start) · [Android Studio examples](examples/) · [Examples by task](docs/examples.md) · [API reference 0.1.0 (ZIP)](https://github.com/sworduck/TileMap/releases/download/v0.1.0/TileMap-0.1.0-api.zip) · [API guide](docs/api.md) · [Compare libraries](docs/comparison.md)
 
 Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a floor plan or a local archive. Put your own composables on the map, group nearby markers and let people edit a route. The map renders in Compose without `AndroidView`.
 
@@ -11,6 +11,8 @@ Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a fl
 </p>
 
 **[River Walk](examples/showcase/README.md)** demonstrates a clickable route, offline MBTiles and an editable line on a fictional map. The blue dot is simulated. Only the Live tab requests online tiles.
+
+To browse the API offline, extract the entire reference ZIP and open `index.html` in your browser. Search and navigation work without a server.
 
 ## Android quick start
 

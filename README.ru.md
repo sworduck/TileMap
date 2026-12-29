@@ -1,6 +1,6 @@
 # TileMap
 
-[English](README.md) · [Примеры для Android Studio](examples/) · [Все шесть модулей в одном Android-приложении](examples/showcase/README.md) · [Справочник API](docs/api.md) · [Сравнение библиотек](docs/comparison.md) · [Примеры по задачам](docs/examples.md)
+[English](README.md) · [Примеры для Android Studio](examples/) · [Все шесть модулей в одном Android-приложении](examples/showcase/README.md) · [Скачать справочник API 0.1.0 (ZIP)](https://github.com/sworduck/TileMap/releases/download/v0.1.0/TileMap-0.1.0-api.zip) · [Как открыть](docs/api.md) · [Сравнение библиотек](docs/comparison.md) · [Примеры по задачам](docs/examples.md)
 
 Растровые карты для Jetpack Compose и Compose Desktop. Карта, маркеры и линии рисуются в Compose без `AndroidView`. Можно начать с `OsmMap()`, подключить другой XYZ-сервер или передать собственный загрузчик тайлов.
 
@@ -13,6 +13,8 @@
 </p>
 
 [River Walk](examples/showcase/README.md) показывает маршрут, офлайн-карту и редактирование на вымышленном плане. Только вкладка Live обращается к OSM.
+
+Справочник API доступен без сборки. Распакуйте архив целиком и откройте `index.html` в браузере. Поиск и меню работают без интернета.
 
 ## Обычный Android-проект
 

@@ -1,4 +1,4 @@
-"""UI checks for a generated APK on a dedicated emulator. Example screen labels are Russian."""
+"""Check examples/place-picker or a generated Android/KMP project on a dedicated emulator."""
 import argparse
 import re
 import subprocess
@@ -7,7 +7,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 args = argparse.ArgumentParser()
-args.add_argument("project", type=Path)
+args.add_argument("project", type=Path, help="The examples directory or the generated Gradle project")
 args.add_argument("--serial", required=True)
 args.add_argument("--adb", default="adb")
 args.add_argument("--kmp", action="store_true")
@@ -15,7 +15,14 @@ args.add_argument("--rotate", action="store_true", help="Rotate only a dedicated
 opt = args.parse_args()
 if opt.rotate and not re.fullmatch(r"emulator-\d+", opt.serial):
     args.error("--rotate requires a dedicated emulator")
-package = "dev.tilemap.picker." + ("kmp" if opt.kmp else "android") + ".local"
+if (opt.project / "place-picker/build.gradle.kts").is_file():
+    if opt.kmp:
+        args.error("Use --kmp only with a generated KMP project")
+    package = "dev.tilemap.examples.placepicker"
+    apk = opt.project / "place-picker/build/outputs/apk/debug/place-picker-debug.apk"
+else:
+    package = "dev.tilemap.picker." + ("kmp" if opt.kmp else "android") + ".local"
+    apk = opt.project / "app/build/outputs/apk/debug/app-debug.apk"
 
 
 def adb(*command):
@@ -71,7 +78,6 @@ def check_rotation():
                 adb("shell", "settings", "put", "system", key, value)
 
 
-apk = opt.project / "app/build/outputs/apk/debug/app-debug.apk"
 assert "Success" in adb("install", "-r", str(apk))
 assert "Status: ok" in adb("shell", "am", "start", "-S", "-W", "-n", package + "/example.MainActivity")
 nodes = screen("Город", "Мест в группе 2", "Почта")
@@ -91,8 +97,11 @@ tap("Зоны", "Выбрать")
 tap("Проверки", "Основа", "Слой", "Список", "Карточка", "Статус")
 tap("Статус", "Закрыто до завтра", absent=("Выбрать",))
 tap("Статус", "Открыто до 21:00", "Выбрать")
-for source, message in [("Слой", "Повторить зоны"), ("Список", "Повторить список"),
-                        ("Карточка", "Повторить детали"), ("Основа", "Повторить карту")]:
+tap("Основа", "Повторить карту")
+tap("Слой", "Повторить карту", "Повторить зоны")
+tap("Повторить карту", "Повторить зоны", absent=("Повторить карту",))
+tap("Повторить зоны", "Выбрать", absent=("Повторить карту", "Повторить зоны"))
+for source, message in [("Список", "Повторить список"), ("Карточка", "Повторить детали")]:
     tap(source, message)
     tap(message, "Выбрать", absent=(message,))
 tap("Этаж 1", "Приёмка")

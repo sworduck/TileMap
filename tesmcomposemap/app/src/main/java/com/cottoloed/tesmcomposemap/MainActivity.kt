@@ -281,6 +281,7 @@ private fun Status(state: TileMapState<GeoPoint>, session: RequestBudget?, reset
     val scope = rememberCoroutineScope()
     val traffic = session?.traffic?.collectAsState()?.value
     val frozen = session?.cacheOnly?.collectAsState()?.value == true
+    val failed = state.loadState.failed > 0
     val error = state.tileError
     val zoom = String.format(Locale.ROOT,"%.1f",state.zoom)
     val status = if (traffic == null) "Без сети" else if (frozen)
@@ -292,10 +293,11 @@ private fun Status(state: TileMapState<GeoPoint>, session: RequestBudget?, reset
     val message = when {
         traffic?.cacheFailed == true -> "Не удалось записать кэш. Сеанс остановлен."
         exhausted -> "Лимит запросов исчерпан. Доступны только сохранённые тайлы."
+        session == null && failed -> "Учебный сбой. Выберите «Повторить»."
+        session == null -> null
         error?.kind == TileErrorKind.HTTP_STATUS -> "Сервер ответил HTTP ${error.httpStatus}. Загрузка приостановлена."
         error?.kind == TileErrorKind.TIMEOUT -> "Время ожидания истекло."
         error?.kind == TileErrorKind.NETWORK -> "Не удалось подключиться к серверу."
-        error != null && session == null -> "Учебный сбой. Выберите «Повторить»."
         error != null -> "Не удалось загрузить тайл."
         traffic?.paused == true -> "Загрузка приостановлена."
         else -> null
@@ -304,15 +306,20 @@ private fun Status(state: TileMapState<GeoPoint>, session: RequestBudget?, reset
         Row(Modifier.fillMaxWidth().background(Color(0xFFFFE9DB),RoundedCornerShape(14.dp)).padding(10.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Text(message, Modifier.weight(1f),color = Color(0xFF7B3211),fontSize = 13.sp)
-            if (!frozen && !exhausted && traffic?.cacheFailed != true &&
-                (session == null || error?.kind in listOf(TileErrorKind.NETWORK,TileErrorKind.TIMEOUT))) {
+            if (session == null && failed) {
                 TextButton(enabled = state.isReady, onClick = {
                     resetFault()
-                    scope.launch {
-                        session?.resume()
-                        if (state.isReady) state.reloadTiles()
-                    }
+                    state.tryRetryFailedTiles()
                 }) { Text("Повторить") }
+            } else if (session != null && !frozen && !exhausted && traffic?.cacheFailed != true &&
+                traffic?.paused == true && error?.kind in listOf(TileErrorKind.NETWORK, TileErrorKind.TIMEOUT)) {
+                TextButton(enabled = state.isReady, onClick = {
+                    scope.launch {
+                        session.resume()
+                        // The paused budget returned null for skipped tiles. Refresh those misses too.
+                        state.tryReloadTiles()
+                    }
+                }) { Text("Возобновить") }
             }
         }
     }

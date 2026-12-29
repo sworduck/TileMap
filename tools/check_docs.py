@@ -45,6 +45,10 @@ def main():
         for value in re.findall(r"\]\(([^)\s]+)\)", content) + re.findall(r'<img src="([^"]+)"', content):
             check_link(page, value)
             links += 1
+    archive = "https://github.com/sworduck/TileMap/releases/download/v0.1.0/TileMap-0.1.0-api.zip"
+    for path in ("README.md", "README.ru.md", "docs/api.md"):
+        if f"]({archive})" not in text(root / path):
+            raise ValueError(f"Missing direct download of the versioned API reference in {path}")
     for readme in pages[:2]:
         if "(skills/tilemap/SKILL.md)" not in text(root / readme):
             raise ValueError(f"Missing skill entry point in {readme}")

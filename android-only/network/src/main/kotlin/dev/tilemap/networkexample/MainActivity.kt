@@ -106,8 +106,12 @@ private fun NetworkExample(local: TileSource<GeoPoint>) {
                     else "Показана сетка XYZ · 256 px"
                 BasicText(status, Modifier.weight(1f), style = label, maxLines = 3)
                 if (error != null) Action("Скрыть", state::dismissTileError)
-                if (url != null && state.isReady) Action(if (error == null) "Обновить" else "Повторить") {
-                    state.reloadTiles()
+                if (url != null && state.isReady) {
+                    if (state.loadState.failed > 0) {
+                        Action("Повторить") { state.tryRetryFailedTiles() }
+                    } else {
+                        Action("Обновить") { state.tryReloadTiles() }
+                    }
                 }
             }
         }
