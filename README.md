@@ -1,6 +1,6 @@
 # TileMap
 
-[Русская документация](README.ru.md) · [Android quick start](#android-quick-start) · [Android Studio examples](examples/) · [Examples by task](docs/examples.md) · [API reference 0.1.1 (ZIP)](https://github.com/sworduck/TileMap/releases/download/v0.1.1/TileMap-0.1.1-api.zip) · [API guide](docs/api.md) · [Compare libraries](docs/comparison.md)
+[Русская документация](README.ru.md) · [Android quick start](#android-quick-start) · [Android Studio examples](examples/) · [Examples by task](docs/examples.md) · [API reference 0.2.0 (ZIP)](https://github.com/sworduck/TileMap/releases/download/v0.2.0/TileMap-0.2.0-api.zip) · [API guide](docs/api.md) · [Compare libraries](docs/comparison.md)
 
 Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a floor plan or a local archive. Put your own composables on the map, group nearby markers and let people edit a route. The map renders in Compose without `AndroidView`.
 
@@ -12,6 +12,8 @@ Build a raster map in Jetpack Compose or Compose Desktop. Supply XYZ tiles, a fl
 
 **[River Walk](examples/showcase/README.md)** demonstrates a clickable route, offline MBTiles and an editable line on a fictional map. The blue dot is simulated. Only the Live tab requests online tiles.
 
+To try a restart with unsaved edits, open [geometry-editor](examples/geometry-editor/README.md) and follow the [recovery walkthrough](examples/geometry-editor/recovery.md). The app saves the draft on the device. For your own map try the [offline floor plan](examples/floor-plan/README.md) with a single PNG or a directory of tiles.
+
 **[Switch tile sources](examples/tile-sources/README.md)** between OpenStreetMap, Esri imagery and shaded terrain without moving the camera. [Watch the 11-second video](https://raw.githubusercontent.com/sworduck/TileMap/main/docs/media/tile-sources.mp4).
 
 To browse the API offline, extract the entire reference ZIP and open `index.html` in your browser. Search and navigation work without a server.
@@ -22,12 +24,12 @@ Use a regular Android app with Compose. **No Kotlin Multiplatform plugin is requ
 
 [All six modules](#choose-the-modules) · [Run the examples](#run-the-examples)
 
-1. For version `0.1.1` from Maven Central, use `google()` and `mavenCentral()` in `dependencyResolutionManagement.repositories` in your root `settings.gradle.kts`. To use a local build, see [Build from source](#build-from-source).
+1. For version `0.2.0` from Maven Central, use `google()` and `mavenCentral()` in `dependencyResolutionManagement.repositories` in your root `settings.gradle.kts`. To use a local build, see [Build from source](#build-from-source).
 
 2. Add this line to `dependencies` in `app/build.gradle.kts` and sync Gradle. It brings in the core module and the Android internet permission.
 
 ~~~kotlin
-implementation("io.github.sworduck:tilemap-ktor:0.1.1")
+implementation("io.github.sworduck:tilemap-ktor:0.2.0")
 ~~~
 
 3. Paste the following code after your Kotlin package declaration. Call `MoscowMap()` or `WorldMap()` from `setContent`.
@@ -82,12 +84,12 @@ Choose the rows you need and copy the dependency lines into `app/build.gradle.kt
 
 | Maven Central | Gradle dependency | Example | Platforms |
 | --- | --- | --- | --- |
-| [tilemap](https://central.sonatype.com/artifact/io.github.sworduck/tilemap/0.1.1) | `implementation("io.github.sworduck:tilemap:0.1.1")` | [Custom tiles, camera, markers, clusters, lines and shapes](docs/examples.md#local-tiles-and-markers) | Android, Desktop JVM |
-| [tilemap-ktor](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-ktor/0.1.1) | `implementation("io.github.sworduck:tilemap-ktor:0.1.1")` | [OSM, HTTPS tiles, caching and retry](docs/examples.md#online-tiles) | Android, Desktop JVM |
-| [tilemap-roads](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-roads/0.1.1) | `implementation("io.github.sworduck:tilemap-roads:0.1.1")` | [Road collections and hit testing](docs/examples.md#clickable-roads) | Android, Desktop JVM |
-| [tilemap-editor](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-editor/0.1.1) | `implementation("io.github.sworduck:tilemap-editor:0.1.1")` | [Lines and polygons, holes, undo and redo](docs/examples.md#edit-geometry) | Android, Desktop JVM |
-| [tilemap-mbtiles](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-mbtiles/0.1.1) | `implementation("io.github.sworduck:tilemap-mbtiles:0.1.1")` | [Read raster MBTiles offline](docs/examples.md#offline-archives) | Android |
-| [tilemap-location](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-location/0.1.1) | `implementation("io.github.sworduck:tilemap-location:0.1.1")` | [Foreground location updates](docs/examples.md#foreground-location) | Android |
+| [tilemap](https://central.sonatype.com/artifact/io.github.sworduck/tilemap/0.2.0) | `implementation("io.github.sworduck:tilemap:0.2.0")` | [Custom tiles, camera, markers, clusters, lines and shapes](docs/examples.md#local-tiles-and-markers) | Android, Desktop JVM |
+| [tilemap-ktor](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-ktor/0.2.0) | `implementation("io.github.sworduck:tilemap-ktor:0.2.0")` | [OSM, HTTPS tiles, caching and retry](docs/examples.md#online-tiles) | Android, Desktop JVM |
+| [tilemap-roads](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-roads/0.2.0) | `implementation("io.github.sworduck:tilemap-roads:0.2.0")` | [Road collections and hit testing](docs/examples.md#clickable-roads) | Android, Desktop JVM |
+| [tilemap-editor](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-editor/0.2.0) | `implementation("io.github.sworduck:tilemap-editor:0.2.0")` | [Lines and polygons, holes, undo and redo](docs/examples.md#edit-geometry) | Android, Desktop JVM |
+| [tilemap-mbtiles](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-mbtiles/0.2.0) | `implementation("io.github.sworduck:tilemap-mbtiles:0.2.0")` | [Read raster MBTiles offline](docs/examples.md#offline-archives) | Android |
+| [tilemap-location](https://central.sonatype.com/artifact/io.github.sworduck/tilemap-location/0.2.0) | `implementation("io.github.sworduck:tilemap-location:0.2.0")` | [Foreground location updates](docs/examples.md#foreground-location) | Android |
 
 In a Kotlin Multiplatform app targeting Android and Desktop JVM, add the shared artifacts to `commonMain.dependencies` and Android adapters to `androidMain.dependencies`. A plain Android app puts all dependencies in `app`. [Compatibility matrix](docs/compatibility.md) · [Desktop projects](desktop-only/README.md)
 
@@ -136,11 +138,11 @@ For dense datasets see [clustering](docs/examples.md#cluster-markers) and [zoom 
 
 ## Run the examples
 
-1. Clone the repository or download [the main branch ZIP](https://github.com/sworduck/TileMap/archive/refs/heads/main.zip) and extract it. For this release you can also use the [0.1.1 source archive](https://github.com/sworduck/TileMap/archive/refs/tags/v0.1.1.zip).
+1. Clone the repository or download [the main branch ZIP](https://github.com/sworduck/TileMap/archive/refs/heads/main.zip) and extract it. For this release you can also use the [0.2.0 source archive](https://github.com/sworduck/TileMap/archive/refs/tags/v0.2.0.zip).
 2. In Android Studio choose **File → Open** and select [examples/](examples/). Set Gradle JDK 21, install Android SDK Platform 36 and sync online.
-3. Select **quick-start** for OpenStreetMap, **showcase** for River Walk or any of the [eleven Android apps](examples/README.md). Press **Run** on API 24 or later.
+3. Select **quick-start** for OpenStreetMap, **showcase** for River Walk or any of the [twelve Android apps](examples/README.md). Press **Run** on API 24 or later.
 
-The project uses Gradle 8 and AGP 8. It downloads TileMap 0.1.1 from Maven Central. All the offline maps are included. Copy the whole `examples/` directory if you want to keep it separately.
+The project uses Gradle 8 and AGP 8. It downloads TileMap 0.2.0 from Maven Central. All the offline maps are included. Copy the whole `examples/` directory if you want to keep it separately.
 
 [Separate KMP project](examples/kmp/) · [Examples by task](docs/examples.md) · [Desktop JVM](desktop-only/README.md)
 

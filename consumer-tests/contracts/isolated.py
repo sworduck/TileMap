@@ -21,7 +21,8 @@ cases = {
             val open = rememberMbTiles(file)
             if (open is MbTilesState.Ready) TileMap(open.archive.source)""",
     "tilemap-roads": """val state = rememberTileMapState(GeoPoint(0.0,0.0), 1.0)
-            val layer = rememberRoads(state, listOf("a"), { it }, { path })
+            val layer = rememberRoads(state, listOf("a"), { it }, { path },
+                panCache = RoadPanCache(minPadding = 8.dp))
             TileMap(source, state = state) { roads(layer) }"""
 }
 parser = argparse.ArgumentParser(description=__doc__)
@@ -53,7 +54,7 @@ if args.pin_http:
 assert gradle.count('implementation("dev.tilemap:') == 1
 assert f'implementation("dev.tilemap:{m}:' in gradle
 build.write_text(gradle + "\n", encoding="utf8")
-imports = "import dev.tilemap.roads.*" if m == "tilemap-roads" else ""
+imports = "import androidx.compose.ui.unit.dp\nimport dev.tilemap.roads.*" if m == "tilemap-roads" else ""
 code = """package example
 
 import androidx.activity.ComponentActivity

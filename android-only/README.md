@@ -1,6 +1,6 @@
 # TileMap XYZ · пример для Android Studio
 
-Откройте эту папку как отдельный проект. Gradle загрузит TileMap 0.1.1 из Maven Central. Для первой синхронизации потребуется интернет.
+Откройте эту папку как отдельный проект. Gradle загрузит TileMap 0.2.0 из Maven Central. Для первой синхронизации потребуется интернет.
 
 Откройте каталог с этим README через **File → Open**, дождитесь синхронизации Gradle и выберите **network** для сетевой карты или **app** для локальной. Это отдельный проект Android с Jetpack Compose. Плагины Kotlin Multiplatform и Compose Multiplatform приложению не нужны.
 
@@ -110,7 +110,7 @@ setContent { TileMap(tileSource = source) }
 
 ~~~kotlin
 dependencies {
-    implementation("io.github.sworduck:tilemap-ktor:0.1.1")
+    implementation("io.github.sworduck:tilemap-ktor:0.2.0")
 }
 ~~~
 
@@ -118,7 +118,7 @@ dependencies {
 
 ~~~kotlin
 dependencies {
-    implementation("io.github.sworduck:tilemap:0.1.1")
+    implementation("io.github.sworduck:tilemap:0.2.0")
 }
 ~~~
 

@@ -9,12 +9,17 @@ Use JDK 21 and the SDK packages listed in [CI](.github/workflows/verify.yml). Fo
 ~~~powershell
 .\gradlew.bat stage10
 python -B tools/check_licenses.py android-only/repository
+python -B tools/check_kotlin_compatibility.py
 python -B tools/api/test_api.py
 python -B tools/api/verify.py --repo android-only/repository
 python -B consumer-tests/contracts/verify_consumers.py build/consumer-check --repo android-only/repository
 ~~~
 
+The library compiler, Kotlin language level and published standard library have separate version constraints. Keep the 2.3 language level in each library module. When changing the compiler or standard library, test the local Maven artifacts with Kotlin and Compose plugins 2.3.21 in both a plain Android app and KMP on Gradle 8.14.9, AGP 8.13.2 and compile SDK 36. Check Debug, minified Release and Desktop. The metadata check above supplements these builds. It cannot detect all transitive upgrades.
+
 Review Kotlin default arguments, named parameters and binary compatibility before changing a public signature. Update the [Kotlin source baseline](tools/api/source-api.tsv) with `python -B tools/api/verify.py --update` only after reviewing the diff. Android and Desktop ABI checks have separate baselines. Include English KDoc for new public declarations and parameters.
+
+Before 1.0.0, reviewed breaking changes are allowed. Starting with 1.0.0, preserve stable source, binary, behavioral and persisted-data compatibility on every subsequent release. Keep old entry points as delegating bridges and test old clients, including plain Android. Record a release baseline at 1.0.0. Do not replace it with the working snapshot. See the [compatibility policy](docs/compatibility.md).
 
 ## Documentation and examples
 

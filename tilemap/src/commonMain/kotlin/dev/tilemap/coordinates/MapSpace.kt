@@ -58,6 +58,8 @@ interface MapSpace<P : Any> {
 
 /**
  * Finite image pyramid for floor plans and other non-geographic images.
+ * One level may contain many tiles. A 1024 × 1024 plan at the default tile size requires
+ * sixteen files at level zero. Use [rememberImageTileSource] for one unpadded image.
  *
  * @param id Stable identifier shared by layers that use the same coordinate system.
  * @param widthPx Image width in pixels at the highest resolution.
@@ -75,6 +77,15 @@ class PixelSpace(
     init {
         require(id.isNotBlank()) { "Space id must not be blank" }
         require(levels > 0) { "levels must be positive" }
+    }
+
+    // Only the single-image factory opts into unpadded edges and a wider overview range.
+    internal var singleImage: Boolean = false
+        private set
+
+    internal constructor(id: String, widthPx: Int, heightPx: Int) :
+        this(id, widthPx, heightPx, 1, maxOf(widthPx, heightPx)) {
+        singleImage = true
     }
 
     /** Finite image grid, with level zero as the coarsest level. */

@@ -41,7 +41,8 @@ internal actual fun drawTileIntoCanvas(
     paintPlatform: PaintPlatform,
     l: Int,
     t: Int,
-    tileScaled: Int,
+    width: Int,
+    height: Int,
     x0: Int,
     y0: Int
 ) {
@@ -49,7 +50,7 @@ internal actual fun drawTileIntoCanvas(
         bitmap,
         /* The change of referential is done by offsetting coordinates by (x0, y0) */
         dstOffset = IntOffset(l - x0, t - y0),
-        dstSize = IntSize(width = tileScaled, height = tileScaled),
+        dstSize = IntSize(width, height),
         paint = paintPlatform.paint
     )
 }

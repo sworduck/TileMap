@@ -62,6 +62,8 @@ fun <P : Any, A> EditorFrame(
     map: @Composable (Modifier) -> Unit
 ) {
     val editor = session.editor
+    // A new owner restores an already dirty document. The durable status below follows writes.
+    val openedDraft = remember(session, editor.baseRevision) { editor.isDirty }
     require(editing.editor === editor)
     val scope = rememberCoroutineScope()
     val selecting = editing.isPicking
@@ -154,6 +156,16 @@ fun <P : Any, A> EditorFrame(
         }
         BasicText(note, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             style = TextStyle(if (failure != null || conflict) alert else ink,14.sp), minLines = 2)
+        if (!conflict && !selecting && !saving && failure == null && !session.backupPending) {
+            val storage = when {
+                reviewing -> "На диске · версия " + editor.baseRevision
+                openedDraft && editor.isDirty -> "Черновик восстановлен · изменения на диске"
+                editor.isDirty -> "Черновик на диске · можно перезапустить приложение"
+                else -> null
+            }
+            if (storage != null) BasicText(storage, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = TextStyle(blue, 13.sp))
+        }
     }
     val controls: @Composable () -> Unit = {
         BasicText("Вершин ${path.vertices.size}    Шагов ${editor.undoCount}    " +
@@ -227,7 +239,7 @@ fun <P : Any, A> EditorFrame(
                 Column(Modifier.heightIn(max = limit * .25f).verticalScroll(rememberScrollState()),
                     verticalArrangement = spacing) { heading() }
                 map(Modifier.weight(1f).fillMaxWidth().then(clip))
-                Column(Modifier.heightIn(max = limit * .42f).verticalScroll(rememberScrollState()),
+                Column(Modifier.heightIn(max = limit * .45f).verticalScroll(rememberScrollState()),
                     verticalArrangement = spacing) { controls() }
             }
         }

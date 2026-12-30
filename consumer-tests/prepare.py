@@ -23,7 +23,7 @@ def resolve_repo(args):
 
 def coordinates(maven):
     # Release preparation rewrites the local coordinates for its own checkout.
-    return ("dev.tilemap", "0.1.0-SNAPSHOT") if maven else ("io.github.sworduck", "0.1.1")
+    return ("dev.tilemap", "0.1.0-SNAPSHOT") if maven else ("io.github.sworduck", "0.2.0")
 
 
 def dependency(maven, name):
@@ -194,6 +194,12 @@ def generate(out, maven, kmp, network, roads=False, *, agp8=False, legacy_kmp=Fa
         return
     ui = "shared/src/commonMain/kotlin/example/" if kmp else "app/src/main/kotlin/example/"
     write(ui + "MapScreen.kt", source("RoadScreen.kt" if roads and not network else "MapScreen.kt"))
+    if roads and not network:
+        choices = repo / "examples/roads/src/main/kotlin/example/RoadCacheMode.kt"
+        write(ui + "RoadCacheMode.kt", choices.read_text(encoding="utf8"))
+    if not network:
+        plan = (repo / "docs/image-source.md").read_text(encoding="utf8").split("~~~kotlin")[1].split("~~~")[0]
+        write(ui + "ImagePlan.kt", plan)
     if roads:
         snippet = (repo / "docs/roads.md").read_text(encoding="utf8").split("## Выбор участка")[1].split("~~~kotlin")[1].split("~~~")[0]
         write(ui + "RoadReadme.kt", "package example.readme.roads\n" + snippet)
@@ -232,11 +238,13 @@ def generate(out, maven, kmp, network, roads=False, *, agp8=False, legacy_kmp=Fa
     if roads and not network:
         guide = (guide.split("## Первый экран")[0] +
             "## Выбор участка\n\nКнопка «Весь город» показывает все 5 000 участков на общем Canvas. "
-            "Кнопка «Район» возвращает крупный масштаб. Нажмите на дорогу или переместите карту. "
+            "В «Меню» кнопка «Район» возвращает крупный масштаб. Нажмите на дорогу или переместите карту. "
             "Счётчик показывает число отобранных участков из 5 000. "
             "Выберите «Весь город», немного приблизьте карту и подвигайте её. Кэш сдвига и группировка включаются независимо. Порог каждого режима равен 2 000 участкам. "
+            "В «Меню» → «Настройки» нажимайте «Кэш сдвига», чтобы менять запас по краям или выключить кэш. "
+            "Режим «авто 8–48 dp» подбирает запас в пределах 16 МиБ на слой. "
             "Фиолетовый трек содержит 10 000 сегментов и не перехватывает касания. "
-            "В «Настройках» кнопка «Упрощение трека» переключает режимы при движении, всегда и выкл. В «Списке дорог» введите номер и выберите участок через Tab и Enter. "
+            "В «Меню» → «Настройки» кнопка «Упрощение трека» переключает режимы при движении, всегда и выкл. В «Списке дорог» введите номер и выберите участок через Tab и Enter. "
             "На остановленной карте каждый участок рисуется отдельно. "
             "Кнопка «Нажатие» переключает режимы подтверждения. Временная подсветка оранжевая, "
             "выбранный участок красный. Нажатие на пустое место снимает выбор.\n\n[Код экрана](@sourceMapScreen.kt)\n\n@extra\n")

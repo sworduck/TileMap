@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.translate
@@ -47,6 +48,7 @@ internal fun TileCanvas(
     tilesToRender: TileDrawList,
     isFilteringBitmap: () -> Boolean,
     opacity: Float = 1f,
+    imageSize: IntSize? = null,
 ) {
     val placeholders = dev.tilemap.LocalTilePlaceholders.current
     val holes = remember(frame, tilesToRender, placeholders) {
@@ -93,13 +95,14 @@ internal fun TileCanvas(
         if (holes.isNotEmpty()) {
             val level = checkNotNull(frame?.window).level
             val span = tileSize * zoomPRState.scale / checkNotNull(visibleTilesResolver.getScaleForLevel(level))
-            val side = span.toFloat()
+            val width = imageSize?.let { (it.width * zoomPRState.scale).toFloat() } ?: span.toFloat()
+            val height = imageSize?.let { (it.height * zoomPRState.scale).toFloat() } ?: span.toFloat()
             for ((row, col, painter) in holes) {
                 val x = (col * span - zoomPRState.scrollX).toFloat()
                 val y = (row * span - zoomPRState.scrollY).toFloat()
                 translate(x, y) {
-                    clipRect(0f, 0f, side, side) {
-                        with(painter) { draw(Size(side, side), alpha = opacity) }
+                    clipRect(0f, 0f, width, height) {
+                        with(painter) { draw(Size(width, height), alpha = opacity) }
                     }
                 }
             }
@@ -135,6 +138,7 @@ internal fun TileCanvas(
                         tile = tile,
                         opacity = opacity,
                         tileScaled = tileScaled,
+                        imageSize = imageSize,
                         phi = 0,
                         x0 = x0,
                         y0 = y0,
@@ -149,6 +153,7 @@ internal fun TileCanvas(
                             tile = tile,
                             opacity = opacity,
                             tileScaled = tileScaled,
+                            imageSize = imageSize,
                             phi = i * colCount,
                             x0 = x0,
                             y0 = y0,
@@ -185,6 +190,7 @@ private fun DrawScope.drawTile(
     opacity: Float,
     tileScaled: Int,
     phi: Int,
+    imageSize: IntSize?,
     x0: Int,
     y0: Int,
     colorFilterProvider: ColorFilterProvider?,
@@ -199,7 +205,8 @@ private fun DrawScope.drawTile(
     setTilePaintProperties(paint, alpha = tile.alpha * opacity, colorFilter)
 
     drawIntoCanvas {
-        drawTileIntoCanvas(it, bitmap, paint, l, t, tileScaled, x0, y0)
+        drawTileIntoCanvas(it, bitmap, paint, l, t,
+            imageSize?.width ?: tileScaled, imageSize?.height ?: tileScaled, x0, y0)
     }
 }
 
@@ -258,7 +265,8 @@ internal expect fun drawTileIntoCanvas(
     paintPlatform: PaintPlatform,
     l: Int,
     t: Int,
-    tileScaled: Int,
+    width: Int,
+    height: Int,
     x0: Int,
     y0: Int
 )

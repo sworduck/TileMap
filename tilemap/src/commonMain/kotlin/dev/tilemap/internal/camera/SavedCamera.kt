@@ -17,7 +17,7 @@ internal data class SavedCamera(val id: String, val grid: TileGrid, val point: U
                     (values[5] as? Int ?: return null)..(values[6] as? Int ?: return null))
                 val point = UnitPoint(values[7] as? Double ?: return null, values[8] as? Double ?: return null)
                 val zoom = values[9] as? Double ?: return null
-                if (zoom !in (grid.zoomRange.first - 1.0)..grid.zoomRange.last.toDouble()) return null
+                if (zoom !in grid.minSavedZoom..grid.zoomRange.last.toDouble()) return null
                 SavedCamera(id, grid, point, zoom)
             } catch (_: IllegalArgumentException) { null }
         }

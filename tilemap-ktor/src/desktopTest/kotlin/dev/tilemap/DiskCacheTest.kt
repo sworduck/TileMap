@@ -79,6 +79,53 @@ class DiskCacheTest {
         Unit
     }
 
+    @Test fun agedTileRevalidatesAfterAnOutageWhileFreshNeighbourStaysLocal() = runBlocking {
+        val dir = Files.createTempDirectory("tilemap-age").toFile()
+        val cache = TileDiskCache(dir.path, "age")
+        val fresh = TileId(2, 1, 0)
+        val aged = TileId(2, 1, 1)
+        try {
+            Server { attempt ->
+                responseHeaders.add("Cache-Control", "max-age=600")
+                responseHeaders.add("ETag", "\"v1\"")
+                when {
+                    attempt <= 2 -> {
+                        responseHeaders.add("Age", if (attempt == 1) "30" else "900")
+                        reply()
+                    }
+                    requestHeaders.getFirst("If-None-Match") != "\"v1\"" -> reply(412)
+                    attempt == 3 -> reply(503)
+                    else -> reply(304)
+                }
+            }.use { server ->
+                fun open() = RemoteTiles(server.url, TileHttpOptions(maxRetries = 0), { emptyMap() }) {
+                    server.cached(cache, "1")
+                }.also { it.attach() }
+                val first = open()
+                try {
+                    assertContentEquals(png, first.load(fresh, 256))
+                    assertContentEquals(png, first.load(aged, 256))
+                } finally { first.close() }
+                val reopened = open()
+                try {
+                    assertContentEquals(png, reopened.load(fresh, 256))
+                    val error = assertFailsWith<dev.tilemap.internal.session.TileFailure> {
+                        reopened.load(aged, 256)
+                    }
+                    assertEquals(503, error.status)
+                    assertTrue(error.retryable)
+                    assertContentEquals(png, reopened.load(aged, 256))
+                    assertContentEquals(png, reopened.load(fresh, 256))
+                    assertEquals(listOf("/2/1/0.png", "/2/1/1.png", "/2/1/1.png", "/2/1/1.png"),
+                        server.requests.map { it.path })
+                } finally { reopened.close() }
+            }
+        } finally {
+            delay(200)
+            dir.deleteRecursively()
+        }
+    }
+
     @Test fun conditional304ReusesTheBody() = runBlocking {
         val dir = Files.createTempDirectory("tilemap-validation").toFile()
         val cache = TileDiskCache(dir.path,"streets")

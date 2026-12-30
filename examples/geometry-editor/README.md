@@ -1,5 +1,7 @@
 # TileMap · Редактор линии и полигона
 
+[Проверка восстановления черновика](recovery.md) · [River Walk с правкой в памяти](../showcase/README.md)
+
 [Подключение и API](API.md) · [Простой вариант](SIMPLE.md) · [Участок с отверстиями](POLYGON.md)
 
 Откройте [examples/](../) в Android Studio, выберите **simple-editor** для готовых элементов управления или **geometry-editor** для своей панели и сохранения черновика. Нажмите **Run**. Оба приложения используют `tilemap-editor` из Maven Central. Нужны Gradle JDK 21, SDK 36 и устройство с API 24 или новее. После сборки примеры работают без сети.
@@ -19,4 +21,4 @@
 - [LineEditorState.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/LineEditorState.kt) координирует перемещение, вставку и прицел.
 - [EditGeometry.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/EditGeometry.kt), [VertexChange.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/VertexChange.kt), [GeometryEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/GeometryEditor.kt) и [RememberEditor.kt](../../tilemap-editor/src/commonMain/kotlin/dev/tilemap/editor/RememberEditor.kt) описывают модель правок, историю и проверку версий.
 
-Для интеграции подключите `io.github.sworduck:tilemap-editor:0.1.1` и импортируйте `dev.tilemap.editor.*`. В исходниках примера нет дополнительного SDK карт или зависимости на Android View. Смотрите [восстановление черновика и переключение между картами](LIFECYCLE.md).
+Для интеграции подключите `io.github.sworduck:tilemap-editor:0.2.0` и импортируйте `dev.tilemap.editor.*`. В исходниках примера нет дополнительного SDK карт или зависимости на Android View. Смотрите [восстановление черновика и переключение между картами](LIFECYCLE.md).

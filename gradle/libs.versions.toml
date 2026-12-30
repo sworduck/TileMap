@@ -1,8 +1,8 @@
 [versions]
-ktor = "3.4.5"
+ktor = "3.5.4"
 okhttp = "5.3.2"
 okhttpDesktop = "5.5.1"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 agp = "9.2.1"
 compose = "1.11.1"
 composeDesktop = "1.12.2"

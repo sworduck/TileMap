@@ -55,6 +55,106 @@ private val middle = GeoPoint(0.0, 0.0)
 private val origin = TileId(0, 0, 0)
 
 class HttpMapTest {
+    @Test fun lateSuccessCannotReplaceTheNewSource() = lateResponse(switch = true, status = 200)
+    @Test fun lateFailureCannotReachTheNewSource() = lateResponse(switch = true, status = 503)
+    @Test fun closingMapWhileLoadingDoesNotDeliverALateFailure() = lateResponse(switch = false, status = 503)
+
+    private fun lateResponse(switch: Boolean, status: Int) = onMain {
+        val release = java.util.concurrent.CountDownLatch(1)
+        val finished = CompletableDeferred<Unit>()
+        // Both sources use the same origin and tile address, only the URL path changes.
+        Server {
+            if (requestURI.path.startsWith("/old/")) {
+                try {
+                    if (release.await(15, java.util.concurrent.TimeUnit.SECONDS)) reply(status, jpg)
+                } finally {
+                    finished.complete(Unit)
+                }
+            } else reply()
+        }.use { server ->
+            var layer by mutableStateOf<String?>("old")
+            lateinit var camera: TileMapState<GeoPoint>
+            val errors = mutableListOf<TileError>()
+            server.screen(content = {
+                camera = rememberTileMapState(middle, 0.0)
+                layer?.let { name ->
+                    val source = rememberUrlTileSource(
+                        server.url.replace("/{z}", "/$name/{z}"), zoomRange = 0..0,
+                        http = TileHttpOptions(timeoutMillis = 20_000, maxRetries = 0)
+                    )
+                    TileMap(source, state = camera, style = still, onTileError = { errors += it })
+                }
+            }) { clients ->
+                try {
+                    until { server.requests.size == 1 && camera.loadState.pending == 1 }
+                    val old = clients.single()
+                    layer = if (switch) "new" else null
+                    if (switch) until { camera.loadState.loaded == 1 && mint() }
+                    else until { !camera.isReady }
+                    assertFalse(finished.isCompleted)
+                    release.countDown()
+                    finished.await()
+                    old.coroutineContext.job.join()
+                    frames(8)
+                    assertTrue(errors.isEmpty())
+                    assertNull(camera.tileError)
+                    if (switch) {
+                        assertTrue(mint())
+                        assertEquals(TileLoadPhase.Complete, camera.loadState.phase)
+                        assertEquals(listOf("/old/0/0/0.png", "/new/0/0/0.png"), server.requests.map { it.path })
+                    } else {
+                        assertEquals(TileLoadPhase.Preparing, camera.loadState.phase)
+                        assertFalse(camera.tryRetryFailedTiles())
+                        assertEquals(1, server.requests.size)
+                    }
+                } finally {
+                    release.countDown()
+                }
+            }
+        }
+    }
+
+    @Test fun retryOnlyTheTemporaryFailureThenMoveAwayFromMissingCoverage() = onMain {
+        val repaired = java.util.concurrent.atomic.AtomicBoolean(false)
+        Server {
+            when (requestURI.path) {
+                "/1/0/0.png" -> reply(404)
+                "/1/1/0.png" -> reply(if (repaired.get()) 200 else 503)
+                else -> reply()
+            }
+        }.use { server ->
+            lateinit var camera: TileMapState<GeoPoint>
+            val errors = mutableListOf<TileError>()
+            server.screen(content = {
+                camera = rememberTileMapState(middle, 1.0)
+                val source = rememberUrlTileSource(server.url, zoomRange = 0..1,
+                    http = TileHttpOptions(maxRetries = 0))
+                TileMap(source, state = camera, style = still, onTileError = { errors += it })
+            }) {
+                until { camera.loadState.phase == TileLoadPhase.Incomplete && errors.isNotEmpty() }
+                val before = camera.loadState
+                assertEquals(4, before.visible)
+                assertEquals(2, before.loaded)
+                assertEquals(1, before.missing)
+                assertEquals(1, before.failed)
+                assertEquals(503, errors.single().httpStatus)
+                val start = camera.center
+                repaired.set(true)
+                assertTrue(camera.tryRetryFailedTiles { it.retryable })
+                until { camera.loadState.loaded == 3 && camera.tileError == null }
+                assertEquals(start, camera.center)
+                assertEquals(1, camera.loadState.missing)
+                assertEquals(0, camera.loadState.failed)
+                assertEquals(5, server.requests.size)
+                assertEquals("/1/1/0.png", server.requests.last().path)
+                camera.moveTo(middle, 0.0)
+                until { camera.loadState.visible == 1 && camera.loadState.phase == TileLoadPhase.Complete }
+                assertEquals(1, server.requests.count { it.path == "/1/0/0.png" })
+                assertEquals(1, errors.size)
+            }
+        }
+    }
+
     @Test fun retryAfterDecoderRejectionBypassesJustTheFailedDiskEntry() = onMain {
         val dir = java.nio.file.Files.createTempDirectory("tilemap-repair-ui").toFile()
         val cache = TileDiskCache(dir.path, "repair")

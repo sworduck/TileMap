@@ -472,4 +472,93 @@ class RoadLayerTest {
             }
         } finally { scene.close() }
     }
+    @Test fun preparesOnceWithoutExposingHiddenHitsAndRechecksPaths() = runBlocking(Dispatchers.Main) {
+        val projections = java.util.concurrent.atomic.AtomicInteger()
+        val space = object : MapSpace<PixelPoint> by source.space {
+            override fun project(point: PixelPoint): UnitPoint {
+                if (point.x == 4077.25) projections.incrementAndGet()
+                return source.space.project(point)
+            }
+        }
+        val map = TileSource("plan",space) { null }
+        val hidden = Street("detail",listOf(PixelPoint(4077.25,4096.0), PixelPoint(4118.0,4096.0)))
+        var items by mutableStateOf(RoadItems(List(511) { line("out$it",10,50,20) } +
+            line("main",3900,4292) + hidden))
+        var forecast by mutableDoubleStateOf(3.8)
+        val hits=mutableListOf<String>()
+        lateinit var state:TileMapState<PixelPoint>
+        lateinit var layer:RoadLayer<PixelPoint,Street>
+        val selector:(Street)->ZoomRange={ if(it.id=="detail") ZoomRange(4.0) else ZoomRange() }
+        val scene=ImageComposeScene(256,256,Density(1f),coroutineContext=Dispatchers.Main) {
+            state=rememberTileMapState(center,3.99)
+            layer=rememberRoads(state,items,Street::id,Street::path,
+                prepareAtZoom=forecast,visibleAt=selector)
+            TileMap(map,state=state) { roads(layer) { item,_ -> hits.add(item.id) } }
+        }
+        try {
+            with(scene) {
+                until("visible") { layer.selectedCount==1 }
+                frames(22)
+                assertEquals(0,projections.get())
+                forecast=4.0
+                until("preparation ran") { projections.get()>0 }
+                frames(8)
+                val n=projections.get()
+                assertEquals(1,layer.selectedCount)
+                tap(128,128)
+                state.moveTo(center,4.0)
+                until("prepared band") { layer.selectedCount==2 }
+                tap(128,128)
+                assertEquals(n,projections.get(),"projection repeated after crossing")
+                state.moveTo(center,3.99)
+                until("out") { layer.selectedCount==1 }
+                items=items.updated(items.lastIndex,hidden.copy(path=listOf(PixelPoint(4000.0,4200.0),PixelPoint(4200.0,4200.0))))
+                frames(20)
+                state.moveTo(center,4.0)
+                until("changed target") { layer.selectedCount==2 }
+                tap(128,128)
+                assertEquals(listOf("main","detail","main"),hits)
+            }
+        } finally { scene.close() }
+    }
+
+    @Test fun cancelObsoletePreparedBandOnReplacement() = runBlocking(Dispatchers.Main) {
+        val entered=java.util.concurrent.CountDownLatch(1)
+        val release=java.util.concurrent.CountDownLatch(1)
+        val space=object: MapSpace<PixelPoint> by source.space {
+            override fun project(point: PixelPoint): UnitPoint {
+                if(point.x==4077.25) {
+                    entered.countDown()
+                    check(release.await(10,java.util.concurrent.TimeUnit.SECONDS))
+                }
+                return source.space.project(point)
+            }
+        }
+        val map=TileSource("cancel",space) { null }
+        val hidden=Street("detail",listOf(PixelPoint(4077.25,4096.0),PixelPoint(4120.0,4096.0)))
+        var items by mutableStateOf(RoadItems(List(512) { line("out$it",10,50,20) }+hidden))
+        val hits=mutableListOf<String>()
+        lateinit var state: TileMapState<PixelPoint>
+        lateinit var layer: RoadLayer<PixelPoint,Street>
+        val scene=ImageComposeScene(256,256,Density(1f),coroutineContext=Dispatchers.Main) {
+            state=rememberTileMapState(center,3.9)
+            layer=rememberRoads(state,items,Street::id,Street::path,prepareAtZoom=4.0) {
+                if(it.id=="detail") ZoomRange(4.0) else ZoomRange()
+            }
+            TileMap(map,state=state,onMapClick={hits.add("map")}) { roads(layer) { item,_ -> hits.add(item.id) } }
+        }
+        try {
+            with(scene) {
+                until("blocked") { entered.count==0L }
+                items=items.updated(items.lastIndex,line("detail",3900,4292,4220))
+                frames(3)
+                release.countDown()
+                state.moveTo(center,4.0)
+                until("new band") { layer.selectedCount==1 }
+                frames(12)
+                tap(128,128)
+                assertEquals(listOf("map"),hits)
+            }
+        } finally { release.countDown();scene.close() }
+    }
 }

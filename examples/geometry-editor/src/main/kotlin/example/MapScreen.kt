@@ -19,7 +19,7 @@ fun MapScreen(
     onSwitch: () -> Unit,
     onReload: () -> Unit
 ) {
-    val source = remember { xyzTileSource("city", 0..3) { t -> read("${t.z}/${t.x}/${t.y}.png") } }
+    val source = remember(read) { xyzTileSource("city", 0..3) { t -> read("${t.z}/${t.x}/${t.y}.png") } }
     val camera = rememberTileMapState(GeoPoint(0.0,0.0),3.0)
     val editor = session.editor
     var warning by remember(editor, editor.version, editor.selection) { mutableStateOf<String?>(null) }

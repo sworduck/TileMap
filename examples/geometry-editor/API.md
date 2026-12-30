@@ -1,6 +1,6 @@
 # Редактор TileMap · два способа подключения
 
-Подключите одну зависимость `io.github.sworduck:tilemap-editor:0.1.1`. Она включает оба уровня API и транзитивно подключает ядро. Приложения с одной только картой не получают редактор. Модули Ktor, дорог и MBTiles подключаются отдельно по необходимости.
+Подключите одну зависимость `io.github.sworduck:tilemap-editor:0.2.0`. Она включает оба уровня API и транзитивно подключает ядро. Приложения с одной только картой не получают редактор. Модули Ktor, дорог и MBTiles подключаются отдельно по необходимости.
 
 | Задача | Где начать |
 |---|---|
@@ -19,7 +19,7 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.sworduck:tilemap-editor:0.1.1")
+    implementation("io.github.sworduck:tilemap-editor:0.2.0")
 }
 ```
 
@@ -31,7 +31,7 @@ dependencies {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.sworduck:tilemap-editor:0.1.1")
+            implementation("io.github.sworduck:tilemap-editor:0.2.0")
         }
     }
 }

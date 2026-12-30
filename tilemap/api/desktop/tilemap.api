@@ -111,6 +111,10 @@ public final class dev/tilemap/GeoPoint {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/tilemap/ImageTileSourceKt {
+	public static final fun rememberImageTileSource (Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Ldev/tilemap/TileSource;
+}
+
 public final class dev/tilemap/InteractiveLineKt {
 	public static final fun polyline-K9pNI9s (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;JFFFLkotlin/jvm/functions/Function1;)V
 	public static synthetic fun polyline-K9pNI9s$default (Ldev/tilemap/MapScope;Ljava/lang/String;Ljava/util/List;JFFFLkotlin/jvm/functions/Function1;ILjava/lang/Object;)V

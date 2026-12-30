@@ -7,7 +7,7 @@ The regular checkout keeps local development snapshots. A release workspace has 
 Run from a clean checkout with JDK 21, Python 3.11+, the Android SDK used in [CI](../../.github/workflows/verify.yml) and GnuPG. Choose a fresh sibling directory. The project owner still needs to [confirm the namespace in Central](https://central.sonatype.org/register/namespace/). GitHub repository access alone does not confirm Maven publishing rights.
 
 ~~~powershell
-python -B tools/release/prepare.py ../TileMap-RC --version 0.1.1 --group io.github.sworduck --github sworduck/TileMap
+python -B tools/release/prepare.py ../TileMap-RC --version 0.2.0 --group io.github.sworduck --github sworduck/TileMap
 Set-Location ../TileMap-RC
 .\gradlew.bat "-Dmaven.repo.local=$pwd/android-only/repository" :tilemap:publishToMavenLocal :tilemap-ktor:publishToMavenLocal :tilemap-roads:publishToMavenLocal :tilemap-editor:publishToMavenLocal :tilemap-mbtiles:publishToMavenLocal :tilemap-location:publishToMavenLocal
 python -B tools/pin_local.py
@@ -44,7 +44,7 @@ The check builds Android Debug and minified Release consumers with and without a
 Before real signing, verify the project URL and owner, final tag, POMs, source archives, license notices and [Central requirements](https://central.sonatype.org/publish/requirements/). Confirm the signing key and [distribute its public part](https://central.sonatype.org/publish/requirements/gpg/) using the publisher account. Keep secret key material outside the checkout. Only use a trusted release workspace. The examples use the public fingerprint of the exact signing key or subkey. Let the configured GPG agent handle the passphrase.
 
 ~~~powershell
-python -B tools/release/bundle.py --repo android-only/repository --fingerprint $env:TILEMAP_SIGNING_FINGERPRINT --output ../TileMap-0.1.1.zip
+python -B tools/release/bundle.py --repo android-only/repository --fingerprint $env:TILEMAP_SIGNING_FINGERPRINT --output ../TileMap-0.2.0.zip
 ~~~
 
 The bundle contains 14 publications across six modules. The script checks local metadata references and Gradle file digests, adds the full Dokka reference to each documentation JAR and verifies each signature and sidecar. It does not contact Central. After owner approval, use the [Portal validation workflow](https://central.sonatype.org/publish/publish-portal-api/) with `USER_MANAGED`. Inspect validation results before approving publication. Keep the repository private until a separate public release decision. After publication verify a clean install from `mavenCentral()` without any local repository and update both quick starts.

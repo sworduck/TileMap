@@ -33,7 +33,7 @@ python -B consumer-tests/prepare.py android build/map-android --agp8
 python -B consumer-tests/prepare.py kmp build/map-kmp --agp8
 ~~~
 
-По умолчанию используется `io.github.sworduck:tilemap-ktor:0.1.1`. Флаг `--local` выбирает локальные тайлы без сетевого клиента. Для проверки сборки самой библиотеки укажите `--repo PATH`.
+По умолчанию используется `io.github.sworduck:tilemap-ktor:0.2.0`. Флаг `--local` выбирает локальные тайлы без сетевого клиента. Для проверки сборки самой библиотеки укажите `--repo PATH`.
 
 ## Проверка зависимостей
 

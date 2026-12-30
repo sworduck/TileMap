@@ -4,7 +4,7 @@
 
 ## Available now
 
-[Version 0.1.1](https://github.com/sworduck/TileMap/releases/tag/v0.1.1) ships six modules on Maven Central. The [Android Studio projects](examples/README.md) in main use the published artifacts. The [API reference](docs/api.md) and [optional agent skill](skills/tilemap/SKILL.md) cover that version.
+[Version 0.2.0](https://github.com/sworduck/TileMap/releases/tag/v0.2.0) ships six modules on Maven Central. The [Android Studio projects](examples/README.md) in main use the published artifacts. The [API reference](docs/api.md) and [optional agent skill](skills/tilemap/SKILL.md) cover that version.
 
 ## Current priorities
 

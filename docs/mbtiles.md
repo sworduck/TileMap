@@ -8,7 +8,7 @@
 
 ~~~kotlin
 dependencies {
-    implementation("io.github.sworduck:tilemap-mbtiles:0.1.1")
+    implementation("io.github.sworduck:tilemap-mbtiles:0.2.0")
 }
 ~~~
 
@@ -123,7 +123,7 @@ suspend fun readOne(file: File): ByteArray? =
 
 ## Android в KMP
 
-В `commonMain` подключите `io.github.sworduck:tilemap:0.1.1`. В Android-приложении или `androidMain` подключите `io.github.sworduck:tilemap-mbtiles:0.1.1`. В Android-коде файл открывается тем же `rememberMbTiles`, затем в общий экран передаются `archive.source`, `archive.initialCenter` и `archive.initialZoom`. Общий код не импортирует `File` или SQLite.
+В `commonMain` подключите `io.github.sworduck:tilemap:0.2.0`. В Android-приложении или `androidMain` подключите `io.github.sworduck:tilemap-mbtiles:0.2.0`. В Android-коде файл открывается тем же `rememberMbTiles`, затем в общий экран передаются `archive.source`, `archive.initialCenter` и `archive.initialZoom`. Общий код не импортирует `File` или SQLite.
 
 ~~~kotlin
 import androidx.compose.runtime.Composable

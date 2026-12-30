@@ -20,21 +20,21 @@ import dev.tilemap.*
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-private data class Stop(val name: String, val point: GeoPoint)
+private data class Stop(val id: String, val name: String, val point: GeoPoint)
 private val start = GeoPoint(34.0, -48.0)
 private val center = GeoPoint(0.0, 0.0)
-private val stops = listOf(Stop("Парк", GeoPoint(8.0, 27.0)), Stop("Сад", GeoPoint(8.0, 30.0)))
+private val stops = listOf(Stop("park", "Парк", GeoPoint(8.0, 27.0)), Stop("garden", "Сад", GeoPoint(8.0, 30.0)))
 private val ink = Color(0xFF142E35)
 private val accent = Color(0xFF006E66)
 
 @Composable
 fun MapScreen(read: (String) -> ByteArray) {
-    val source = remember { xyzTileSource("local", 0..2) { t -> read("${t.z}/${t.x}/${t.y}.png") } }
+    val source = remember(read) { xyzTileSource("local", 0..2) { t -> read("${t.z}/${t.x}/${t.y}.png") } }
     val state = rememberTileMapState(center, 2.0)
     val scope = rememberCoroutineScope()
     var choice by rememberSaveable { mutableStateOf("Выберите метку") }
     var visible by rememberSaveable { mutableStateOf(true) }
-    val groups = rememberMarkerClusters(state, stops, Stop::name, Stop::point,
+    val groups = rememberMarkerClusters(state, stops, Stop::id, Stop::point,
         contentDescription = Stop::name, onItemClick = { choice = it.name },
         onClusterClick = { choice = it.items.joinToString(" и ") { place -> place.name } })
     val side = with(LocalDensity.current) { 922.toDp() }
@@ -45,19 +45,26 @@ fun MapScreen(read: (String) -> ByteArray) {
             BasicText(choice, style = TextStyle(ink, 23.sp, FontWeight.Bold))
             Box(Modifier.fillMaxWidth().aspectRatio(1.12f).clip(RoundedCornerShape(18.dp)).background(Color.White)) {
                 if (visible) {
-                    TileMap(source, state = state, style = TileMapStyle(fadeInMillis = 0),
+                    TileMap(source, state = state,
                         onMapClick = { choice = "Точка на карте" }) {
                         polyline("walk", listOf(start, center, stops.first().point), color = accent)
                         marker("station", start, contentDescription = "Вокзал", onClick = { choice = "Выбран вокзал" }) {
-                            DefaultMapMarker(Modifier.size(32.dp, 40.dp), accent)
+                            // Match keyboard focus to the touch target and keep the pin tip anchored.
+                            Box(Modifier.size(48.dp), contentAlignment = Alignment.BottomCenter) {
+                                DefaultMapMarker(color = accent)
+                            }
                         }
-                        clusteredMarkers(groups, clusterDescription = { "Две остановки" })
+                        clusteredMarkers(groups, clusterDescription = { "Остановок в группе — ${it.items.size}" })
                     }
                 } else BasicText("Карта закрыта", Modifier.align(Alignment.Center), TextStyle(ink, 16.sp))
             }
             val info = if (!visible) "Нет активной карты"
-                else if (state.loadState.phase != TileLoadPhase.Complete) "Загрузка"
-                else "Готово · z${(state.zoom * 100).roundToInt()}"
+                else when (state.loadState.phase) {
+                    TileLoadPhase.Incomplete -> if (state.loadState.failed > 0) "Ошибка загрузки карты"
+                        else "Нет части карты. Измените масштаб"
+                    TileLoadPhase.Complete -> "Готово · z${(state.zoom * 100).roundToInt()}"
+                    else -> "Загрузка"
+                }
             BasicText(info, style = TextStyle(ink, 15.sp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Action(if (visible) "Закрыть" else "Вернуть") { visible = !visible }

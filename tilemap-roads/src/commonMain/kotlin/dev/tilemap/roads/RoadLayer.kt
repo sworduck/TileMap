@@ -179,7 +179,7 @@ internal fun <P : Any, T : Any> rememberRoadLayer(
     state: TileMapState<P>, items: List<T>, key: (T) -> String, points: (T) -> List<P>,
     width: Dp, hitTolerance: Dp, overscan: Dp, grouping: RoadGrouping?, panCache: RoadPanCache?,
     simplification: RoadSimplification?, sourceIndices: IntArray?,
-    bandSource: Any? = null, band: Int = 0
+    bandSource: Any? = null, band: Int = 0, preparation: Preparation<T>? = null
 ): RoadLayer<P,T> {
     require(width.value.isFinite() && width.value > 0f) { "Invalid road width" }
     require(hitTolerance.value.isFinite() && hitTolerance.value >= 0f) { "Invalid hit tolerance" }
@@ -228,6 +228,7 @@ internal fun <P : Any, T : Any> rememberRoadLayer(
     if (bands != null && active != null && (active === cached || active.input === request)) {
         // Store committed indices only. Interrupted compositions cannot replace a valid band.
         SideEffect { bands.put(band, active) }
+        if (preparation != null) PrepareRoadBand(state, preparation, bands, active, key, points)
     }
     val selected = remember(active,request,area,cached) {
         derivedStateOf(structuralEqualityPolicy()) {

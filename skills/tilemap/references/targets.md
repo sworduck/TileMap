@@ -8,7 +8,7 @@ For an Android + Desktop app sharing an OSM screen, merge the following into the
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.sworduck:tilemap-ktor:0.1.1")
+            implementation("io.github.sworduck:tilemap-ktor:0.2.0")
         }
     }
 }

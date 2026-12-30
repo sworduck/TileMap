@@ -10,7 +10,7 @@ Identify the consuming module, targets, Compose setup and existing TileMap versi
 
 ## Choose the dependency
 
-Match the resolved version. All six modules of **0.1.1** are available from Maven Central under `io.github.sworduck`. Kotlin imports use `dev.tilemap`. Development builds use different coordinates. Read [setup](references/setup.md) for repository selection, Android and R8. For existing KMP or JVM projects also read [targets](references/targets.md).
+Match the resolved version. The bundled index tracks this checkout and can include unreleased declarations. All six modules of **0.2.0** are available from Maven Central under `io.github.sworduck`. Kotlin imports use `dev.tilemap`. Development builds use different coordinates. Read [setup](references/setup.md) for repository selection, Android and R8. For existing KMP or JVM projects also read [targets](references/targets.md).
 
 | Need | Artifact | Guide |
 | --- | --- | --- |
@@ -28,6 +28,8 @@ Each add-on includes the core. Combine add-ons only as needed. A supplied `UserL
 - For a first interactive OSM map use `OsmMap()` from `dev.tilemap` with `tilemap-ktor`. Preserve visible attribution. For a supplied source use `TileMap(tileSource = source)`. Give the map bounded dimensions.
 - Keep one remembered camera per map. Construct composable sources, clusters, road layers and editing state before the map content lambda. Declare markers and layers inside that lambda. Ordinary Compose controls belong outside it.
 - Use stable business keys. Keep camera, selection and draft lifetimes independent of tile refreshes. `GeoPoint` takes latitude then longitude. A floor plan may use a different coordinate type.
+
+- For a single floor plan in 0.2.0 or later use `rememberImageTileSource("floor", widthPx = 1024, heightPx = 640) { png }`. Pass encoded dimensions. For larger plans use a tiled PixelSpace. Levels count resolutions. A 1024 px square grid with 256 px tiles needs 16 files.
 - When uncertain, look up actual overloads from this skill directory with `python scripts/api.py rememberMarkerClusters`, `python scripts/api.py TileMapState.animateTo` or `python scripts/api.py --find onViewportIdle`. The [offline index](references/api.tsv) has module, package, owner and tokenized Kotlin signatures. Search it directly if Python is unavailable. For another version prefer its attached sources. Use the index for lookup. Copy executable syntax from the compiled examples.
 
 ## Verify the change

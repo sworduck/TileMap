@@ -21,7 +21,8 @@ internal class MapComposeAdapter(
     loading: TileLoading,
     center: UnitPoint,
     initialScale: Double,
-    minimum: Double
+    minimum: Double,
+    private val imageSize: IntSize? = null
 ) {
     val budget = TileBudget(loading.parallelism)
     val map = MapState(grid.levelCount, grid.widthPx, grid.heightPx, grid.tileSize, loading.parallelism) {
@@ -87,7 +88,7 @@ internal class MapComposeAdapter(
         MapUI(Modifier.fillMaxSize().onSizeChanged {
             camera.measure(it)
             size = it
-        }.then(input), map, overlay, rasters, paths = if (batch == null) null else {
+        }.then(input), map, overlay, rasters, imageSize = imageSize, paths = if (batch == null) null else {
             { BatchCanvas(batch, grid, map.zoomPanRotateState) }
         })
         if (size.width > 0 && size.height > 0) {

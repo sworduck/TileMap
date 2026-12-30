@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.*
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.*
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.tilemap.*
@@ -78,6 +80,50 @@ class AdaptiveHandlesTest {
             assertFailsWith<IllegalArgumentException> { EditorHandleSettings(8,true,bad,48.dp) }
         }
         assertFailsWith<IllegalArgumentException> { EditorHandleSettings(0,false,0.dp,0.dp) }
+    }
+
+    @Test fun coincidentVerticesKeepDistinctIdsAndLabelsAtEveryFontScale() = onUi {
+        val center = PixelPoint(1024.0, 1024.0)
+        val points = listOf(center, center.copy(x = 1152.0), center, center.copy(y = 896.0))
+        val model = GeometryEditor(EditGeometry.line(points))
+        val vertices = model.geometry.main.vertices
+        val source = TileSource("coincident", PixelSpace("grid", 2048, 2048, 4)) { null }
+        var scale by mutableFloatStateOf(1f)
+        lateinit var editing: LineEditorState<PixelPoint, Unit>
+        var labels = emptyList<String>()
+        val ui = scene {
+            CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                val camera = rememberTileMapState(center, 3.0)
+                val state = rememberLineEditing(model, camera)
+                SideEffect { editing = state }
+                TileMap(source, state = camera) {
+                    val visible = mutableListOf<String>()
+                    lineEditor(state, showMidpoints = false, label = {
+                        state.strings.value.vertex(it.index + 1).also { text -> visible.add(text) }
+                    })
+                    labels = visible
+                }
+            }
+        }
+        try {
+            ui.until("ready") { editing.canAct && labels.isNotEmpty() }
+            assertNotEquals(vertices[0].id, vertices[2].id)
+            for (font in listOf(1f, 1.5f, 2f)) {
+                scale = font
+                ui.frames(3)
+                for (index in listOf(0, 1, 2, 3)) {
+                    assertEquals(EditResult.Applied, editing.selectAdjacent(true))
+                    assertEquals(vertices[index].id, editing.selectedId)
+                    ui.until("Vertex ${index + 1} at $font") {
+                        "Vertex ${index + 1}" in labels &&
+                            !(index == 0 && "Vertex 3" in labels) &&
+                            !(index == 2 && "Vertex 1" in labels)
+                    }
+                }
+            }
+            assertEquals(points, model.geometry.main.points)
+            assertEquals(0, model.undoCount)
+        } finally { ui.close() }
     }
 
     @Test fun denseSelectionSurvivesZoomPaddingAndKeyboardTraversal() = onUi {

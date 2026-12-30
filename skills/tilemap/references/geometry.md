@@ -2,6 +2,8 @@
 
 ## Supplied road features
 
+In 0.2.0 or later, add `prepareAtZoom = 13.0` next to `visibleAt` for a likely next zoom band. This reads hidden keys and paths ahead of display. Use cheap pure selectors and immutable lists. Omit the argument for on-demand loading or Maven Central 0.1.1.
+
 Use core `polyline` for a few paths. For high counts use `tilemap-roads` and import `dev.tilemap.roads` functions. This layer needs point lists from the app. A raster road image is a tile overlay. Streets baked into a raster basemap cannot be picked or filtered individually. This release has no MVT decoder.
 
 ~~~kotlin
@@ -26,6 +28,8 @@ fun Streets(
     }
 }
 ~~~
+
+For large road layers, leave the pan cache disabled unless profiling shows a benefit. With `RoadPanCache()`, the entire padding must fit. In 0.2.0 or later, `RoadPanCache(minPadding = 8.dp)` allows the margin to shrink under the per-layer image budget. Keep the minimum positive and no larger than `padding`. Version 0.1.1 accepts fixed padding only. Test at a constant zoom and check antialiasing during motion.
 
 Use immutable geometry and stable IDs. Check the zoom threshold and tap position. Use optional `RoadGrouping`, `RoadPanCache` or `RoadSimplification` only when profiling and visual requirements justify them. Keep click accuracy and translucent overlaps in the test set.
 

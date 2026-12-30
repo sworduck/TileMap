@@ -43,6 +43,7 @@ internal fun RasterOverlays(adapter: MapComposeAdapter, base: TileGrid, layers: 
                     zoomPRState = map.zoomPanRotateState,
                     visibleTilesResolver = map.visibleTilesResolver,
                     tileSize = map.tileSize,
+                    imageSize = source.space.singleImageSize,
                     fadeInDuration = 0,
                     colorFilterProvider = null,
                     frame = if (layer.placeholders != null) run.frame else null,

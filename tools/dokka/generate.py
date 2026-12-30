@@ -67,8 +67,10 @@ def main():
     jars = classpath(args.repo.resolve(), args.offline) + [str(android)]
     inputs = [root / m / "src" / ("main" if m in modules[-2:] else "commonMain") / "kotlin" for m in modules]
     out = build / "html"
+    # Release preparation substitutes the exact version for the local snapshot token.
+    version = "0.1.0-SNAPSHOT"
     settings = {
-        "moduleName": "TileMap", "moduleVersion": "0.1.0-SNAPSHOT", "outputDir": str(out),
+        "moduleName": "TileMap", "moduleVersion": "development" if version.endswith("-SNAPSHOT") else version, "outputDir": str(out),
         "pluginsClasspath": plugins, "offlineMode": True, "failOnWarning": True,
         "sourceSets": [{
             "includes": [str(here / "overview.md")],
@@ -98,6 +100,9 @@ def main():
         raise SystemExit("Dokka landing page must link all six modules")
     if required - pages or any(out.rglob("dev.tilemap.internal*")):
         raise SystemExit(f"Review public packages and missing pages {required - pages}")
+    from check_links import check, repair
+    print("Repaired grouped function links", repair(out))
+    check(out)
     print("Dokka HTML", out)
 
 

@@ -41,7 +41,7 @@ def check_setup(settings, dependencies, *, local=True):
     # The public README uses Central. Development fixtures resolve the same module
     # from a local repository. Release preparation rewrites the two fixture values.
     group = "dev.tilemap" if local else "io.github.sworduck"
-    version = "0.1.0-SNAPSHOT" if local else "0.1.1"
+    version = "0.1.0-SNAPSHOT" if local else "0.2.0"
     fixture = f'implementation("{group}:tilemap-ktor:{version}")'
     repositories = settings.partition("dependencyResolutionManagement")[2]
     if not all(token in repositories for token in ("google()", "mavenCentral()")):
@@ -56,7 +56,7 @@ def check_setup(settings, dependencies, *, local=True):
             raise ValueError("README Maven repository differs from consumer settings")
         expected, index = fixture, 1
     else:
-        expected, index = 'implementation("io.github.sworduck:tilemap-ktor:0.1.1")', 0
+        expected, index = 'implementation("io.github.sworduck:tilemap-ktor:0.2.0")', 0
     if len(blocks) <= index or blocks[index].strip() != expected:
         raise ValueError(f"Expected this README dependency: {expected}")
     if fixture not in dependencies:

@@ -45,7 +45,7 @@ fun PolygonScreen(
     onSwitch: () -> Unit,
     onReload: () -> Unit
 ) {
-    val source = remember {
+    val source = remember(read) {
         TileSource("city", parcelSpace) { t -> read("${t.z}/${t.x}/${t.y}.png") }
     }
     val camera = rememberTileMapState(PixelPoint(1024.0,1024.0), 3.0)

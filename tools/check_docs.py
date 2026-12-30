@@ -8,7 +8,7 @@ from readme_examples import examples
 
 root = Path(__file__).resolve().parents[1]
 pages = """README.md README.ru.md ROADMAP.md SECURITY.md CHANGELOG.md CONTRIBUTING.md
-tools/release/README.md docs/api.md docs/comparison.md docs/examples.md docs/user-location.md tilemap-editor/README.md
+tools/release/README.md docs/api.md docs/image-source.md docs/compatibility.md docs/comparison.md docs/examples.md docs/user-location.md tilemap-editor/README.md
 skills/tilemap/SKILL.md""".split()
 pages.extend(p.relative_to(root).as_posix() for p in sorted((root / "examples").rglob("*.md"))
              if "build" not in p.relative_to(root).parts)
@@ -45,7 +45,7 @@ def main():
         for value in re.findall(r"\]\(([^)\s]+)\)", content) + re.findall(r'<img src="([^"]+)"', content):
             check_link(page, value)
             links += 1
-    archive = "https://github.com/sworduck/TileMap/releases/download/v0.1.1/TileMap-0.1.1-api.zip"
+    archive = "https://github.com/sworduck/TileMap/releases/download/v0.2.0/TileMap-0.2.0-api.zip"
     for path in ("README.md", "README.ru.md", "docs/api.md"):
         if f"]({archive})" not in text(root / path):
             raise ValueError(f"Missing direct download of the versioned API reference in {path}")
@@ -53,8 +53,8 @@ def main():
         if "(skills/tilemap/SKILL.md)" not in text(root / readme):
             raise ValueError(f"Missing skill entry point in {readme}")
         for module in ("tilemap", "tilemap-ktor", "tilemap-roads", "tilemap-editor", "tilemap-mbtiles", "tilemap-location"):
-            central = f"https://central.sonatype.com/artifact/io.github.sworduck/{module}/0.1.1"
-            dependency = f'implementation("io.github.sworduck:{module}:0.1.1")'
+            central = f"https://central.sonatype.com/artifact/io.github.sworduck/{module}/0.2.0"
+            dependency = f'implementation("io.github.sworduck:{module}:0.2.0")'
             if not any(central in line and dependency in line for line in text(root / readme).splitlines()):
                 raise ValueError(f"Missing Maven Central link or coordinate for {module} in {readme}")
     media = root / "docs/media"

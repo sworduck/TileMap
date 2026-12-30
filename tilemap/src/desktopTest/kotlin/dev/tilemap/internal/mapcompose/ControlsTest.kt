@@ -15,6 +15,16 @@ import kotlin.math.abs
 import kotlin.test.*
 
 class ControlsTest {
+    @Test fun recoveryHintsRespectTheSourceAndServerStatus() {
+        val text = MapStrings()
+        val network = TileError("source", TileId(0, 0, 0), TileErrorKind.NETWORK)
+        assertEquals("Could not connect to the map source", text.tileError(network))
+        assertEquals("Check your connection and try again", text.tileError(network.copy(retryable = true)))
+        val limited = network.copy(kind = TileErrorKind.HTTP_STATUS, httpStatus = 429, retryable = true)
+        assertEquals("HTTP 429. Try again later", text.tileError(limited))
+        assertEquals("HTTP 403", text.tileError(limited.copy(httpStatus = 403, retryable = false)))
+    }
+
     private val source = TileSource("floor", PixelSpace("p",1024,1024,3)) { null }
     private val middle = PixelPoint(512.0,512.0)
 

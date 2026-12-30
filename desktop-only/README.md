@@ -1,6 +1,6 @@
 # Проверка Desktop JVM
 
-Проекты `local` и `network` получают TileMap 0.1.1 из Maven Central. Для данных примеров нужны папки `desktop-only` и `sample/fixtures` из этого репозитория.
+Проекты `local` и `network` получают TileMap 0.2.0 из Maven Central. Для данных примеров нужны папки `desktop-only` и `sample/fixtures` из этого репозитория.
 
 В корне TileMap на Windows x64 с JDK 21 выполните следующие команды.
 

@@ -63,7 +63,7 @@ internal class MapSession<P : Any>(
                 state.overview && frame.usable -> display.overviewScale(frame.x.available, frame.y.available)
                 else -> display.scaleFor(state.initialZoom)
             }
-            adapter = MapComposeAdapter(space.grid, loading, center, scale, display.minScale)
+            adapter = MapComposeAdapter(space.grid, loading, center, scale, display.minScale, space.singleImageSize)
             adapter.configure(style, behavior)
             objects = SceneController(adapter.map, scope, { !closed && state.isReady }, recover, metrics)
             camera = CameraController(adapter.map, this, scope, state, space, center, savedZoom != null,

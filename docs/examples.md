@@ -25,7 +25,27 @@ The app's [dependency list](../examples/showcase/build.gradle.kts) is a regular 
 
 Use `xyzTileSource` when the files follow a Web Mercator XYZ pyramid. In River Walk, `town` converts design pixels on the fictional world into `GeoPoint` values. For a floor plan with its own coordinate system, start with the [PixelSpace floor plan](../examples/place-picker/common/PickerData.kt). Keep IDs stable when filtering or reordering markers. Give actions accessible labels.
 
-A floor plan uses `PixelSpace("floor-1", 1024, 1024, 1)` for a single 1024 × 1024 image. The upper-left corner is `PixelPoint(0.0, 0.0)`. The center is `PixelPoint(512.0, 512.0)`. Use a different space ID for each independent floor. The [picker](../examples/place-picker/common/PickerLab.kt) demonstrates this with two floors.
+### Floor plans
+
+Open the [offline Android demo](../examples/floor-plan/README.md) and compare [two loaders](../examples/floor-plan/src/main/kotlin/example/FloorPlans.kt) using the published 0.2.0 library. Coordinates start at the upper left. The center of this plan is PixelPoint(512.0, 512.0). Give each independent floor its own space ID.
+
+~~~kotlin
+// Inside a composable. pngBytes is an immutable 1024 × 1024 PNG already in memory.
+val single = rememberImageTileSource("floor-1", widthPx = 1024, revision = revision) { pngBytes }
+
+// Alternatively, read sixteen different 256 px tiles through a stable suspending reader.
+val tiled = remember(read, revision) {
+    val space = PixelSpace("floor-1", 1024, 1024, levels = 1)
+    TileSource("pieces", space, revision) { tile ->
+        read("floor/${tile.z}/${tile.x}/${tile.y}.png")
+    }
+}
+TileMap(tileSource = single)
+~~~
+
+Choose one source. Change revision when the data changes. Levels count resolutions. With the default 256 px tiles, a 1024 px square has 16 addresses at level zero. The map remembers its own camera when state is omitted. Pass a state to observe or control it. The single image fits down to 1/16 of its size. For tiled sources, `minDisplayZoom = -1.0` allows one step below the first level. Supply an overview level for smaller windows. Pad partial tiles with transparent pixels.
+
+See the [single-image loader](image-source.md) for rectangular plans and a wider overview range.
 
 ## Cluster markers
 

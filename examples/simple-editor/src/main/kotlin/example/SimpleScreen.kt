@@ -20,10 +20,10 @@ private fun box(x: Double, y: Double, w: Double, h: Double) = listOf(
 fun SimpleScreen(openParcel: Boolean, read: (String) -> ByteArray) {
     val plan = remember { PixelSpace("plan", 2048, 2048, 4) }
     var showPlan by remember { mutableStateOf(true) }
-    val source = remember(showPlan) {
+    val source = remember(showPlan, read) {
         if (!showPlan) TileSource("geometry-only", plan) { null }
         else TileSource("city", plan) { t ->
-            read(t.z.toString() + "/" + t.x + "/" + t.y + ".png")
+            read("${t.z}/${t.x}/${t.y}.png")
         }
     }
     var track by remember { mutableStateOf(box(760.0, 740.0, 520.0, 568.0)) }

@@ -65,7 +65,7 @@ internal fun <P : Any> MapHost(
     Box(modifier.fillMaxSize().onSizeChanged { size = it }) {
         if (size.width > 0 && size.height > 0) {
             var retry by remember(space.id, space.grid, state, loading) { mutableIntStateOf(0) }
-            key(space.id, space.grid, state, loading, retry) {
+            key(space.id, space.grid, space.singleImageSize, state, loading, retry) {
                 val scope = rememberCoroutineScope()
                 var mounted by remember { mutableStateOf<MapSession<P>?>(null) }
                 // Neither an abandoned composition nor a zero-size host may start a worker.

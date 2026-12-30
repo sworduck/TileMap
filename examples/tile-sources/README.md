@@ -6,9 +6,11 @@
 
 Open [examples/](../) in Android Studio, select **tile-sources** and press **Run**. The app uses the published `tilemap-ktor` dependency. No API key, KMP plugin or location permission is required for this demo. The screen starts over Chamonix and needs internet access.
 
+On narrow screens with large text, the source selector and height scale wrap by whole items. Scroll the status area to see additional layers. Tap the attribution below it to open provider links. The recording shows the earlier compact layout.
+
 1. Pan or zoom, then switch between **Карта** (OpenStreetMap), **Спутник** (Esri World Imagery) and **Рельеф** (colorized Terrarium elevation). Compare the center coordinates and zoom above the status panel. Tap **Сброс** to return to Chamonix.
 2. Turn **Подписи Esri** on to add a separate raster overlay of place names and boundaries. It is particularly useful on imagery. The panel reports the number of loaded and visible tiles separately for each layer.
-3. If a request fails, **Повторить** retries only failed visible tiles in that layer. Empty cells reported as missing by a provider are counted separately from errors.
+3. For a temporary failure or an invalid image, **Повторить** retries only those visible tiles in the affected layer. If the server is rate limiting requests, wait before retrying. For missing coverage, switch the base or tap **Сброс**. For missing labels, turn off **Подписи Esri** or change the zoom.
 
 [MainActivity.kt](src/main/kotlin/dev/tilemap/sources/MainActivity.kt) keeps one camera outside the source switch. [Sources.kt](src/main/kotlin/dev/tilemap/sources/Sources.kt) shows the XYZ and ArcGIS row/column conventions, separate cache namespaces and a shared zoom range through level 15. [Relief.kt](src/main/kotlin/dev/tilemap/sources/Relief.kt) decodes heights and applies a color ramp and approximate hill shading off the UI thread. The preview is accelerated and the GIF shows selected frames.
 

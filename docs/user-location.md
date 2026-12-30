@@ -23,10 +23,10 @@ fun MyMap(source: TileSource<GeoPoint>, fix: UserLocation?) {
 Для обычного Android-проекта добавьте зависимость в `app/build.gradle.kts`. Gradle загрузит TileMap из Maven Central. Минимальная версия Android — API 24. Поддерживается обычный плагин приложения с Compose без KMP.
 
 ```kotlin
-implementation("io.github.sworduck:tilemap-location:0.1.1")
+implementation("io.github.sworduck:tilemap-location:0.2.0")
 ```
 
-Модуль подключает ядро. Для `OsmMap` добавьте также `io.github.sworduck:tilemap-ktor:0.1.1`. В проекте с KMP оставьте `tilemap-location` в Android-приложении или `androidMain`. Общему экрану достаточно передать `UserLocation?`. В Desktop координату предоставляет приложение.
+Модуль подключает ядро. Для `OsmMap` добавьте также `io.github.sworduck:tilemap-ktor:0.2.0`. В проекте с KMP оставьте `tilemap-location` в Android-приложении или `androidMain`. Общему экрану достаточно передать `UserLocation?`. В Desktop координату предоставляет приложение.
 
 Манифест библиотеки не добавляет разрешений геолокации. В манифесте приложения перед `<application>` объявите нужный уровень доступа.
 

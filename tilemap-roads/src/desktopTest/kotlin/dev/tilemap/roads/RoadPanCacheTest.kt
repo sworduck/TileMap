@@ -2,8 +2,10 @@
 @file:Suppress("DEPRECATION", "DEPRECATION_ERROR")
 package dev.tilemap.roads
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.*
 import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -11,6 +13,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import dev.tilemap.*
 import kotlinx.coroutines.*
@@ -61,6 +64,52 @@ class RoadPanCacheTest {
         assertNull(policy.sizeFor(Size.Unspecified, 1f))
         assertNull(policy.sizeFor(Size.Zero, 1f))
         assertNull(policy.sizeFor(Size(200f, 200f), Float.NaN))
+    }
+
+    @Test fun adaptiveCacheTracksResizeAndPolicyChanges() = runBlocking(Dispatchers.Main) {
+        lateinit var layer: RoadLayer<PixelPoint, Int>
+        lateinit var state: TileMapState<PixelPoint>
+        var side by mutableIntStateOf(256)
+        val strict = config.copy(padding = 48.dp, maxBytes = 288L * 288 * 4)
+        var policy by mutableStateOf(strict)
+        val hits = mutableListOf<Int>()
+        val scene = ImageComposeScene(320, 320, Density(1f), coroutineContext = Dispatchers.Main) {
+            state = rememberTileMapState(center, 2.0)
+            layer = rememberRoads(state, ids, Int::toString, { rows[it] }, 3.dp, 1.dp, panCache = policy)
+            TileMap(source, modifier = Modifier.size(side.dp), state = state, behavior = behavior) {
+                roads(layer, { Color.Blue }) { id, _ -> hits.add(id) }
+            }
+        }
+        try {
+            scene.until("strict fallback") { layer.selectedCount == ids.size && state.isViewportSettled }
+            assertNull(layer.motion!!.pan!!.recorded)
+            policy = strict.copy(minPadding = 8.dp)
+            scene.until("adaptive") { layer.motion?.pan?.ready == true }
+            val store = layer.motion!!.pan!!
+            val original = assertNotNull(store.recorded)
+            assertEquals(IntSize(288, 288), original.size)
+            state.moveTo(PixelPoint(528.0, 512.0))
+            scene.until("at the margin") { layer.motion!!.moving }
+            scene.frame()
+            assertSame(original, store.recorded)
+            scene.tap(128f, 128f)
+            assertEquals(listOf(8), hits)
+            scene.until("idle") { state.isViewportSettled && !layer.motion!!.moving }
+            side = 272
+            scene.until("minimum margin") { store.ready && store.recorded !== original }
+            assertEquals(IntSize(288, 288), store.recorded?.size)
+            side = 273
+            scene.until("below minimum") { store.recorded == null && !store.ready }
+            side = 192
+            scene.until("full margin") { store.ready }
+            assertSame(store, layer.motion!!.pan)
+            assertEquals(IntSize(288, 288), store.recorded?.size)
+            side = 256
+            policy = strict
+            scene.until("disabled adaptation") {
+                layer.motion?.pan !== store && layer.motion?.pan?.recorded == null && store.recorded == null
+            }
+        } finally { scene.close() }
     }
 
     @Test fun panReusesCommandsAndRestoresExactPixelsAndHits() = runBlocking(Dispatchers.Main) {

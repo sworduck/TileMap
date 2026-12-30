@@ -27,7 +27,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            val source: TileSource<GeoPoint>? = null
             var enabled by rememberSaveable { mutableStateOf(false) }
             val request = rememberLauncherForActivityResult(RequestMultiplePermissions()) {
                 // Recheck the actual grant even after a denial or a partial grant.
@@ -67,7 +66,7 @@ class MainActivity : ComponentActivity() {
                     Action("Настройки геолокации") { startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) }
                 }
                 if (enabled) Action("Отключить геолокацию") { enabled = false }
-                Box(Modifier.weight(1f)) { LocationMap(reading.location, source, enabled) }
+                Box(Modifier.weight(1f)) { LocationMap(reading.location, enabled = enabled) }
             }
         }
     }

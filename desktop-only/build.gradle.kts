@@ -33,7 +33,7 @@ subprojects {
     val localTileMap = providers.gradleProperty("tilemapLocal").isPresent
     val tileMapGroup = if (localTileMap) "dev.tilemap" else "io.github.sworduck"
     dependencies {
-        add("implementation", if (localTileMap) "dev.tilemap:$library:0.1.0-SNAPSHOT" else "io.github.sworduck:$library:0.1.1")
+        add("implementation", if (localTileMap) "dev.tilemap:$library:0.1.0-SNAPSHOT" else "io.github.sworduck:$library:0.2.0")
         add("implementation", "org.jetbrains.compose.foundation:foundation:1.12.2")
         add("implementation", "org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.11.0")
         add("runtimeOnly", "org.jetbrains.skiko:skiko-awt-runtime-windows-x64:0.150.2")

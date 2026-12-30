@@ -49,7 +49,7 @@ android {
 
 val localTileMap = providers.gradleProperty("tilemapLocal").isPresent
 dependencies {
-    implementation(if (localTileMap) "dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT" else "io.github.sworduck:tilemap-ktor:0.1.1")
+    implementation(if (localTileMap) "dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT" else "io.github.sworduck:tilemap-ktor:0.2.0")
     implementation("androidx.compose.foundation:foundation:1.12.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation(platform(libs.androidx.compose.bom))

@@ -12,6 +12,7 @@ import okhttp3.ConnectionPool
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
+import okhttp3.ResponseBody.Companion.toResponseBody
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.net.SocketTimeoutException
@@ -37,6 +38,20 @@ internal fun tileClient(customize: OkHttpClient.Builder.() -> Unit): HttpClient 
         followRedirects = false
         engine {
             config {
+                // Only 200 carries an image. Close other bodies here, after OkHttp has handled
+                // revalidation. It can reuse HTTP/1 for a small body or retire a stalled socket
+                // without Ktor streaming an unused error page or losing the HTTP status.
+                addInterceptor { chain ->
+                    val response = chain.proceed(chain.request())
+                    if (response.code == 200) response else {
+                        response.close()
+                        response.newBuilder()
+                            .removeHeader("Transfer-Encoding")
+                            .header("Content-Length", "0")
+                            .body(ByteArray(0).toResponseBody())
+                            .build()
+                    }
+                }
                 addNetworkInterceptor(TileCertificatePolicy())
                 customize()
                 connectionPool(pool)

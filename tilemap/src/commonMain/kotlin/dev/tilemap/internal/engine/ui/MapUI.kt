@@ -23,7 +23,8 @@ internal fun MapUI(
     state: MapState,
     content: (@Composable () -> Unit)? = null,
     rasters: (@Composable () -> Unit)? = null,
-    paths: (@Composable () -> Unit)? = null
+    paths: (@Composable () -> Unit)? = null,
+    imageSize: androidx.compose.ui.unit.IntSize? = null
 ) {
     val zoomPRState = state.zoomPanRotateState
     val markerState = state.markerRenderState
@@ -53,6 +54,7 @@ internal fun MapUI(
                 zoomPRState = zoomPRState,
                 visibleTilesResolver = state.visibleTilesResolver,
                 tileSize = state.tileSize,
+                imageSize = imageSize,
                 fadeInDuration = state.tileCanvasState.fadeInDuration,
                 colorFilterProvider = state.tileCanvasState.colorFilterProvider,
                 frame = if (dev.tilemap.LocalTilePlaceholders.current != null) state.tileCanvasState.frame else null,

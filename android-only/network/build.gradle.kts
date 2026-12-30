@@ -35,7 +35,7 @@ dependencies {
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("junit:junit:4.13.2")
     androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
-    implementation(if (localTileMap) "dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT" else "io.github.sworduck:tilemap-ktor:0.1.1")
+    implementation(if (localTileMap) "dev.tilemap:tilemap-ktor:0.1.0-SNAPSHOT" else "io.github.sworduck:tilemap-ktor:0.2.0")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.foundation:foundation:1.12.1")
 }

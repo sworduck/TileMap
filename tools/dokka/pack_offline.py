@@ -25,6 +25,18 @@ def bundle_script(script, resource, method, payload):
     return "// Modified by TileMap to embed " + resource + " for offline use.\n" + script.replace(requests[0], inline)
 
 
+def embed_offline_assets(files):
+    for script, (resource, method) in resources.items():
+        files[script] = bundle_script(files[script].decode(), resource, method, files[resource].decode()).encode()
+    # Chromium treats local SVG masks as cross-origin even when both files are siblings.
+    style = "ui-kit/ui-kit.min.css"
+    masks = re.compile(rb"url\(\.\./(images/[\w-]+\.svg)\)")
+    def embed(match):
+        svg = files[match[1].decode()]
+        return b"url(data:image/svg+xml;base64," + base64.b64encode(svg) + b")"
+    files[style] = b"/* TileMap: embed offline SVG icons. */\n" + masks.sub(embed, files[style])
+
+
 def pack(artifact, version, destination):
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("Expected a release version such as 0.1.0")
@@ -47,15 +59,7 @@ def pack(artifact, version, destination):
                     raise ValueError(f"Check version of {path}")
                 data = (text[:label.start(1)] + version + text[label.end(1):]).encode("utf8")
             files[path] = data
-    for script, (resource, method) in resources.items():
-        files[script] = bundle_script(files[script].decode(), resource, method, files[resource].decode()).encode()
-    # Chromium treats local SVG masks as cross-origin even when both files are siblings.
-    style = "ui-kit/ui-kit.min.css"
-    masks = re.compile(rb"url\(\.\./(images/[\w-]+\.svg)\)")
-    def embed(match):
-        svg = files[match[1].decode()]
-        return b"url(data:image/svg+xml;base64," + base64.b64encode(svg) + b")"
-    files[style] = b"/* TileMap: embed offline SVG icons. */\n" + masks.sub(embed, files[style])
+    embed_offline_assets(files)
     index = files["index.html"].decode()
     for page in ("-tile-map", "-osm-map", "remember-mb-tiles", "remember-roads",
                  "remember-android-location", "-line-editor-map"):

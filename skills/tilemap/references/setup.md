@@ -4,7 +4,7 @@
 
 Check the host settings, version catalog and the repository that actually contains the requested version before changing Gradle. Choose one source for a given release.
 
-Use `google()` and `mavenCentral()` in `dependencyResolutionManagement.repositories` for [TileMap 0.1.1](https://central.sonatype.com/artifact/io.github.sworduck/tilemap/0.1.1). Choose the required modules under `io.github.sworduck`. Check for an obsolete exclusive local filter if the host cannot resolve the release.
+Use `google()` and `mavenCentral()` in `dependencyResolutionManagement.repositories` for [TileMap 0.2.0](https://central.sonatype.com/artifact/io.github.sworduck/tilemap/0.2.0). Choose the required modules under `io.github.sworduck`. Check for an obsolete exclusive local filter if the host cannot resolve the release.
 
 ## Optional local builds
 
@@ -23,14 +23,14 @@ exclusiveContent {
 
 Use app dependencies, not plugin repositories. Preserve verification rules and any repository centralization policy. Verify local hashes from a trusted bundle if the host enforces dependency verification.
 
-With strict Gradle verification the logical AAR name can differ from the file on disk. In the matching `.module` variant, `files[].name` may be `tilemap.aar` while `files[].url` points to `tilemap-android-0.1.1.aar`. Compare the bytes against the trusted release and its SHA-256, then use the verified digest for the exact artifact name Gradle requested. Never bypass verification or trust a whole group to resolve a mismatch.
+With strict Gradle verification the logical AAR name can differ from the file on disk. In the matching `.module` variant, `files[].name` may be `tilemap.aar` while `files[].url` points to `tilemap-android-0.2.0.aar`. Compare the bytes against the trusted release and its SHA-256, then use the verified digest for the exact artifact name Gradle requested. Never bypass verification or trust a whole group to resolve a mismatch.
 
 ## Android with Compose
 
 For an interactive OSM screen add this inside `dependencies` in `app/build.gradle.kts`.
 
 ~~~kotlin
-implementation("io.github.sworduck:tilemap-ktor:0.1.1")
+implementation("io.github.sworduck:tilemap-ktor:0.2.0")
 ~~~
 
 Call the composable from the existing screen or `setContent`. The network module merges `INTERNET` into the app manifest. No API key or location permission is needed to view this map. [Source choices and usage limits](sources.md).

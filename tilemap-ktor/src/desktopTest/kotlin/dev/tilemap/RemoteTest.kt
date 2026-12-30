@@ -30,6 +30,29 @@ internal suspend fun <T> Server.usingSource(
 }
 
 class RemoteTest {
+    @Test fun errorStatusDoesNotDependOnReadingAStalledOrOversizedBody() = runBlocking {
+        for (length in listOf(4L, 32L * 1024 * 1024)) {
+            val release = java.util.concurrent.CountDownLatch(1)
+            Server { attempt ->
+                if (attempt == 1) {
+                    sendResponseHeaders(503, length)
+                    responseBody.flush()
+                    release.await(8, java.util.concurrent.TimeUnit.SECONDS)
+                } else reply()
+            }.use { server ->
+                server.usingSource(TileHttpOptions(timeoutMillis = 3_000, maxRetries = 0, maxConcurrentRequests = 1)) {
+                    try {
+                        assertTrue(failure(TileErrorKind.HTTP_STATUS, 503).retryable)
+                        assertContentEquals(png, read())
+                        assertEquals(2, server.requests.size)
+                    } finally {
+                        release.countDown()
+                    }
+                }
+            }
+        }
+    }
+
     @Test fun blockedPeerStopsBeforeHeadersAndDoesNotRetry() = runBlocking {
         Server { reply() }.use { server ->
             val pin = okhttp3.CertificatePinner.pin(TestTls.certificate.certificate)

@@ -12,6 +12,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.*
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import dev.tilemap.*
 import kotlin.math.roundToInt
@@ -19,20 +21,26 @@ import kotlin.test.*
 
 class MarkerOverlayTest {
     @Test fun touchPaddingUsesNearestIconWithoutStealingExactHitsOrMouseClicks() = ui {
+        for (font in listOf(1f, 1.5f, 2f)) checkHitOrder(font)
+    }
+
+    private suspend fun checkHitOrder(font: Float) {
         val camera = TileMapState(PixelPoint(512.0, 512.0), 2.0)
         val tiles = TileSource("touch", PixelSpace("touch", 1024, 1024, 3)) { null }
         val events = mutableListOf<String>()
         var count by mutableIntStateOf(2)
         withScene(content = {
-            TileMap(tiles, state = camera, style = flat, onMapClick = { events += "map" }) {
-                repeat(count - 2) { i ->
-                    marker("other-$i", PixelPoint(412.0, 414.0), contentDescription = "other",
-                        onClick = { events += "other" }) { Box(Modifier.size(4.dp)) }
+            CompositionLocalProvider(LocalDensity provides Density(1f, font)) {
+                TileMap(tiles, state = camera, style = flat, onMapClick = { events += "map" }) {
+                    repeat(count - 2) { i ->
+                        marker("other-$i", PixelPoint(412.0, 414.0), contentDescription = "other",
+                            onClick = { events += "other" }) { Box(Modifier.size(4.dp)) }
+                    }
+                    marker("left", PixelPoint(512.0, 512.0), Offset(.5f, .5f),
+                        contentDescription = "left", onClick = { events += "left" }) { Box(Modifier.size(12.dp)) }
+                    marker("right", PixelPoint(536.0, 512.0), Offset(.5f, .5f), zIndex = 1f,
+                        contentDescription = "right", onClick = { events += "right" }) { Box(Modifier.size(12.dp)) }
                 }
-                marker("left", PixelPoint(512.0, 512.0), Offset(.5f, .5f),
-                    contentDescription = "left", onClick = { events += "left" }) { Box(Modifier.size(12.dp)) }
-                marker("right", PixelPoint(536.0, 512.0), Offset(.5f, .5f), zIndex = 1f,
-                    contentDescription = "right", onClick = { events += "right" }) { Box(Modifier.size(12.dp)) }
             }
         }) {
             until("ready") { camera.isReady }
@@ -45,12 +53,15 @@ class MarkerOverlayTest {
                 touch(137, 128) // closer to left
                 touch(140, 128) // equal distance, higher z wins
                 touch(103, 128) // outside both
-                val mouse = Offset(105f, 128f)
-                sendPointerEvent(PointerEventType.Press, mouse, type = PointerType.Mouse)
-                frames(2)
-                sendPointerEvent(PointerEventType.Release, mouse, type = PointerType.Mouse)
-                frames(28)
-                assertEquals(listOf("left", "left", "left", "right", "map", "map"), events, "$amount entries")
+                for (x in listOf(105f, 128f, 152f)) {
+                    val mouse = Offset(x, 128f)
+                    sendPointerEvent(PointerEventType.Press, mouse, type = PointerType.Mouse)
+                    frames(2)
+                    sendPointerEvent(PointerEventType.Release, mouse, type = PointerType.Mouse)
+                    frames(28)
+                }
+                assertEquals(listOf("left", "left", "left", "right", "map", "map", "left", "right"),
+                    events, "$amount entries, font scale $font")
             }
         }
     }

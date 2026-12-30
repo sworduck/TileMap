@@ -3,14 +3,22 @@ package dev.tilemap
 import kotlin.math.log2
 import kotlin.math.pow
 
+internal const val IMAGE_ZOOM_MIN = -4.0
+
+// A saved grid has no source instance. Only a one-tile grid can represent a single image.
+internal val TileGrid.minSavedZoom: Double
+    get() = if (zoomRange == 0..0 && tileSize == maxOf(widthPx, heightPx)) IMAGE_ZOOM_MIN
+        else zoomRange.first - 1.0
+
 /** A continuous display interval. Never use a rounded display zoom to select a source level. */
-internal class DisplayZoom(val grid: TileGrid, minDisplayZoom: Double? = null) {
-    val min = minDisplayZoom ?: grid.zoomRange.first.toDouble()
+internal class DisplayZoom(val grid: TileGrid, minDisplayZoom: Double? = null, singleImage: Boolean = false) {
+    private val lower = if (singleImage) IMAGE_ZOOM_MIN else grid.zoomRange.first - 1.0
+    val min = minDisplayZoom ?: if (singleImage) lower else grid.zoomRange.first.toDouble()
     val max = grid.zoomRange.last.toDouble()
 
     init {
-        require(min in (grid.zoomRange.first - 1.0)..max) {
-            "minDisplayZoom must be between zMin - 1 and zMax"
+        require(min in lower..max) {
+            "minDisplayZoom must be between $lower and $max"
         }
     }
 
@@ -43,9 +51,9 @@ internal fun MapSpace<*>.restoredZoom(
     minDisplayZoom: Double? = null
 ): Double? {
     if (id != savedSpaceId || !savedZoom.isFinite() ||
-        savedZoom !in (savedGrid.zoomRange.first - 1.0)..savedGrid.zoomRange.last.toDouble()
+        savedZoom !in savedGrid.minSavedZoom..savedGrid.zoomRange.last.toDouble()
     ) return null
-    val display = DisplayZoom(grid, minDisplayZoom)
+    val display = DisplayZoom(grid, minDisplayZoom, singleImageSize != null)
     val zoom = when {
         grid == savedGrid -> savedZoom
         this is WebMercatorSpace -> savedZoom + log2(savedGrid.tileSize.toDouble() / grid.tileSize)

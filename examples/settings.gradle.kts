@@ -21,6 +21,7 @@ include(
     ":markers",
     ":drag",
     ":place-picker",
+    ":floor-plan",
     ":roads",
     ":mbtiles",
     ":simple-editor",

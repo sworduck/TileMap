@@ -2,7 +2,6 @@ package example
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -22,7 +21,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import dev.tilemap.*
 import dev.tilemap.roads.RoadGrouping
-import dev.tilemap.roads.RoadPanCache
 import dev.tilemap.roads.RoadSimplification
 import dev.tilemap.roads.rememberRoads
 import dev.tilemap.roads.roads
@@ -33,7 +31,8 @@ private data class Street(val id: String, val path: List<PixelPoint>)
 
 @Composable
 fun MapScreen(read: (String) -> ByteArray) {
-    val source = remember {
+    val source = remember(read) {
+        // Intentional repeating test background. Real floor plans must read distinct z/x/y files.
         TileSource("local", PixelSpace("plan",16384,16384,7)) { read("0/0/0.png") }
     }
     val center = PixelPoint(8192.0,8192.0)
@@ -63,28 +62,22 @@ fun MapScreen(read: (String) -> ByteArray) {
             else -> null
         })
     var adaptive by rememberSaveable { mutableStateOf(true) }
-    var cache by rememberSaveable { mutableStateOf(true) }
+    var cacheMode by rememberSaveable { mutableStateOf(RoadCacheMode.Standard) }
     val layer = rememberRoads(state,streets,Street::id,Street::path,width=1.5.dp,
         grouping = if (adaptive) RoadGrouping(minRoads = 2_000) else null,
-        panCache = if (cache) RoadPanCache(minRoads = 2_000) else null)
+        panCache = cacheMode.policy)
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var mode by rememberSaveable { mutableStateOf(TileTapMode.Confirmed) }
     val preview = state.pendingTap?.lineId
     var panel by rememberSaveable { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             Action("Список дорог") { panel = "list" }
-            Action("Настройки") { panel = "settings" }
-            Action("Весь город", state.isReady) {
-                scope.launch { if (state.isReady) state.fitBounds(MapBounds(PixelPoint(0.0,0.0),PixelPoint(16384.0,16384.0))) }
-            }
-            Action("Район", state.isReady) {
-                scope.launch { if (state.isReady) state.moveTo(center,6.0) }
-            }
+            Action("Меню") { panel = "menu" }
         }
         BasicText(selected ?: "Выберите дорогу", Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
         TileMap(source, state=state, modifier=Modifier.fillMaxSize(), onMapClick={ selected=null },
-            behavior=TileMapBehavior(tapMode=mode)) {
+            behavior = TileMapDefaults.behavior.copy(tapMode = mode)) {
             roads(track, color = { Color(0xff813099) }, zIndex = { -1f })
             roads(layer, color={
                 when (it.id) {
@@ -93,6 +86,20 @@ fun MapScreen(read: (String) -> ByteArray) {
                     else -> Color(0xff195097)
                 }
             }, zIndex={ if (it.id == selected) 1f else 0f }) { road,_ -> selected=road.id }
+        }
+    }
+    if (panel == "menu") Dialog(onDismissRequest = { panel = null }) {
+        Column(Modifier.fillMaxWidth().background(Color.White).verticalScroll(rememberScrollState())) {
+            Action("Настройки") { panel = "settings" }
+            Action("Весь город", state.isReady) {
+                panel = null
+                scope.launch { if (state.isReady) state.fitBounds(MapBounds(PixelPoint(0.0,0.0),PixelPoint(16384.0,16384.0))) }
+            }
+            Action("Район", state.isReady) {
+                panel = null
+                scope.launch { if (state.isReady) state.moveTo(center,6.0) }
+            }
+            Action("Закрыть") { panel = null }
         }
     }
     if (panel == "list") {
@@ -122,10 +129,16 @@ fun MapScreen(read: (String) -> ByteArray) {
                     Modifier.clickable(role = Role.Button, onClickLabel = "Переключить группировку") {
                         adaptive = !adaptive
                     }.padding(horizontal = 16.dp, vertical = 14.dp))
-                BasicText(if (cache) "Кэш сдвига · вкл" else "Кэш сдвига · выкл",
-                    Modifier.clickable(role = Role.Button, onClickLabel = "Переключить кэш сдвига") {
-                        cache = !cache
+                BasicText("Кэш сдвига · ${cacheMode.title}",
+                    Modifier.clickable(role = Role.Button, onClickLabel = "Сменить запас кэша") {
+                        val choices = RoadCacheMode.entries
+                        cacheMode = choices[(cacheMode.ordinal + 1) % choices.size]
                     }.padding(horizontal = 16.dp, vertical = 14.dp))
+                BasicText(
+                    if (layer.selectedCount < 2_000) "Для проверки кэша выберите «Весь город». Нужно от 2 000 дорог."
+                    else "Запас с каждой стороны карты. Лимит изображения — 16 МиБ. Сдвигайте карту без зума.",
+                    Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
             }
             val detail = when (traceMode) {
                 1 -> "при движении"

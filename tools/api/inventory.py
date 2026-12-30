@@ -18,7 +18,7 @@ java = Path(os.environ["JAVA_HOME"]) / "bin" / ("java.exe" if os.name == "nt" el
 def artifact(group, name, version, ext):
     return next((cache / group / name / version).glob(f"*/{name}-{version}.{ext}"))
 
-compiler = ("org.jetbrains.kotlin", "kotlin-compiler-embeddable", "2.4.21")
+compiler = ("org.jetbrains.kotlin", "kotlin-compiler-embeddable", "2.5.0")
 pom = ET.parse(artifact(*compiler, "pom"))
 jars = [artifact(*compiler, "jar")]
 for dep in pom.findall("./{*}dependencies/{*}dependency"):

@@ -9,7 +9,9 @@ package dev.tilemap
  * @property idleMillis Minimum stable time in milliseconds before the viewport settles. Zero still
  *     waits for a frame. A new camera position restarts the wait.
  * @property zoomStep Positive change in display zoom for each zoom-in or zoom-out command.
- * @property minDisplayZoom Optional lower bound for display zoom. It does not add source tile levels.
+ * @property minDisplayZoom Optional lower bound for display zoom, from zMin − 1 through zMax.
+ *     A [rememberImageTileSource] instead allows −4 through 0 and defaults to −4.
+ *     This option does not add source tile levels.
  * @property tapMode Controls when map, line and shape actions run. By default, taps wait for possible
  *     double-tap zoom only while touch zoom is enabled. Marker actions remain immediate.
  * @property showTapFeedback Shows a small ring during double-tap detection. Disable to supply

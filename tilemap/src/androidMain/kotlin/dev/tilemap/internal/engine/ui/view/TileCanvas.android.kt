@@ -43,12 +43,13 @@ internal actual fun drawTileIntoCanvas(
     paintPlatform: PaintPlatform,
     l: Int,
     t: Int,
-    tileScaled: Int,
+    width: Int,
+    height: Int,
     x0: Int,
     y0: Int
 ) {
-    val r = l + tileScaled
-    val b = t + tileScaled
+    val r = l + width
+    val b = t + height
 
     /* The change of referential is done by offsetting coordinates by (x0, y0) */
     dest.set(l - x0, t - y0, r - x0, b - y0)

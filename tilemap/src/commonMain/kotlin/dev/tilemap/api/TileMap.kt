@@ -159,8 +159,9 @@ fun <P : Any> TileMap(
     content: MapScope<P>.() -> Unit = {}
 ) {
     val space = tileSource.space
-    val display = remember(space.grid, behavior.minDisplayZoom) {
-        DisplayZoom(space.grid, behavior.minDisplayZoom)
+    val image = space.singleImageSize
+    val display = remember(space.grid, behavior.minDisplayZoom, image) {
+        DisplayZoom(space.grid, behavior.minDisplayZoom, image != null)
     }
     val camera = state ?: key(space.id) {
         rememberCamera(space.unproject(UnitPoint(0.5, 0.5)), display.min, overview = true)

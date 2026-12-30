@@ -11,7 +11,6 @@ import androidx.compose.ui.scene.ComposeScenePointer
 import androidx.compose.ui.unit.dp
 import dev.tilemap.*
 import dev.tilemap.spi.*
-import kotlinx.coroutines.delay
 import kotlin.test.*
 
 class TapModeTest {
@@ -172,7 +171,13 @@ class TapModeTest {
             }) {
                 until("ready") { state.isViewportSettled }
                 event(PointerEventType.Press)
-                delay(740)
+                assertEquals(0, holds, "Press alone must not trigger a hold in $mode")
+                // Dispatch and the platform's long-press threshold both vary. Keep the
+                // pointer down until recognition, with the scene's bounded timeout.
+                until("long press before release in $mode") { holds > 0 }
+                assertEquals(1, holds)
+                assertEquals(0, taps)
+                assertNull(state.pendingTap)
                 event(PointerEventType.Release)
                 frames(2)
                 assertEquals(1,holds)
@@ -191,6 +196,7 @@ class TapModeTest {
                 frames(30)
                 assertTrue(state.zoom > 1.1)
                 assertNull(state.pendingTap)
+                assertEquals(1, holds, "Pinch must not trigger a second hold in $mode")
                 assertEquals(0,taps)
             }
         }

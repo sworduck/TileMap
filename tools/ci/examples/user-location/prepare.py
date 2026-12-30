@@ -42,10 +42,14 @@ if args.fixture:
     xml = xml.replace('android.permission.INTERNET" />', 'android.permission.INTERNET" tools:node="remove" />')
     (app / "assets").mkdir(exist_ok=True)
     shutil.copy2(root / "sample/fixtures/A/0/0/0.png", app / "assets/plan.png")
-    code = code.replace("val source: TileSource<GeoPoint>? = null", """val source = remember {
-                val tile = assets.open("plan.png").use { it.readBytes() }
-                xyzTileSource("local", 0..16) { tile }
-            }""")
+    # Only the offline test build injects tiles. The public activity uses OsmMap defaults.
+    call = "LocationMap(reading.location, enabled = enabled)"
+    if code.count(call) != 1:
+        raise ValueError("Cannot inject the offline location fixture")
+    code = code.replace(call, """LocationMap(reading.location, enabled = enabled, source = remember {
+                    val tile by lazy { assets.open("plan.png").use { it.readBytes() } }
+                    xyzTileSource("local", 0..16) { tile }
+                })""")
 activity.write_text(code, encoding="utf8")
 manifest.write_text(xml, encoding="utf8")
 print(out)

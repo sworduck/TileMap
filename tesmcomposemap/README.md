@@ -1,6 +1,6 @@
 # tesmcomposemap
 
-Откройте папку `tesmcomposemap` в Android Studio. Gradle загрузит TileMap 0.1.1 из Maven Central.
+Откройте папку `tesmcomposemap` в Android Studio. Gradle загрузит TileMap 0.2.0 из Maven Central.
 
 [Группировка, маршрут, загрузка и проверки жестов](FEATURES.md)
 
@@ -36,7 +36,7 @@
 
 ## Подключённая библиотека
 
-В [settings.gradle.kts](settings.gradle.kts) подключены `google()` и `mavenCentral()`. [Модуль app](app/build.gradle.kts) использует `io.github.sworduck:tilemap-ktor:0.1.1`. Для тестирования собственной сборки из исходников передайте Gradle `-PtilemapLocal` после публикации и проверки контрольных сумм.
+В [settings.gradle.kts](settings.gradle.kts) подключены `google()` и `mavenCentral()`. [Модуль app](app/build.gradle.kts) использует `io.github.sworduck:tilemap-ktor:0.2.0`. Для тестирования собственной сборки из исходников передайте Gradle `-PtilemapLocal` после публикации и проверки контрольных сумм.
 
 В каталоге tesmcomposemap для сборки и тестов без публичных тайлов используйте следующие команды. Для второй команды оставьте один выбранный тестовый аппарат.
 

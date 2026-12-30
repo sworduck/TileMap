@@ -47,6 +47,23 @@ fun <P : Any, T : Any> rememberRoads(
     panCache: RoadPanCache? = null,
     simplification: RoadSimplification? = null,
     visibleAt: (T) -> ZoomRange
+): RoadLayer<P, T> = rememberVisibleRoads(state, items, key, points, width, hitTolerance, overscan,
+    grouping, panCache, simplification, visibleAt, null)
+
+@Composable
+internal fun <P : Any, T : Any> rememberVisibleRoads(
+    state: TileMapState<P>,
+    items: List<T>,
+    key: (T) -> String,
+    points: (T) -> List<P>,
+    width: Dp = 4.dp,
+    hitTolerance: Dp = 12.dp,
+    overscan: Dp = 32.dp,
+    grouping: RoadGrouping? = null,
+    panCache: RoadPanCache? = null,
+    simplification: RoadSimplification? = null,
+    visibleAt: (T) -> ZoomRange,
+    prepareAtZoom: Double?
 ): RoadLayer<P, T> {
     val snapshot = if (items is SnapshotStateList<T>) items.toList() else items
     val memory = remember(visibleAt) { VisibilityMemory<T>() }
@@ -60,9 +77,15 @@ fun <P : Any, T : Any> rememberRoads(
     val selected = remember(snapshot, bands, band) { bands.select(snapshot, band, memory.last) }
     SideEffect { memory.last = selected }
     val source = remember(snapshot, bands, key, points) { Any() }
+    val preparation = if (prepareAtZoom != null && snapshot.size <= 12000) {
+        remember(source, band, prepareAtZoom) {
+            val target = bands.band(prepareAtZoom)
+            if (target == band) null else Preparation(snapshot, bands, target)
+        }
+    } else null
     return rememberRoadLayer(
         state, selected.items, key, points, width, hitTolerance, overscan, grouping, panCache,
-        simplification, selected.sourceIndices, source, band
+        simplification, selected.sourceIndices, source, band, preparation
     )
 }
 
@@ -155,6 +178,18 @@ internal class RoadBandCache<P : Any, T : Any> {
     private val entries = linkedMapOf<Int, RoadIndex<P,T>>()
     private var size = 0
 
+    // Speculation may only use spare capacity. Never evict a visited band for it.
+    fun canPrepare(band: Int) = band !in entries && entries.size < 3 && size <= 20000 - 512
+    fun fits(count: Int) = count in 512..12000 && size + count <= 20000
+    fun accepts(input: RoadInput<P,T>): Boolean {
+        var points = 0L
+        for (row in input.records) {
+            points += row.path.size
+            if (points > 48000L) return false
+        }
+        return true
+    }
+
     fun match(band: Int, request: RoadInput<P,T>): RoadIndex<P,T>? {
         val candidate = entries[band] ?: return null
         val prior = candidate.input.records
@@ -174,11 +209,7 @@ internal class RoadBandCache<P : Any, T : Any> {
         val previous = entries.remove(band)
         if (previous !== index) {
             if (previous != null) size -= previous.input.records.size
-            var points = 0L
-            for (row in rows) {
-                points += row.path.size
-                if (points > 48000L) return
-            }
+            if (!accepts(index.input)) return
             while (entries.size >= 3 || size + rows.size > 20000) {
                 size -= entries.remove(entries.keys.first())!!.input.records.size
             }

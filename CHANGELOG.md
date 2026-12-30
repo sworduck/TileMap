@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0
+
+- Add optional `RoadPanCache.minPadding` to fit a smaller margin within the per-layer image budget. Omitting it keeps the full-margin requirement.
+
+- Add an opt-in `prepareAtZoom` overload of `rememberRoads` to prepare one zoom band before it becomes visible. Existing calls still read paths only for eligible roads.
+
+- Build TileMap with Kotlin and Compose compiler 2.5.0. Keep Kotlin 2.3 metadata and the existing standard library dependency for consumers. Check the published Android and Desktop binaries, sources and dependency metadata in CI.
+- Use Ktor 3.5.4 in `tilemap-ktor` and keep the Android compile SDK at 36. Close unused HTTP response bodies before streaming tiles so a slow error page cannot mask the server status.
+- Clarify network and rate-limit messages. The Android quick start now offers a different view for missing coverage, and the source switcher explains recovery per layer.
+- Load a square or rectangular plan with `rememberImageTileSource` in the core module. The single-image overview can zoom out to 1/16. Existing tiled sources keep their limits.
+- Compare three local plan sources in [floor-plan](examples/floor-plan/README.md) with Maven Central 0.2.0. Improve the controls for smaller screens and large text in roads and tile-sources.
+- Show when a [draft is on disk](examples/geometry-editor/recovery.md). Validate generated API links and prepare a versioned static reference.
+
+Upgrade all TileMap dependencies together. The new cache setting is optional. Recompile apps and any intermediate libraries that construct or copy a `RoadPanCache` before using this release. The [API reference](https://github.com/sworduck/TileMap/releases/download/v0.2.0/TileMap-0.2.0-api.zip) covers all six modules.
+
 ## 0.1.1
 
 - Match Compose touch targets for small markers while preserving exact hits, paint order and mouse precision.

@@ -3,7 +3,7 @@ buildscript {
     dependencies {
         constraints {
             classpath("com.google.guava:guava:33.7.2-jre")
-            classpath("org.apache.commons:commons-compress:1.27.1")
+            classpath("org.apache.commons:commons-compress:1.28.0")
             classpath("io.netty:netty-codec-http2:4.1.142.Final")
             classpath("io.netty:netty-handler-proxy:4.1.142.Final")
             classpath("org.bouncycastle:bcprov-jdk18on:1.86")
@@ -11,7 +11,7 @@ buildscript {
             classpath("org.bouncycastle:bcutil-jdk18on:1.86")
             classpath("org.jdom:jdom2:2.0.6.1")
             classpath("org.bitbucket.b_c:jose4j:0.9.6")
-            classpath("org.apache.commons:commons-lang3:3.20.0")
+            classpath("org.apache.commons:commons-lang3:3.22.0")
         }
     }
 }
@@ -38,8 +38,14 @@ subprojects {
                         requested.version == "4.5.6" -> useVersion("4.5.14")
                     requested.group == "org.bouncycastle" && requested.version == "1.79" ->
                         useVersion("1.86")
+                    // The emulator controller and test worker also resolve IO without Compress.
+                    requested.group == "commons-io" && requested.name == "commons-io" &&
+                        requested.version == "2.16.1" -> useVersion("2.20.0")
+                    // AGP 8 and 9 request different Commons versions in their tool configurations.
+                    requested.group == "org.apache.commons" && requested.name == "commons-compress" &&
+                        requested.version in setOf("1.21", "1.27.1") -> useVersion("1.28.0")
                     requested.group == "org.apache.commons" && requested.name == "commons-lang3" &&
-                        requested.version == "3.16.0" -> useVersion("3.20.0")
+                        requested.version in setOf("3.16.0", "3.18.0", "3.20.0") -> useVersion("3.22.0")
                 }
             }
         }

@@ -37,9 +37,12 @@ open class MapStrings {
     /** Text for retrying failed tiles. */
     open val retry: String get() = "Retry"
     /** Message for a sanitized [error] in the built-in error banner. */
-    open fun tileError(error: TileError): String = error.httpStatus?.let { "HTTP $it" } ?: when (error.kind) {
+    open fun tileError(error: TileError): String = error.httpStatus?.let {
+        if (it == 429) "HTTP 429. Try again later" else "HTTP $it"
+    } ?: when (error.kind) {
         TileErrorKind.TIMEOUT -> "Tile request timed out"
-        TileErrorKind.NETWORK -> "Network unavailable"
+        TileErrorKind.NETWORK -> if (error.retryable) "Check your connection and try again"
+            else "Could not connect to the map source"
         TileErrorKind.HTTP_STATUS -> "Tile server error"
         TileErrorKind.RESPONSE_TOO_LARGE -> "Tile is too large"
         TileErrorKind.INVALID_IMAGE -> "Invalid tile image"

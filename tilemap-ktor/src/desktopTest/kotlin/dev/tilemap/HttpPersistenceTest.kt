@@ -28,6 +28,7 @@ private class TilePeer(
     val firstStatus: Int = 503,
     val cacheable: Boolean = false,
     val warmCount: Int = 0,
+    val firstBodyDelayMillis: Long = 0,
     val heldColumn: Int? = null
 ) : AutoCloseable {
     private val server = TestTls.server.sslContext().serverSocketFactory
@@ -92,6 +93,10 @@ private class TilePeer(
                 append("Content-Length: ").append(body.size).append("\r\n\r\n")
             }
             out.write(headers.toByteArray(Charsets.US_ASCII))
+            if (code == 503 && firstBodyDelayMillis > 0) {
+                out.flush()
+                Thread.sleep(firstBodyDelayMillis)
+            }
             out.write(body)
             out.flush()
             if (!held && id <= warmCount) {
@@ -142,6 +147,11 @@ private suspend fun TilePeer.exercise(expected: List<Int>, automatic: Boolean = 
 }
 
 class HttpPersistenceTest {
+    @Test fun splitErrorBodyDoesNotRetireReusableHttp11Connection() = runBlocking {
+        TilePeer(version = "1.1", persistent = true, firstBodyDelayMillis = 30)
+            .use { it.exercise(listOf(1, 1, 1)) }
+    }
+
     // Reserve four HTTP/1.1 connections, then retire them as one idle batch. A retry that
     // simply takes the next socket from the same pool never even reaches the server.
     private suspend fun afterIdle(policy: TileHttpOptions, cache: TileDiskCache? = null) {

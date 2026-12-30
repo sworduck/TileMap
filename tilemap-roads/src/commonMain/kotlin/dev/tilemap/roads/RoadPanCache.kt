@@ -31,22 +31,30 @@ import kotlin.math.ceil
  * The spatial index and the original segments are used for every tap.
  *
  * @property minRoads Minimum number of selected roads, including overscan. At least two.
- * @property padding Extra distance on each side of the cached image, in dp. Positive and finite.
+ * @property padding Requested extra distance on each side of the cached image, in dp. Positive and finite.
  *     This does not change which roads are selected. Set the layer's overscan separately.
  * @property maxBytes Maximum estimated ARGB pixel bytes per layer, including padding.
  *     Must be positive. This excludes vector commands, temporary objects and driver allocations.
- *     If the image does not fit, rendering continues without a cache.
+ * @property minPadding Smallest acceptable padding on each side, in dp. By default (null) the
+ *     full [padding] must fit. A positive, finite value up to [padding] lets the cache shrink
+ *     the margin to fit [maxBytes] and the texture size limit. Both margins round up to pixels.
+ *     If the minimum cannot fit, drawing continues without a cache. The map keeps its resolution.
  */
 @Immutable
 data class RoadPanCache(
     val minRoads: Int = 5_000,
     val padding: Dp = 48.dp,
-    val maxBytes: Long = 16L * 1024 * 1024
+    val maxBytes: Long = 16L * 1024 * 1024,
+    val minPadding: Dp? = null
 ) {
     init {
         require(minRoads >= 2) { "minRoads must be at least 2" }
         require(padding.value.isFinite() && padding.value > 0f) { "padding must be positive and finite" }
         require(maxBytes > 0) { "maxBytes must be positive" }
+        require(minPadding == null || (minPadding.value.isFinite() &&
+            minPadding.value > 0f && minPadding <= padding)) {
+            "minPadding must be null or positive, finite and no greater than padding"
+        }
     }
 }
 
@@ -54,17 +62,33 @@ internal data class PanSize(val width: Int, val height: Int, val margin: Int) {
     val padded = IntSize(width + margin * 2, height + margin * 2)
 }
 
-// Check in Double before narrowing, even for user-supplied extreme Dp and byte limits.
+private const val MAX_PAN_SIDE = 8192
+
 internal fun RoadPanCache.sizeFor(size: Size, density: Float): PanSize? {
-    if (!size.isSpecified || !size.width.isFinite() || !size.height.isFinite() || size.isEmpty() || !density.isFinite() || density <= 0f) return null
-    val margin = ceil(padding.value.toDouble() * density)
-    val w = ceil(size.width.toDouble())
-    val h = ceil(size.height.toDouble())
-    val width = w + margin * 2
-    val height = h + margin * 2
-    // Stay within a conservative texture dimension and avoid Int overflow on all backends.
-    if (width > 8192 || height > 8192 || width * height * 4 > maxBytes) return null
-    return PanSize(w.toInt(), h.toInt(), margin.toInt())
+    if (!size.isSpecified || size.isEmpty() || !size.width.isFinite() || !size.height.isFinite() ||
+        !density.isFinite() || density <= 0f) return null
+    // Bound both dimensions before narrowing. Even extreme Dp and density values are valid inputs.
+    if (size.width > MAX_PAN_SIDE || size.height > MAX_PAN_SIDE) return null
+    val width = ceil(size.width).toInt()
+    val height = ceil(size.height).toInt()
+    val limit = (MAX_PAN_SIDE - maxOf(width, height)) / 2
+    val requested = ceil(padding.value.toDouble() * density)
+    val minimum = minPadding?.let { ceil(it.value.toDouble() * density) } ?: requested
+    if (minimum > limit) return null
+
+    fun fits(margin: Int): Boolean =
+        (width + 2L * margin) * (height + 2L * margin) * 4L <= maxBytes
+
+    var high = minOf(requested, limit.toDouble()).toInt()
+    if (fits(high)) return PanSize(width, height, high)
+    var low = minimum.toInt()
+    if (low == high || !fits(low)) return null
+    // The required byte count increases monotonically with the symmetric margin.
+    while (low < high) {
+        val mid = (low + high + 1) / 2
+        if (fits(mid)) low = mid else high = mid - 1
+    }
+    return PanSize(width, height, low)
 }
 
 @Composable
@@ -117,6 +141,20 @@ internal class PanStore(
     private var disposed = false
     private val blit = Paint().apply { filterQuality = FilterQuality.Low }
 
+    // A store belongs to one immutable config. Reuse negative results during motion, too.
+    private var lastSize = Size.Unspecified
+    private var lastDensity = Float.NaN
+    private var lastViewport: PanSize? = null
+
+    private fun viewportFor(size: Size, density: Float): PanSize? {
+        if (lastSize != size || lastDensity != density) {
+            lastSize = size
+            lastDensity = density
+            lastViewport = config.sizeFor(size, density)
+        }
+        return lastViewport
+    }
+
     internal val ready get() = frame?.image != null
     internal val recorded get() = frame?.layer
 
@@ -137,7 +175,7 @@ internal class PanStore(
         scale: Double, x: Double, y: Double, detail: TrackDetail?, record: DrawScope.(Float) -> Unit
     ): Boolean = with(scope) {
         if (disposed) return false
-        val viewport = config.sizeFor(size, density)
+        val viewport = viewportFor(size, density)
         val moving = run.owner.moving
         var current = frame
         if (current != null && (current.run !== run || current.size != viewport || current.detail !== detail ||
