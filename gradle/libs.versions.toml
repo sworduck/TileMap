@@ -19,7 +19,7 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 
 [libraries]
 # Preserve the runtime floor of Android consumers on Kotlin 2.3.
-kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version = "2.3.10" }
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version = "2.5.0" }
 android-lifecycle-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version = "2.9.4" }
 junit4 = { module = "junit:junit", version = "4.13.2" }
 ktor-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
